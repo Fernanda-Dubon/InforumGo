@@ -1,0 +1,53 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Novedades</span>
+      <h1 class="page-title">Calendario de Ausencias</h1>
+      <p class="page-subtitle">Vista mensual de vacaciones, permisos e incapacidades por área.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <select class="form-select">
+        <option>Toda la organización</option>
+        <option>Tecnología</option>
+        <option>Comercial</option>
+        <option>Operaciones</option>
+      </select>
+      <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Registrar ausencia</button>
+    </div>
+  </div>
+
+  <div class="tz-card">
+    <div class="tz-card-body">
+      <div class="cal-toolbar">
+        <div class="cal-nav">
+          <button class="icon-btn"><i class="bi bi-chevron-left"></i></button>
+          <span class="cal-month">{{ mesActual }}</span>
+          <button class="icon-btn"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="cal-legend">
+          <span class="legend-item" *ngFor="let l of leyenda">
+            <span class="dot" [ngClass]="l.clase"></span> {{ l.tipo }}
+          </span>
+        </div>
+      </div>
+
+      <div class="cal-grid">
+        <div class="cal-head" *ngFor="let d of diasSemana">{{ d }}</div>
+
+        <ng-container *ngFor="let semana of semanas">
+          <div class="cal-cell" *ngFor="let dia of semana" [class.empty]="dia.numero === null">
+            <span class="cal-day-num" *ngIf="dia.numero">{{ dia.numero }}</span>
+            <div class="cal-tags">
+              <span
+                class="cal-tag"
+                *ngFor="let a of dia.ausencias"
+                [ngClass]="claseTipo(a.tipo)">
+                {{ a.nombre }}
+              </span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,1 +1,193 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   Design Tokens
+   Paleta: Azul, Gris, Blanco, Amarillo
+   ============================================================ */
+:root {
+  /* Azules */
+  --tz-blue-900: #0E2A47; /* sidebar / fondo oscuro */
+  --tz-blue-800: #123A63; /* hover sidebar */
+  --tz-blue-700: #1B4E85; /* primario */
+  --tz-blue-600: #2563EB; /* primario acciones */
+  --tz-blue-100: #E8F0FB; /* fondos suaves */
+
+  /* Amarillo (acento) */
+  --tz-yellow-500: #F5B92E;
+  --tz-yellow-400: #FFCB47;
+  --tz-yellow-100: #FFF4DA;
+
+  /* Grises */
+  --tz-gray-900: #1F2937;
+  --tz-gray-700: #4B5563;
+  --tz-gray-500: #8A94A6;
+  --tz-gray-300: #D8DEE8;
+  --tz-gray-100: #F4F6FA;
+
+  /* Blanco */
+  --tz-white: #FFFFFF;
+
+  /* Estados */
+  --tz-success: #2FAE6E;
+  --tz-warning: #E8A93A;
+  --tz-danger: #E15B5B;
+
+  --tz-font-display: 'Sora', sans-serif;
+  --tz-font-body: 'Inter', sans-serif;
+
+  --tz-radius: 12px;
+  --tz-radius-sm: 8px;
+  --tz-shadow: 0 8px 24px rgba(14, 42, 71, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--tz-gray-100);
+  color: var(--tz-gray-900);
+  font-family: var(--tz-font-body);
+}
+
+h1, h2, h3, h4, h5, .font-display {
+  font-family: var(--tz-font-display);
+  color: var(--tz-blue-900);
+  font-weight: 700;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Utilidades compartidas ---------- */
+.page-wrap {
+  padding: 28px 32px 48px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--tz-blue-600);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.page-subtitle {
+  color: var(--tz-gray-500);
+  font-size: .92rem;
+  margin-top: 4px;
+}
+
+.tz-card {
+  background: var(--tz-white);
+  border: 1px solid var(--tz-gray-300);
+  border-radius: var(--tz-radius);
+  box-shadow: var(--tz-shadow);
+}
+
+.tz-card-body { padding: 22px; }
+
+.btn-tz-primary {
+  background: var(--tz-blue-700);
+  border: none;
+  color: var(--tz-white);
+  font-weight: 600;
+  border-radius: var(--tz-radius-sm);
+  padding: .55rem 1.1rem;
+  transition: background .15s ease;
+}
+.btn-tz-primary:hover { background: var(--tz-blue-900); color: var(--tz-white); }
+
+.btn-tz-accent {
+  background: var(--tz-yellow-500);
+  border: none;
+  color: var(--tz-blue-900);
+  font-weight: 700;
+  border-radius: var(--tz-radius-sm);
+  padding: .55rem 1.1rem;
+  transition: filter .15s ease;
+}
+.btn-tz-accent:hover { filter: brightness(0.95); color: var(--tz-blue-900); }
+
+.btn-tz-ghost {
+  background: transparent;
+  border: 1px solid var(--tz-gray-300);
+  color: var(--tz-gray-700);
+  border-radius: var(--tz-radius-sm);
+  padding: .55rem 1.1rem;
+  font-weight: 600;
+}
+.btn-tz-ghost:hover { background: var(--tz-gray-100); }
+
+.tz-table thead th {
+  text-transform: uppercase;
+  font-size: .7rem;
+  letter-spacing: .06em;
+  color: var(--tz-gray-500);
+  border-bottom: 2px solid var(--tz-gray-300);
+  font-weight: 700;
+  padding-bottom: 12px;
+}
+.tz-table tbody td {
+  padding: 14px 10px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--tz-gray-100);
+  color: var(--tz-gray-900);
+  font-size: .92rem;
+}
+.tz-table tbody tr:hover { background: var(--tz-blue-100); }
+
+.badge-tz {
+  font-weight: 600;
+  font-size: .74rem;
+  padding: .35em .7em;
+  border-radius: 999px;
+}
+.badge-tz.success { background: rgba(47,174,110,.12); color: var(--tz-success); }
+.badge-tz.warning { background: rgba(232,169,58,.15); color: #8A6410; }
+.badge-tz.danger  { background: rgba(225,91,91,.12); color: var(--tz-danger); }
+.badge-tz.info    { background: var(--tz-blue-100); color: var(--tz-blue-700); }
+.badge-tz.neutral { background: var(--tz-gray-100); color: var(--tz-gray-700); }
+
+.avatar-circle {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--tz-blue-100);
+  color: var(--tz-blue-700);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+.form-label { font-weight: 600; color: var(--tz-gray-700); font-size: .85rem; }
+.form-control, .form-select {
+  border-radius: var(--tz-radius-sm);
+  border: 1px solid var(--tz-gray-300);
+  padding: .6rem .8rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--tz-blue-600);
+  box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .12);
+}
+
+.search-input {
+  position: relative;
+}
+.search-input input { padding-left: 2.4rem; }
+.search-input i {
+  position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+  color: var(--tz-gray-500);
+}

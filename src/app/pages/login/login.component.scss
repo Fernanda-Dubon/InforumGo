@@ -1,0 +1,111 @@
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  background: var(--tz-white);
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 480px;
+  padding: 56px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-brand {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 40px;
+
+  .brand-accent {
+  color: var(--tz-yellow-500);
+  }
+  //Estilo del logo
+  .tz-brand-mark {
+    width: 43px; height: 43px; 
+    display: flex; align-items: center; justify-content: center;
+    object-fit: cover; 
+    border-radius: var(--tz-radius-sm);
+    flex-shrink: 0;
+  }
+  //Estilo de InforumGo titulo
+  .brand-name {
+    font-family: var(--tz-font-display);
+    font-weight: 800; font-size: 1.3rem; color: var(--tz-blue-900);
+  }
+}
+
+.login-title { font-size: 1.7rem; margin-bottom: 6px; }
+.login-subtitle { color: var(--tz-gray-500); margin-bottom: 30px; font-size: .92rem; }
+
+.input-icon {
+  position: relative;
+  i { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--tz-gray-500); }
+  input { 
+    padding-left: 2.4rem; 
+    padding-right: 2.4rem; }
+
+  .toggle-pass {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0.75rem;
+    width: 1.6rem;
+    border: none;
+    background: none;
+    color: var(--tz-gray-500);
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+}
+
+.login-options { margin: 8px 0 22px; font-size: .84rem; }
+.remember-check { color: var(--tz-gray-700); display: flex; align-items: center; gap: 6px; }
+.forgot-link { color: var(--tz-blue-600); font-weight: 600; }
+
+.login-submit { padding: .75rem; font-size: .95rem; }
+
+.login-footnote {
+  margin-top: 24px;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--tz-gray-500);
+}
+
+.login-hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(245,185,46,.18), transparent 45%),
+    linear-gradient(160deg, var(--tz-blue-900) 0%, #0A2038 100%);
+  color: var(--tz-white);
+}
+
+.login-hero-content {
+  max-width: 460px;
+
+  h2 { color: var(--tz-white); font-size: 2rem; margin: 10px 0 16px; }
+  p { color: rgba(255,255,255,.7); font-size: .96rem; margin-bottom: 26px; }
+}
+
+.hero-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 14px;
+
+  li { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: rgba(255,255,255,.88); }
+  i { color: var(--tz-yellow-500); }
+}
+
+@media (max-width: 900px) {
+  .login-hero { display: none; }
+  .login-panel { max-width: 100%; margin: 0 auto; }
+}

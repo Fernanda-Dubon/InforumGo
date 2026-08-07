@@ -1,0 +1,9 @@
+.tz-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--tz-gray-100);
+}
+.tz-content {
+  flex: 1;
+  min-width: 0;
+}

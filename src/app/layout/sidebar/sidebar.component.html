@@ -1,0 +1,46 @@
+<aside class="tz-sidebar">
+  <a routerLink="/dashboard" class="tz-brand">
+    <img src="assets/img/final.png" alt="InforumGo" class="tz-brand-mark">
+    <div class="tz-brand-text">
+      <span class="tz-brand-name">Inforum<span class="brand-accent">Go</span></span>
+      <span class="tz-brand-tag">Gestión RRHH &amp; Comercial</span>
+    </div>
+  </a>
+
+  <nav class="tz-nav">
+    <a
+      class="tz-main-link"
+      routerLink="/dashboard"
+      routerLinkActive="active">
+      <i class="bi bi-speedometer2"></i>
+      <span>Panel Principal</span>
+    </a>
+
+    <div class="tz-section" *ngFor="let section of sections">
+      <div class="tz-section-title">
+        <span class="tz-dot"></span>
+        {{ section.title }}
+      </div>
+
+      <a
+        *ngFor="let link of section.links"
+        class="tz-link"
+        [routerLink]="link.path"
+        routerLinkActive="active">
+        <i class="bi" [ngClass]="link.icon"></i>
+        <span>{{ link.label }}</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="tz-user">
+    <div class="avatar-circle">{{ currentUser.name.charAt(0) }}</div>
+    <div class="tz-user-info">
+      <span class="tz-user-name">{{ currentUser.name }}</span>
+      <span class="tz-user-email">{{ currentUser.email }}</span>
+    </div>
+  </div>
+  <a routerLink="/login" class="tz-logout">
+    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+  </a>
+</aside>

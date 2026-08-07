@@ -1,0 +1,75 @@
+<div class="page-wrap msg-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Mensajería</h1>
+      <p class="page-subtitle">Correo integrado con el CRM comercial para dar seguimiento a clientes.</p>
+    </div>
+    <button class="btn-tz-accent"><i class="bi bi-pencil-square me-1"></i> Nuevo mensaje</button>
+  </div>
+
+  <div class="tz-card msg-shell">
+    <div class="msg-list">
+      <div class="msg-search search-input">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control" placeholder="Buscar conversación...">
+      </div>
+      <div
+        class="msg-item"
+        *ngFor="let c of conversaciones"
+        [class.active]="c === activa"
+        (click)="seleccionar(c)">
+        <div class="avatar-circle">{{ c.cliente.charAt(0) }}</div>
+        <div class="msg-item-body">
+          <div class="msg-item-top">
+            <span class="msg-item-name">{{ c.cliente }}</span>
+            <span class="msg-item-time">{{ c.hora }}</span>
+          </div>
+          <span class="msg-item-empresa">{{ c.empresa }}</span>
+          <span class="msg-item-preview">{{ c.ultimoMensaje }}</span>
+          <span class="badge-tz warning mt-1" *ngIf="c.advertencia" style="width: fit-content;">
+            <i class="bi bi-exclamation-triangle-fill"></i> Ya contactado
+          </span>
+        </div>
+        <span class="msg-unread" *ngIf="c.noLeidos">{{ c.noLeidos }}</span>
+      </div>
+    </div>
+
+    <div class="msg-thread">
+      <div class="msg-thread-header">
+        <div class="avatar-circle">{{ activa.cliente.charAt(0) }}</div>
+        <div>
+          <div class="msg-thread-name">{{ activa.cliente }}</div>
+          <div class="msg-thread-empresa">{{ activa.empresa }}</div>
+        </div>
+        <div class="msg-thread-actions">
+          <button class="icon-btn"><i class="bi bi-telephone"></i></button>
+          <button class="icon-btn"><i class="bi bi-info-circle"></i></button>
+        </div>
+      </div>
+
+      <div class="msg-thread-warning" *ngIf="activa.advertencia">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        Este cliente ya fue contactado previamente por correo. Verifica el historial antes de enviar un nuevo mensaje.
+      </div>
+
+      <div class="msg-bubbles">
+        <div class="bubble" *ngFor="let m of mensajes" [class.mine]="m.autor === 'yo'">
+          <p>{{ m.texto }}</p>
+          <span>{{ m.hora }}</span>
+        </div>
+      </div>
+
+      <div class="msg-composer">
+        <button class="icon-btn"><i class="bi bi-paperclip"></i></button>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Escribe un mensaje..."
+          [(ngModel)]="nuevoMensaje"
+          (keyup.enter)="enviar()">
+        <button class="btn-tz-primary" (click)="enviar()"><i class="bi bi-send"></i></button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Panel Principal</span>
+      <h1 class="page-title">Hola👋</h1>
+      <p class="page-subtitle">Este es el resumen de hoy entre Recursos Humanos y Comercial.</p>
+    </div>
+    <button class="btn-tz-accent"><i class="bi bi-download me-1"></i> Exportar reporte</button>
+  </div>
+
+  <h2 class="section-title">Recursos Humanos</h2>
+  <div class="kpi-grid">
+    <div class="tz-card kpi-card" *ngFor="let k of kpisRrhh">
+      <div class="kpi-icon"><i class="bi" [ngClass]="k.icon"></i></div>
+      <div>
+        <div class="kpi-value">{{ k.value }}</div>
+        <div class="kpi-label">{{ k.label }}</div>
+        <div class="kpi-trend">{{ k.trend }}</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Comercial</h2>
+  <div class="kpi-grid">
+    <div class="tz-card kpi-card accent" *ngFor="let k of kpisComercial">
+      <div class="kpi-icon accent"><i class="bi" [ngClass]="k.icon"></i></div>
+      <div>
+        <div class="kpi-value">{{ k.value }}</div>
+        <div class="kpi-label">{{ k.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row-grid">
+    <div class="tz-card">
+      <div class="tz-card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="card-block-title">Ausencias de hoy</h3>
+          <a href="javascript:void(0)" class="see-all">Ver calendario</a>
+        </div>
+        <table class="tz-table w-100">
+          <thead>
+            <tr><th>Colaborador</th><th>Área</th><th>Tipo</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of ausenciasHoy">
+              <td>{{ a.nombre }}</td>
+              <td>{{ a.area }}</td>
+              <td>{{ a.tipo }}</td>
+              <td><span class="badge-tz" [ngClass]="estadoBadge(a.estado)">{{ a.estado }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tz-card">
+      <div class="tz-card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="card-block-title">Actividad comercial reciente</h3>
+          <a href="javascript:void(0)" class="see-all">Ver todo</a>
+        </div>
+        <table class="tz-table w-100">
+          <thead>
+            <tr><th>Cliente</th><th>Canal</th><th>Estado</th><th>Responsable</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of actividadComercial">
+              <td>{{ c.cliente }}</td>
+              <td>{{ c.canal }}</td>
+              <td><span class="badge-tz" [ngClass]="estadoBadge(c.estado)">{{ c.estado }}</span></td>
+              <td>{{ c.responsable }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
