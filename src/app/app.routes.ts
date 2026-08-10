@@ -16,12 +16,14 @@ import { AnunciosComponent } from './pages/novedades/anuncios/anuncios.component
 import { CalendarioAusenciasComponent } from './pages/novedades/calendario-ausencias/calendario-ausencias.component';
 import { UsuariosComponent } from './pages/configuracion/usuarios/usuarios.component';
 import { RolesPermisosComponent } from './pages/configuracion/roles-permisos/roles-permisos.component';
+import { authGuard } from './core/auth.guard';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   {
     path: '',
     component: MainComponent,
+    canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },

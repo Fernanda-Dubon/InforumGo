@@ -35,8 +35,10 @@
         <a href="javascript:void(0)" class="forgot-link">¿Olvidaste tu contraseña?</a>
       </div>
 
-      <button type="submit" class="btn-tz-accent w-100 login-submit">
-        Iniciar sesión <i class="bi bi-arrow-right ms-1"></i>
+      <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+      <button type="submit" class="btn-tz-accent w-100 login-submit" [disabled]="cargando">
+       {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }} <i class="bi bi-arrow-right ms-1"></i>
       </button>
     </form>
 

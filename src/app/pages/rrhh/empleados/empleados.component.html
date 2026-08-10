@@ -15,10 +15,10 @@
           <i class="bi bi-search"></i>
           <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="search" name="search">
         </div>
-        <select class="form-select">
+        <!-- <select class="form-select">
           <option>Todos los estados</option>
         </select>
-        <button class="btn-tz-ghost"><i class="bi bi-funnel me-1"></i> Filtros</button>
+        <button class="btn-tz-ghost"><i class="bi bi-funnel me-1"></i> Filtros</button> -->
       </div>
 
       <div class="table-scroll">
@@ -48,8 +48,7 @@
       </div>
 
       <div class="table-footer">
-        <span>Mostrando {{ filteredRows.length }} de {{ rows.length }} registros</span>
-        <span> Página 1 de 1</span>
+        <span class="pie-page">Mostrando {{ filteredRows.length }} de {{ rows.length }} registros </span>
       </div>
     </div>
   </div>

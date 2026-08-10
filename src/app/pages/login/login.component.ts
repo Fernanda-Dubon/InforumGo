@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -14,10 +15,24 @@ export class LoginComponent {
   email = '';
   password = '';
   showPassword = false;
+  errorMensaje = '';
+  cargando = false;
 
-  constructor(private router: Router) {}
+  constructor(private auth: AuthService, private router: Router) {}
 
   onSubmit(): void {
-    this.router.navigate(['/dashboard']);
+    this.errorMensaje = '';
+    this.cargando = true;
+
+    this.auth.login(this.email, this.password).subscribe({
+      next: () => {
+        this.cargando = false;
+        this.router.navigate(['/dashboard']);
+      },
+      error: () => {
+        this.cargando = false;
+        this.errorMensaje = 'Correo o contraseña incorrectos';
+      }
+    });
   }
 }
