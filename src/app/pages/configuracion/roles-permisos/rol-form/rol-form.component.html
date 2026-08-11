@@ -1,0 +1,71 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Configuración</span>
+      <h1 class="page-title">{{ esEdicion ? 'Editar Rol' : 'Nuevo Rol' }}</h1>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <form *ngIf="!cargando" (ngSubmit)="guardar()">
+    <div class="tz-card tz-card-body mb-3">
+      <label class="form-label">Nombre del Rol</label>
+      <input type="text" class="form-control" placeholder="Ej: administrador" [(ngModel)]="nombre" name="nombre" required>
+      <label class="labelformrol">Descripción</label>
+      <input type="text" class="form-control" placeholder="Ej: Acceso Total" [(ngModel)]="descripcion" name="descripcion" required>
+    </div>
+
+    <div class="tz-card tz-card-body mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <span class="page-eyebrow mb-0">Permisos</span>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn-tz-ghost btn-sm" (click)="seleccionarTodo()">
+          <i class="bi bi-check2-all"></i> Seleccionar todo
+        </button>
+        <button type="button" class="btn-tz-ghost btn-sm" (click)="deseleccionarTodo()">
+          <i class="bi bi-x-lg"></i> Deseleccionar todo
+        </button>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6" *ngFor="let grupo of grupos">
+        <div class="tz-card tz-card-body h-100">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi" [ngClass]="grupo.icon"></i>
+              <strong>{{ grupo.label }}</strong>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox"
+                     [checked]="moduloCompleto(grupo)"
+                     (change)="alternarModulo(grupo)">
+              <label class="form-check-label small text-muted">Todo</label>
+            </div>
+          </div>
+
+          <div class="permiso-row" *ngFor="let permiso of grupo.permisos">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox"
+                     [id]="'permiso-' + permiso.id"
+                     [checked]="estaMarcado(permiso.id)"
+                     (change)="alternarPermiso(permiso.id)">
+              <label class="form-check-label" [for]="'permiso-' + permiso.id">
+                {{ permiso.descripcion }}
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : 'Guardar' }}
+      </button>
+      <a routerLink="/configuracion/roles-permisos" class="btn-tz-ghost">Cancelar</a>
+    </div>
+  </form>
+</div>

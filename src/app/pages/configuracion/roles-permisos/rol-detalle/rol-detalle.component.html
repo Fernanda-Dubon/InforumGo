@@ -1,0 +1,25 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Configuración</span>
+      <h1 class="page-title">Rol: {{ rol?.nombre }}</h1>
+    </div>
+    <a routerLink="/configuracion/roles-permisos" class="btn-volver">
+      <i class="bi bi-arrow-left"></i> Volver
+    </a>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <div class="tz-card tz-card-body" *ngIf="!cargando && rol">
+    <p class="text-muted" *ngIf="rol.descripcion">{{ rol.descripcion }}</p>
+
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <span class="badge-tz-permiso" *ngFor="let permiso of rol.permisos">
+        {{ permiso.descripcion }}
+      </span>
+    </div>
+
+    <p class="text-muted mt-3" *ngIf="!rol.permisos?.length">Este rol no tiene permisos asignados.</p>
+  </div>
+</div>

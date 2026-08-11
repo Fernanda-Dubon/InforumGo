@@ -17,6 +17,11 @@ import { CalendarioAusenciasComponent } from './pages/novedades/calendario-ausen
 import { UsuariosComponent } from './pages/configuracion/usuarios/usuarios.component';
 import { RolesPermisosComponent } from './pages/configuracion/roles-permisos/roles-permisos.component';
 import { authGuard } from './core/auth.guard';
+import { RolFormComponent } from './pages/configuracion/roles-permisos/rol-form/rol-form.component';
+import { RolDetalleComponent } from './pages/configuracion/roles-permisos/rol-detalle/rol-detalle.component';
+import { UsuarioFormComponent } from './pages/configuracion/usuarios/usuario-form/usuario-form.component';
+import { UsuarioDetalleComponent } from './pages/configuracion/usuarios/usuario-detalle/usuario-detalle.component';
+
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -45,6 +50,20 @@ export const routes: Routes = [
 
       { path: 'configuracion/usuarios', component: UsuariosComponent },
       { path: 'configuracion/roles-permisos', component: RolesPermisosComponent },
+
+      { path: 'configuracion/roles-permisos', component: RolesPermisosComponent },
+      { path: 'configuracion/roles-permisos/nuevo', component: RolFormComponent },
+      { path: 'configuracion/roles-permisos/:id', component: RolDetalleComponent },
+      { path: 'configuracion/roles-permisos/:id/editar', component: RolFormComponent },
+
+      { path: 'configuracion/usuarios', component: UsuariosComponent },
+      { path: 'configuracion/usuarios/nuevo', component: UsuarioFormComponent },
+      { path: 'configuracion/usuarios/:id/editar', component: UsuarioFormComponent },
+
+      { path: 'configuracion/usuarios', component: UsuariosComponent },
+      { path: 'configuracion/usuarios/nuevo', component: UsuarioFormComponent },
+      { path: 'configuracion/usuarios/:id', component: UsuarioDetalleComponent },
+      { path: 'configuracion/usuarios/:id/editar', component: UsuarioFormComponent },
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

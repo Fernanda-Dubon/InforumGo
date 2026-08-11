@@ -1,27 +1,49 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { RolesService } from '../../../core/roles.service';
+import { Rol } from '../../../core/models/rol.model';
 
 @Component({
   selector: 'app-roles-permisos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './roles-permisos.component.html',
   styleUrls: ['./roles-permisos.component.scss']
 })
-export class RolesPermisosComponent {
-  columns = ["Rol", "Descripción", "Usuarios asignados"];
-  rows = [["Administrador", "Control total del sistema", "1"], ["Jefe de Área", "Gestiona únicamente a su equipo", "6"], ["Empleado", "Solicitudes y consultas propias", "79"], ["Comercial", "Módulo de clientes y dashboard", "4"]];
+export class RolesPermisosComponent implements OnInit {
+  roles: Rol[] = [];
   search = '';
+  cargando = true;
 
-  badgeClass(valor: string): string {
-    const map: Record<string, string> = {"Activo": "success", "Aprobado": "success", "Interesado": "info", "Reunión agendada": "info", "Pendiente": "warning", "Rechazado": "danger", "Inactivo": "neutral", "Incapacidad": "danger", "Vacaciones": "warning", "Nuevo": "neutral", "—": "neutral"};
-    return map[valor] ?? 'neutral';
+  constructor(private rolesService: RolesService) {}
+
+  ngOnInit(): void {
+    this.cargar();
   }
 
-  get filteredRows() {
-    if (!this.search.trim()) return this.rows;
+  cargar(): void {
+    this.cargando = true;
+    this.rolesService.listar().subscribe({
+      next: (data) => { this.roles = data; this.cargando = false; },
+      error: () => { this.cargando = false; }
+    });
+  }
+
+  get rolesFiltrados(): Rol[] {
+    if (!this.search.trim()) return this.roles;
     const q = this.search.toLowerCase();
-    return this.rows.filter(r => r.some(cell => String(cell).toLowerCase().includes(q)));
+    return this.roles.filter(r => r.nombre.toLowerCase().includes(q));
+  }
+
+  eliminar(rol: Rol): void {
+    const confirmado = confirm(`¿Eliminar el rol "${rol.nombre}"? Esta acción no se puede deshacer.`);
+    if (!confirmado) return;
+
+    this.rolesService.eliminar(rol.id).subscribe({
+      next: () => this.cargar(),
+      error: () => alert('No se pudo eliminar el rol')
+    });
   }
 }

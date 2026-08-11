@@ -3,53 +3,62 @@
     <div>
       <span class="page-eyebrow">Configuración</span>
       <h1 class="page-title">Roles y Permisos</h1>
-      <p class="page-subtitle">Permisos diferenciados por cada rol.</p>
+      <p class="page-subtitle">Administra los roles y permisos del sistema.</p>
     </div>
-    <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nuevo rol</button>
+    <a routerLink="/configuracion/roles-permisos/nuevo" class="btn-tz-accent">
+      <i class="bi bi-plus-lg me-1"></i> Agregar Rol
+    </a>
   </div>
 
-  <div class="tz-card">
-    <div class="tz-card-body">
-      <div class="filter-bar">
-        <div class="search-input">
-          <i class="bi bi-search"></i>
-          <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="search" name="search">
-        </div>
-        <!-- <select class="form-select">
-          <option>Todos los estados</option>
-        </select>
-        <button class="btn-tz-ghost"><i class="bi bi-funnel me-1"></i> Filtros</button> -->
-      </div>
-
-      <div class="table-scroll">
-        <table class="tz-table w-100">
-          <thead>
-            <tr>
-              <th *ngFor="let c of columns">{{ c }}</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of filteredRows">
-              <ng-container *ngFor="let cell of row; let last = last; let i = index">
-                <td>{{ cell }}</td>
-              </ng-container>
-              <td>
-                <div class="row-actions">
-                  <button class="icon-btn"><i class="bi bi-eye"></i></button>
-                  <button class="icon-btn"><i class="bi bi-pencil"></i></button>
-                  <button class="icon-btn"><i class="bi bi-trash"></i></button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="table-footer">
-        <span>Mostrando {{ filteredRows.length }} de {{ rows.length }} registros</span>
-        <span> Página 1 de 1</span>
-      </div>
+  <div class="tz-card tz-card-body">
+    <div class="search-input mb-3">
+      <i class="bi bi-search"></i>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Buscar rol..."
+        [(ngModel)]="search"
+      >
     </div>
+
+    <div *ngIf="cargando" class="text-center text-muted py-4">
+      Cargando roles...
+    </div>
+
+    <table class="tz-table w-100" *ngIf="!cargando">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Creado el</th>
+          <th>descripción</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rol of rolesFiltrados">
+          <td>{{ rol.nombre }}</td>
+          <td>{{ rol.creado_en | date:'yyyy-MM-dd HH:mm' }}</td>
+          <td>{{ rol.descripcion }}</td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <a [routerLink]="['/configuracion/roles-permisos', rol.id]" class="icon-btn" title="Ver">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a [routerLink]="['/configuracion/roles-permisos', rol.id, 'editar']" class="icon-btn" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button class="icon-btn" (click)="eliminar(rol)" title="Eliminar">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="rolesFiltrados.length === 0">
+          <td colspan="3" class="text-center text-muted py-4">
+            No se encontraron roles
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>

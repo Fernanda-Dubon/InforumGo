@@ -1,0 +1,5 @@
+.permiso-row {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--tz-gray-100);
+  &:last-child { border-bottom: none; }
+}

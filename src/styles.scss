@@ -135,6 +135,16 @@ a { text-decoration: none; }
 }
 .btn-tz-ghost:hover { background: var(--tz-gray-100); }
 
+.btn-volver{
+  background: var( --tz-gray-700);
+  border: 1px solid var(--tz-gray-300);
+  color: var(--tz-gray-100);
+  border-radius: var(--tz-radius-sm);
+  padding: .55rem 1.1rem;
+  font-weight: 600;
+}
+
+
 .tz-table thead th {
   text-transform: uppercase;
   font-size: .7rem;
@@ -142,9 +152,10 @@ a { text-decoration: none; }
   color: var(--tz-gray-500);
   border-bottom: 2px solid var(--tz-gray-300);
   font-weight: 700;
-  padding-bottom: 12px;
+  padding: 0 10px 12px; 
   text-align: center;
-}
+}  
+
 .tz-table tbody td {
   padding: 14px 10px;
   vertical-align: middle;
@@ -177,7 +188,20 @@ a { text-decoration: none; }
   font-size: .85rem;
 }
 
-.form-label { font-weight: 600; color: var(--tz-gray-700); font-size: .85rem; }
+.form-label { 
+  font-weight: 600;
+  color: var(--tz-gray-700);
+  font-size: .85rem; 
+}
+
+.labelformrol{ 
+  font-weight: 600; 
+  color: var(--tz-gray-700); 
+  font-size: .85rem; 
+  padding-top: 15px;
+  padding-bottom: 3px;
+}
+
 .form-control, .form-select {
   border-radius: var(--tz-radius-sm);
   border: 1px solid var(--tz-gray-300);
@@ -204,6 +228,7 @@ a { text-decoration: none; }
   .row-actions {
     display: flex;
     gap: 8px;
+    justify-content: flex-end;
   }
 
   .icon-btn {
@@ -221,5 +246,21 @@ a { text-decoration: none; }
   .icon-btn:nth-child(1) { background-color: #1e2a3a; } /* Ver */
   .icon-btn:nth-child(2) { background-color: #5b7290; } /* Editar */
   .icon-btn:nth-child(3) { background-color: #e74c3c; } /* Eliminar */
+  .icon-btn:nth-child(4) { background-color: #1F2937;} 
 
   .icon-btn:hover { opacity: 0.85; }
+
+  /*background de label de permisos*/
+  .badge-tz-permiso {
+  background: var(--tz-blue-800);
+  color: var(--tz-white);
+  font-weight: 600;
+  font-size: .78rem;
+  padding: .4em .9em;
+  border-radius: 999px;
+}
+
+.col-actions {
+  text-align: right;
+}
+

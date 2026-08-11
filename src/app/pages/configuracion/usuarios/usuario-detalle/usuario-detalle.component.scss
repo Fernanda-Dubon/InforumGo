@@ -1,0 +1,23 @@
+.detalle-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.detalle-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detalle-valor {
+  color: var(--tz-gray-900);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .detalle-grid {
+    grid-template-columns: 1fr;
+  }
+}
