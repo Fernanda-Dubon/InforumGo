@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../core/auth.service'
 
 @Component({
   selector: 'app-dashboard',
@@ -9,6 +10,16 @@ import { CommonModule } from '@angular/common';
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent {
+  constructor(private auth: AuthService) {}
+
+  get puedeVerRrhh(): boolean {
+    return this.auth.tienePermiso('dashboard.ver_rrhh');
+  }
+
+  get puedeVerComercial(): boolean {
+    return this.auth.tienePermiso('dashboard.ver_comercial');
+  }
+
   kpisRrhh = [
     { label: 'Solicitudes pendientes', value: '12', icon: 'bi-hourglass-split', trend: '+3 hoy' },
     { label: 'Colaboradores activos', value: '86', icon: 'bi-people', trend: '+2 este mes' },

@@ -1,17 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../core/auth.service';
 
-interface NavLink {
-  label: string;
-  path: string;
-  icon: string;
-}
-
-interface NavSection {
-  title: string;
-  links: NavLink[];
-}
+interface NavLink { label: string; path: string; icon: string; permiso: string; }
+interface NavSection { title: string; links: NavLink[]; }
 
 @Component({
   selector: 'app-sidebar',
@@ -20,46 +13,65 @@ interface NavSection {
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })
-export class SidebarComponent {
-  readonly sections: NavSection[] = [
+export class SidebarComponent implements OnInit {
+  private readonly todasLasSecciones: NavSection[] = [
     {
       title: 'Recursos Humanos',
       links: [
-        { label: 'Empleados', path: '/rrhh/empleados', icon: 'bi-people' },
-        { label: 'Departamentos', path: '/rrhh/departamentos', icon: 'bi-diagram-3' },
-        { label: 'Puestos', path: '/rrhh/puestos', icon: 'bi-briefcase' },
-        { label: 'Permisos', path: '/rrhh/permisos', icon: 'bi-file-earmark-text' },
-        { label: 'Incapacidades', path: '/rrhh/incapacidades', icon: 'bi-file-medical' },
-        { label: 'Vacaciones', path: '/rrhh/vacaciones', icon: 'bi-sun' },
+        { label: 'Empleados', path: '/rrhh/empleados', icon: 'bi-people', permiso: 'empleados.ver' },
+        { label: 'Departamentos', path: '/rrhh/departamentos', icon: 'bi-diagram-3', permiso: 'departamentos.ver' },
+        { label: 'Puestos', path: '/rrhh/puestos', icon: 'bi-briefcase', permiso: 'puestos.ver' },
+        { label: 'Permisos', path: '/rrhh/permisos', icon: 'bi-file-earmark-text', permiso: 'permisos.ver' },
+        { label: 'Incapacidades', path: '/rrhh/incapacidades', icon: 'bi-file-medical', permiso: 'incapacidades.ver' },
+        { label: 'Vacaciones', path: '/rrhh/vacaciones', icon: 'bi-sun', permiso: 'vacaciones.ver' },
       ]
     },
     {
       title: 'Comercial',
       links: [
-        { label: 'Clientes', path: '/comercial/clientes', icon: 'bi-building' },
-        { label: 'Origen', path: '/comercial/origen-canal', icon: 'bi-signpost-split' },
-        { label: 'Mensajería', path: '/comercial/mensajeria', icon: 'bi-chat-dots' },
-        { label: 'Historial Cliente', path: '/comercial/historial-cliente', icon: 'bi-clock-history' },
+        { label: 'Clientes', path: '/comercial/clientes', icon: 'bi-building', permiso: 'clientes.ver' },
+        { label: 'Origen', path: '/comercial/origen-canal', icon: 'bi-signpost-split', permiso: 'canal_msj.ver' },
+        { label: 'Mensajería', path: '/comercial/mensajeria', icon: 'bi-chat-dots', permiso: 'mensajes.ver' },
+        { label: 'Historial Cliente', path: '/comercial/historial-cliente', icon: 'bi-clock-history', permiso: 'historial.ver' },
       ]
     },
     {
       title: 'Novedades',
       links: [
-        { label: 'Anuncios', path: '/novedades/anuncios', icon: 'bi-megaphone' },
-        { label: 'Calendario de Ausencias', path: '/novedades/calendario-ausencias', icon: 'bi-calendar3' },
+        { label: 'Anuncios', path: '/novedades/anuncios', icon: 'bi-megaphone', permiso: 'anuncios.ver' },
+        { label: 'Calendario de Ausencias', path: '/novedades/calendario-ausencias', icon: 'bi-calendar3', permiso: 'calendario.ver' },
       ]
     },
     {
       title: 'Configuración',
       links: [
-        { label: 'Usuarios', path: '/configuracion/usuarios', icon: 'bi-person-gear' },
-        { label: 'Roles Y Permisos', path: '/configuracion/roles-permisos', icon: 'bi-shield-lock' },
+        { label: 'Usuarios', path: '/configuracion/usuarios', icon: 'bi-person-gear', permiso: 'usuarios.ver' },
+        { label: 'Roles Y Permisos', path: '/configuracion/roles-permisos', icon: 'bi-shield-lock', permiso: 'roles.ver' },
       ]
     }
   ];
 
-  currentUser = {
-    name: 'Fernanda Dubón',
-    email: 'fernandndr005@gmail.com'
-  };
+  sections: NavSection[] = [];
+  currentUser = { name: '', email: '' };
+
+  constructor(private auth: AuthService) {}
+
+  ngOnInit(): void {
+    this.sections = this.todasLasSecciones
+      .map(seccion => ({
+        ...seccion,
+        links: seccion.links.filter(link => this.auth.tienePermiso(link.permiso))
+      }))
+      .filter(seccion => seccion.links.length > 0);
+
+    const usuario = this.auth.getUsuario();
+    this.currentUser = {
+      name: usuario?.nombre || '',
+      email: usuario?.email || ''
+    };
+  }
+
+  cerrarSesion(): void {
+    this.auth.logout();
+  }
 }

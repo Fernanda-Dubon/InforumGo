@@ -8,31 +8,35 @@
     <button class="btn-tz-accent"><i class="bi bi-download me-1"></i> Exportar reporte</button>
   </div>
 
-  <h2 class="section-title">Recursos Humanos</h2>
-  <div class="kpi-grid">
-    <div class="tz-card kpi-card" *ngFor="let k of kpisRrhh">
-      <div class="kpi-icon"><i class="bi" [ngClass]="k.icon"></i></div>
-      <div>
-        <div class="kpi-value">{{ k.value }}</div>
-        <div class="kpi-label">{{ k.label }}</div>
-        <div class="kpi-trend">{{ k.trend }}</div>
+  <ng-container *ngIf="puedeVerRrhh">
+    <h2 class="section-title">Recursos Humanos</h2>
+    <div class="kpi-grid">
+      <div class="tz-card kpi-card" *ngFor="let k of kpisRrhh">
+        <div class="kpi-icon"><i class="bi" [ngClass]="k.icon"></i></div>
+        <div>
+          <div class="kpi-value">{{ k.value }}</div>
+          <div class="kpi-label">{{ k.label }}</div>
+          <div class="kpi-trend">{{ k.trend }}</div>
+        </div>
       </div>
     </div>
-  </div>
+  </ng-container>
 
-  <h2 class="section-title">Comercial</h2>
-  <div class="kpi-grid">
-    <div class="tz-card kpi-card accent" *ngFor="let k of kpisComercial">
-      <div class="kpi-icon accent"><i class="bi" [ngClass]="k.icon"></i></div>
-      <div>
-        <div class="kpi-value">{{ k.value }}</div>
-        <div class="kpi-label">{{ k.label }}</div>
+  <ng-container *ngIf="puedeVerComercial">
+    <h2 class="section-title">Comercial</h2>
+    <div class="kpi-grid">
+      <div class="tz-card kpi-card accent" *ngFor="let k of kpisComercial">
+        <div class="kpi-icon accent"><i class="bi" [ngClass]="k.icon"></i></div>
+        <div>
+          <div class="kpi-value">{{ k.value }}</div>
+          <div class="kpi-label">{{ k.label }}</div>
+        </div>
       </div>
     </div>
-  </div>
+  </ng-container>
 
   <div class="row-grid">
-    <div class="tz-card">
+    <div class="tz-card" *ngIf="puedeVerRrhh">
       <div class="tz-card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h3 class="card-block-title">Ausencias de hoy</h3>
@@ -54,7 +58,7 @@
       </div>
     </div>
 
-    <div class="tz-card">
+    <div class="tz-card" *ngIf="puedeVerComercial">
       <div class="tz-card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h3 class="card-block-title">Actividad comercial reciente</h3>

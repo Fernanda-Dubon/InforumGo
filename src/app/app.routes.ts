@@ -21,7 +21,7 @@ import { RolFormComponent } from './pages/configuracion/roles-permisos/rol-form/
 import { RolDetalleComponent } from './pages/configuracion/roles-permisos/rol-detalle/rol-detalle.component';
 import { UsuarioFormComponent } from './pages/configuracion/usuarios/usuario-form/usuario-form.component';
 import { UsuarioDetalleComponent } from './pages/configuracion/usuarios/usuario-detalle/usuario-detalle.component';
-
+import { permisoGuard } from './core/permiso.guard';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -33,37 +33,30 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
 
-      { path: 'rrhh/empleados', component: EmpleadosComponent },
-      { path: 'rrhh/departamentos', component: DepartamentosComponent },
-      { path: 'rrhh/puestos', component: PuestosComponent },
-      { path: 'rrhh/permisos', component: PermisosComponent },
-      { path: 'rrhh/incapacidades', component: IncapacidadesComponent },
-      { path: 'rrhh/vacaciones', component: VacacionesComponent },
+      { path: 'rrhh/empleados', component: EmpleadosComponent, canActivate: [permisoGuard], data: { permiso: 'empleados.ver' } },
+      { path: 'rrhh/departamentos', component: DepartamentosComponent, canActivate: [permisoGuard], data: { permiso: 'departamentos.ver' } },
+      { path: 'rrhh/puestos', component: PuestosComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.ver' } },
+      { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
+      { path: 'rrhh/incapacidades', component: IncapacidadesComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
+      { path: 'rrhh/vacaciones', component: VacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
 
-      { path: 'comercial/clientes', component: ClientesComponent },
-      { path: 'comercial/origen-canal', component: OrigenCanalComponent },
-      { path: 'comercial/mensajeria', component: MensajeriaComponent },
-      { path: 'comercial/historial-cliente', component: HistorialClienteComponent },
+      { path: 'comercial/clientes', component: ClientesComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.ver' } },
+      { path: 'comercial/origen-canal', component: OrigenCanalComponent, canActivate: [permisoGuard], data: { permiso: 'canal_msj.ver' } },
+      { path: 'comercial/mensajeria', component: MensajeriaComponent, canActivate: [permisoGuard], data: { permiso: 'mensajes.ver' } },
+      { path: 'comercial/historial-cliente', component: HistorialClienteComponent, canActivate: [permisoGuard], data: { permiso: 'historial.ver' } },
 
-      { path: 'novedades/anuncios', component: AnunciosComponent },
-      { path: 'novedades/calendario-ausencias', component: CalendarioAusenciasComponent },
+      { path: 'novedades/anuncios', component: AnunciosComponent, canActivate: [permisoGuard], data: { permiso: 'anuncios.ver' } },
+      { path: 'novedades/calendario-ausencias', component: CalendarioAusenciasComponent, canActivate: [permisoGuard], data: { permiso: 'calendario.ver' } },
 
-      { path: 'configuracion/usuarios', component: UsuariosComponent },
-      { path: 'configuracion/roles-permisos', component: RolesPermisosComponent },
+      { path: 'configuracion/usuarios', component: UsuariosComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.ver' } },
+      { path: 'configuracion/usuarios/nuevo', component: UsuarioFormComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.crear' } },
+      { path: 'configuracion/usuarios/:id', component: UsuarioDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.ver' } },
+      { path: 'configuracion/usuarios/:id/editar', component: UsuarioFormComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.editar' } },
 
-      { path: 'configuracion/roles-permisos', component: RolesPermisosComponent },
-      { path: 'configuracion/roles-permisos/nuevo', component: RolFormComponent },
-      { path: 'configuracion/roles-permisos/:id', component: RolDetalleComponent },
-      { path: 'configuracion/roles-permisos/:id/editar', component: RolFormComponent },
-
-      { path: 'configuracion/usuarios', component: UsuariosComponent },
-      { path: 'configuracion/usuarios/nuevo', component: UsuarioFormComponent },
-      { path: 'configuracion/usuarios/:id/editar', component: UsuarioFormComponent },
-
-      { path: 'configuracion/usuarios', component: UsuariosComponent },
-      { path: 'configuracion/usuarios/nuevo', component: UsuarioFormComponent },
-      { path: 'configuracion/usuarios/:id', component: UsuarioDetalleComponent },
-      { path: 'configuracion/usuarios/:id/editar', component: UsuarioFormComponent },
+      { path: 'configuracion/roles-permisos', component: RolesPermisosComponent, canActivate: [permisoGuard], data: { permiso: 'roles.ver' } },
+      { path: 'configuracion/roles-permisos/nuevo', component: RolFormComponent, canActivate: [permisoGuard], data: { permiso: 'roles.crear' } },
+      { path: 'configuracion/roles-permisos/:id', component: RolDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'roles.ver' } },
+      { path: 'configuracion/roles-permisos/:id/editar', component: RolFormComponent, canActivate: [permisoGuard], data: { permiso: 'roles.editar' } },
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

@@ -3,14 +3,22 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 
+interface UsuarioSesion {
+  id: number;
+  nombre: string;
+  email: string;
+  rolId: number;
+  permisos: string[];
+}
+
 interface LoginResponse {
   token: string;
-  usuario: { id: number; nombre: string; email: string; rol: string };
+  usuario: UsuarioSesion;
 }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private apiUrl = 'http://localhost:3000/api/auth'; // ajusta al puerto/URL de tu backend
+  private apiUrl = 'http://localhost:3000/api/auth';
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -37,8 +45,25 @@ export class AuthService {
     return !!this.getToken();
   }
 
-  getUsuario() {
+  getUsuario(): UsuarioSesion | null {
     const data = localStorage.getItem('usuario');
     return data ? JSON.parse(data) : null;
+  }
+
+  // ----helpers de permisos ----
+
+  getPermisos(): string[] {
+    return this.getUsuario()?.permisos || [];
+  }
+
+  /** ¿El usuario tiene el permiso?*/
+  tienePermiso(codigo: string): boolean {
+    return this.getPermisos().includes(codigo);
+  }
+
+  /** ¿El usuario tiene AL MENOS UNO de estos permisos? */
+  tieneAlgunPermiso(codigos: string[]): boolean {
+    const propios = this.getPermisos();
+    return codigos.some(c => propios.includes(c));
   }
 }
