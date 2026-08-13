@@ -3,52 +3,65 @@
     <div>
       <span class="page-eyebrow">Recursos Humanos</span>
       <h1 class="page-title">Empleados</h1>
-      <p class="page-subtitle">Ficha digital y estado de cada colaborador de la organización.</p>
+      <p class="page-subtitle">Administra el personal activo e inactivo de la empresa.</p>
     </div>
-    <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nuevo colaborador</button>
+    <a routerLink="/rrhh/empleados/nuevo" class="btn-tz-primary">
+      <i class="bi bi-plus-lg"></i> Agregar Empleado
+    </a>
   </div>
 
-  <div class="tz-card">
-    <div class="tz-card-body">
-      <div class="filter-bar">
-        <div class="search-input">
-          <i class="bi bi-search"></i>
-          <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="search" name="search">
+  <div class="tz-card tz-card-body">
+    <div class="tabs-empleados mb-3">
+      <button class="tab-btn" [class.active]="vistaActual === 'activos'" (click)="vistaActual = 'activos'">
+        <i class="bi bi-person-check"></i> Activos ({{ totalActivos }})
+      </button>
+      <button class="tab-btn" [class.active]="vistaActual === 'inactivos'" (click)="vistaActual = 'inactivos'">
+        <i class="bi bi-person-x"></i> Inactivos ({{ totalInactivos }})
+      </button>
+    </div>
+
+    <div class="search-input mb-3">
+      <i class="bi bi-search"></i>
+      <input type="text" class="form-control" placeholder="Buscar por nombre, código o identidad..." [(ngModel)]="search">
+    </div>
+
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando empleados...</div>
+
+    <div *ngIf="!cargando" class="empleado-list">
+      <div class="empleado-item" *ngFor="let emp of empleadosFiltrados">
+        <div class="empleado-avatar">{{ iniciales(emp.nombre_completo) }}</div>
+
+        <div class="empleado-info">
+          <div class="empleado-nombre">{{ emp.nombre_completo }}</div>
+          <div class="empleado-meta">
+            <span>Código: <strong>{{ emp.codigo }}</strong></span>
+            <span>Identidad: <strong>{{ emp.identidad }}</strong></span>
+          </div>
+          <div class="empleado-meta">
+            <span>Puesto: <strong>{{ emp.puesto_nombre }}</strong></span>
+            <span>Departamento: <strong>{{ emp.departamento_nombre }}</strong></span>
+          </div>
         </div>
-        <!-- <select class="form-select">
-          <option>Todos los estados</option>
-        </select>
-        <button class="btn-tz-ghost"><i class="bi bi-funnel me-1"></i> Filtros</button> -->
+
+        <div class="empleado-extra">
+          <span class="empleado-extra-label">Correo</span>
+          <span>{{ emp.correo || '—' }}</span>
+        </div>
+
+        <div class="empleado-extra">
+          <span class="empleado-extra-label">Fecha de Ingreso</span>
+          <span>{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="row-actions">
+          <a [routerLink]="['/rrhh/empleados', emp.id]" class="icon-btn"><i class="bi bi-eye"></i></a>
+          <a [routerLink]="['/rrhh/empleados', emp.id, 'editar']" class="icon-btn"><i class="bi bi-pencil"></i></a>
+          <button class="icon-btn" (click)="eliminar(emp)"><i class="bi bi-trash"></i></button>
+        </div>
       </div>
 
-      <div class="table-scroll">
-        <table class="tz-table w-100">
-          <thead>
-            <tr>
-              <th *ngFor="let c of columns">{{ c }}</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of filteredRows">
-              <ng-container *ngFor="let cell of row; let last = last; let i = index">
-                <td *ngIf="last"><span class="badge-tz" [ngClass]="badgeClass(cell)">{{ cell }}</span></td>
-                <td *ngIf="!last">{{ cell }}</td>
-              </ng-container>
-              <td>
-                <div class="row-actions">
-                  <button class="icon-btn"><i class="bi bi-eye"></i></button>
-                  <button class="icon-btn"><i class="bi bi-pencil"></i></button>
-                  <button class="icon-btn"><i class="bi bi-trash"></i></button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="table-footer">
-        <span class="pie-page">Mostrando {{ filteredRows.length }} de {{ rows.length }} registros </span>
+      <div *ngIf="empleadosFiltrados.length === 0" class="text-center text-muted py-4">
+        No se encontraron empleados en esta categoría
       </div>
     </div>
   </div>

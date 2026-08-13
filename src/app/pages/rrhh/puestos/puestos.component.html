@@ -3,53 +3,42 @@
     <div>
       <span class="page-eyebrow">Recursos Humanos</span>
       <h1 class="page-title">Puestos</h1>
-      <p class="page-subtitle">Catálogo de puestos disponibles por departamento.</p>
+      <p class="page-subtitle">Posiciones disponibles dentro de cada departamento.</p>
     </div>
-    <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nuevo puesto</button>
+    <a routerLink="/rrhh/puestos/nuevo" class="btn-tz-primary">
+      <i class="bi bi-plus-lg"></i> Nuevo Puesto
+    </a>
   </div>
 
-  <div class="tz-card">
-    <div class="tz-card-body">
-      <div class="filter-bar">
-        <div class="search-input">
-          <i class="bi bi-search"></i>
-          <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="search" name="search">
-        </div>
-        <!-- <select class="form-select">
-          <option>Todos los estados</option>
-        </select>
-        <button class="btn-tz-ghost"><i class="bi bi-funnel me-1"></i> Filtros</button> -->
-      </div>
+  <div class="alert alert-danger" *ngIf="errorEliminar">{{ errorEliminar }}</div>
 
-      <div class="table-scroll">
-        <table class="tz-table w-100">
-          <thead>
-            <tr>
-              <th *ngFor="let c of columns">{{ c }}</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of filteredRows">
-              <ng-container *ngFor="let cell of row; let last = last; let i = index">
-                <td>{{ cell }}</td>
-              </ng-container>
-              <td>
-                <div class="row-actions">
-                  <button class="icon-btn"><i class="bi bi-eye"></i></button>
-                  <button class="icon-btn"><i class="bi bi-pencil"></i></button>
-                  <button class="icon-btn"><i class="bi bi-trash"></i></button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="table-footer">
-        <span>Mostrando {{ filteredRows.length }} de {{ rows.length }} registros</span>
-        <span> Página 1 de 1</span>
-      </div>
+  <div class="tz-card tz-card-body">
+    <div class="search-input mb-3">
+      <i class="bi bi-search"></i>
+      <input type="text" class="form-control" placeholder="Buscar puesto o departamento..." [(ngModel)]="search">
     </div>
+
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+    <table class="tz-table w-100" *ngIf="!cargando">
+      <thead>
+        <tr><th>Nombre</th><th>Departamento</th><th class="col-actions">Acciones</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filtrados">
+          <td>{{ p.nombre }}</td>
+          <td>{{ p.departamento_nombre }}</td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <a [routerLink]="['/rrhh/puestos', p.id, 'editar']" class="icon-btn"><i class="bi bi-pencil"></i></a>
+              <button class="icon-btn" (click)="eliminar(p)"><i class="bi bi-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filtrados.length === 0">
+          <td colspan="3" class="text-center text-muted py-4">No se encontraron puestos</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>

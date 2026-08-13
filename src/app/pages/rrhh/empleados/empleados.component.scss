@@ -1,0 +1,90 @@
+.tabs-empleados {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--tz-gray-300);
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: .88rem;
+  color: var(--tz-gray-500);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+
+  &.active {
+    color: var(--tz-blue-700);
+    border-bottom-color: var(--tz-blue-700);
+  }
+}
+
+.empleado-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.empleado-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--tz-gray-100);
+
+  &:last-child { border-bottom: none; }
+}
+
+.empleado-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tz-blue-100);
+  color: var(--tz-blue-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.empleado-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.empleado-nombre {
+  font-weight: 700;
+  color: var(--tz-gray-900);
+  margin-bottom: 2px;
+}
+
+.empleado-meta {
+  display: flex;
+  gap: 16px;
+  font-size: .8rem;
+  color: var(--tz-gray-500);
+
+  strong { color: var(--tz-gray-700); }
+}
+
+.empleado-extra {
+  display: flex;
+  flex-direction: column;
+  font-size: .82rem;
+  min-width: 140px;
+}
+
+.empleado-extra-label {
+  font-size: .68rem;
+  text-transform: uppercase;
+  color: var(--tz-gray-500);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 900px) {
+  .empleado-item { flex-wrap: wrap; }
+  .empleado-extra { min-width: 0; }
+}

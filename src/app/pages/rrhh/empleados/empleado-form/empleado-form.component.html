@@ -1,0 +1,104 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">{{ esEdicion ? 'Editar Empleado' : 'Nuevo Empleado' }}</h1>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <form *ngIf="!cargando" (ngSubmit)="guardar()" class="tz-card tz-card-body">
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Código de Empleado</label>
+        <input type="text" class="form-control" [(ngModel)]="codigo" name="codigo" placeholder="Ej: EMP-001" required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">Nombre Completo</label>
+        <input type="text" class="form-control" [(ngModel)]="nombreCompleto" name="nombreCompleto" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Identidad</label>
+        <input type="text" class="form-control" [(ngModel)]="identidad" name="identidad" placeholder="Ej: 0501-1998-12345" required>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <label class="form-label">Correo Electrónico</label>
+        <input type="email" class="form-control" [(ngModel)]="correo" name="correo">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" [(ngModel)]="telefono" name="telefono" placeholder="Ej: 9999-8888">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Fecha de Nacimiento</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaNacimiento" name="fechaNacimiento">
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Género</label>
+        <select class="form-select" [(ngModel)]="genero" name="genero" required>
+          <option value="" disabled>-- Seleccione --</option>
+          <option *ngFor="let g of generos" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Estado Civil</label>
+        <select class="form-select" [(ngModel)]="estadoCivil" name="estadoCivil" required>
+          <option value="" disabled>-- Seleccione --</option>
+          <option *ngFor="let ec of estadosCiviles" [value]="ec">{{ ec }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Fecha de Ingreso</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaIngreso" name="fechaIngreso" required>
+      </div>
+      <div class="col-md-3" *ngIf="esEdicion">
+        <label class="form-label">Estado</label>
+        <select class="form-select" [(ngModel)]="activo" name="activo">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Departamento</label>
+        <select class="form-select" [(ngModel)]="departamentoId" name="departamentoId"
+                (ngModelChange)="onDepartamentoChange()" required>
+          <option [ngValue]="null" disabled>-- Seleccione --</option>
+          <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Puesto o Posición</label>
+        <select class="form-select" [(ngModel)]="puestoId" name="puestoId" required [disabled]="!departamentoId">
+          <option [ngValue]="null" disabled>-- Seleccione un departamento primero --</option>
+          <option *ngFor="let p of puestosFiltrados" [ngValue]="p.id">{{ p.nombre }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" [(ngModel)]="direccion" name="direccion">
+      </div>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : 'Guardar' }}
+      </button>
+      <a routerLink="/rrhh/empleados" class="btn-tz-ghost">Cancelar</a>
+    </div>
+  </form>
+</div>

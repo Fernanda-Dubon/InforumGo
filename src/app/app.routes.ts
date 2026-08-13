@@ -22,6 +22,10 @@ import { RolDetalleComponent } from './pages/configuracion/roles-permisos/rol-de
 import { UsuarioFormComponent } from './pages/configuracion/usuarios/usuario-form/usuario-form.component';
 import { UsuarioDetalleComponent } from './pages/configuracion/usuarios/usuario-detalle/usuario-detalle.component';
 import { permisoGuard } from './core/permiso.guard';
+import { EmpleadoFormComponent } from './pages/rrhh/empleados/empleado-form/empleado-form.component';
+import { EmpleadoDetalleComponent } from './pages/rrhh/empleados/empleado-detalle/empleado-detalle.component';
+import { DepartamentoFormComponent } from './pages/rrhh/departamentos/departamento-form/departamento-form.component';
+import { PuestoFormComponent } from './pages/rrhh/puestos/puesto-form/puesto-form.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -57,6 +61,19 @@ export const routes: Routes = [
       { path: 'configuracion/roles-permisos/nuevo', component: RolFormComponent, canActivate: [permisoGuard], data: { permiso: 'roles.crear' } },
       { path: 'configuracion/roles-permisos/:id', component: RolDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'roles.ver' } },
       { path: 'configuracion/roles-permisos/:id/editar', component: RolFormComponent, canActivate: [permisoGuard], data: { permiso: 'roles.editar' } },
+
+      { path: 'rrhh/empleados', component: EmpleadosComponent, canActivate: [permisoGuard], data: { permiso: 'empleados.ver' } },
+      { path: 'rrhh/empleados/nuevo', component: EmpleadoFormComponent, canActivate: [permisoGuard], data: { permiso: 'empleados.crear' } },
+      { path: 'rrhh/empleados/:id', component: EmpleadoDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'empleados.ver' } },
+      { path: 'rrhh/empleados/:id/editar', component: EmpleadoFormComponent, canActivate: [permisoGuard], data: { permiso: 'empleados.editar' } },
+      
+      { path: 'rrhh/departamentos', component: DepartamentosComponent, canActivate: [permisoGuard], data: { permiso: 'departamentos.ver' } },
+      { path: 'rrhh/departamentos/nuevo', component: DepartamentoFormComponent, canActivate: [permisoGuard], data: { permiso: 'departamentos.crear' } },
+      { path: 'rrhh/departamentos/:id/editar', component: DepartamentoFormComponent, canActivate: [permisoGuard], data: { permiso: 'departamentos.editar' } },
+
+      { path: 'rrhh/puestos', component: PuestosComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.ver' } },
+      { path: 'rrhh/puestos/nuevo', component: PuestoFormComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.crear' } },
+      { path: 'rrhh/puestos/:id/editar', component: PuestoFormComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.editar' } },
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

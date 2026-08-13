@@ -1,0 +1,88 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">Ficha de Empleado</h1>
+    </div>
+    <div class="d-flex gap-2">
+      <a routerLink="/rrhh/empleados" class="btn-tz-ghost"><i class="bi bi-arrow-left"></i> Volver</a>
+      <a *ngIf="empleado" [routerLink]="['/rrhh/empleados', empleado.id, 'editar']" class="btn-tz-primary">
+        <i class="bi bi-pencil"></i> Editar
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <div class="detalle-grid" *ngIf="!cargando && empleado">
+    <!-- Columna izquierda: información -->
+    <div class="tz-card tz-card-body">
+      <span class="page-eyebrow d-block mb-3">Información del Empleado</span>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <span class="form-label d-block">Identidad</span>
+          <span class="detalle-valor">{{ empleado.identidad }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Correo Electrónico</span>
+          <span class="detalle-valor">{{ empleado.correo || '—' }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Teléfono</span>
+          <span class="detalle-valor">{{ empleado.telefono || '—' }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Fecha de Nacimiento</span>
+          <span class="detalle-valor">{{ empleado.fecha_nacimiento ? (empleado.fecha_nacimiento | date:'dd/MM/yyyy') : '—' }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Género</span>
+          <span class="detalle-valor">{{ empleado.genero }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Estado Civil</span>
+          <span class="detalle-valor">{{ empleado.estado_civil }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Fecha de Ingreso</span>
+          <span class="detalle-valor">{{ empleado.fecha_ingreso | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Estado</span>
+          <span class="badge-tz" [ngClass]="empleado.activo ? 'success' : 'neutral'">
+            {{ empleado.activo ? 'Activo' : 'Inactivo' }}
+          </span>
+        </div>
+        <div class="col-12">
+          <span class="form-label d-block">Dirección</span>
+          <span class="detalle-valor">{{ empleado.direccion || '—' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: perfil -->
+    <div class="detalle-lateral">
+      <div class="tz-card tz-card-body text-center perfil-card">
+        <div class="perfil-avatar">{{ iniciales(empleado.nombre_completo) }}</div>
+        <h2 class="perfil-nombre">{{ empleado.nombre_completo }}</h2>
+        <p class="perfil-puesto">{{ empleado.puesto_nombre }}</p>
+        <span class="badge-tz" [ngClass]="empleado.activo ? 'success' : 'neutral'">
+          {{ empleado.activo ? 'Activo' : 'Inactivo' }}
+        </span>
+      </div>
+
+      <div class="tz-card tz-card-body">
+        <span class="page-eyebrow d-block mb-2">Detalles Adicionales</span>
+        <div class="mb-2">
+          <span class="form-label d-block">Código de Empleado</span>
+          <span class="detalle-valor">{{ empleado.codigo }}</span>
+        </div>
+        <div>
+          <span class="form-label d-block">Departamento</span>
+          <span class="detalle-valor">{{ empleado.departamento_nombre }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

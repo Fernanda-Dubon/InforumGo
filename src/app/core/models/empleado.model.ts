@@ -1,0 +1,51 @@
+export interface Departamento {
+  id: number;
+  nombre: string;
+  descripcion: string | null;
+}
+
+export interface Puesto {
+  id: number;
+  nombre: string;
+  descripcion: string | null;
+  departamento_id: number;
+  departamento_nombre?: string;
+}
+
+export type Genero = 'Masculino' | 'Femenino';
+export type EstadoCivil = 'Soltero' | 'Casado' | 'Divorciado' | 'Viudo' | 'Unión libre';
+
+export interface Empleado {
+  id: number;
+  codigo: string;
+  nombre_completo: string;
+  identidad: string;
+  correo: string | null;
+  telefono: string | null;
+  fecha_nacimiento: string | null;
+  genero: Genero;
+  estado_civil: EstadoCivil;
+  fecha_ingreso: string;
+  direccion: string | null;
+  activo: number;
+  creado_en: string;
+  departamento_id: number;
+  departamento_nombre: string;
+  puesto_id: number;
+  puesto_nombre: string;
+}
+
+export interface EmpleadoPayload {
+  codigo: string;
+  nombreCompleto: string;
+  identidad: string;
+  correo?: string;
+  telefono?: string;
+  fechaNacimiento?: string;
+  genero: Genero;
+  estadoCivil: EstadoCivil;
+  departamentoId: number;
+  puestoId: number;
+  fechaIngreso: string;
+  direccion?: string;
+}
