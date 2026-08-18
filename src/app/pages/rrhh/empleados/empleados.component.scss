@@ -1,3 +1,4 @@
+// ---------- Pestañas Activos / Inactivos ----------
 .tabs-empleados {
   display: flex;
   gap: 8px;
@@ -21,70 +22,66 @@
   }
 }
 
-.empleado-list {
-  display: flex;
-  flex-direction: column;
+// ---------- Tabla (DataTables) ----------
+.tz-card {
+  overflow-x: auto;
 }
 
-.empleado-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 4px;
-  border-bottom: 1px solid var(--tz-gray-100);
-
-  &:last-child { border-bottom: none; }
+table.dataTable {
+  table-layout: fixed !important;
+  width: 100% !important;
 }
 
-.empleado-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--tz-blue-100);
-  color: var(--tz-blue-700);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  flex-shrink: 0;
+table.dataTable td {
+  vertical-align: middle;
 }
 
-.empleado-info {
-  flex: 1;
-  min-width: 0;
+// corte con "..." solo en columnas de una sola línea (Correo, Fecha)
+table.dataTable td:nth-child(2),
+table.dataTable td:nth-child(3) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// la columna Empleado nunca corta texto
+table.dataTable td:first-child {
+  white-space: normal;
+  overflow: visible;
+}
+
+.dt-length select {
+  min-width: 70px;
+  padding-right: 2rem !important;
+  border-radius: var(--tz-radius-sm);
+  border: 1px solid var(--tz-gray-300);
+}
+
+// ---------- Celda compuesta "Empleado" ----------
+.empleado-cell {
+  white-space: normal;
 }
 
 .empleado-nombre {
   font-weight: 700;
   color: var(--tz-gray-900);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
+  white-space: normal;
+  text-align: left;
 }
 
 .empleado-meta {
   display: flex;
-  gap: 16px;
-  font-size: .8rem;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .78rem;
   color: var(--tz-gray-500);
+  white-space: normal;
 
   strong { color: var(--tz-gray-700); }
 }
 
-.empleado-extra {
-  display: flex;
-  flex-direction: column;
-  font-size: .82rem;
-  min-width: 140px;
-}
-
-.empleado-extra-label {
-  font-size: .68rem;
-  text-transform: uppercase;
-  color: var(--tz-gray-500);
-  font-weight: 700;
-  margin-bottom: 2px;
-}
-
-@media (max-width: 900px) {
-  .empleado-item { flex-wrap: wrap; }
-  .empleado-extra { min-width: 0; }
+table.dataTable thead th {
+  text-align: center !important;
+  vertical-align: middle;
 }

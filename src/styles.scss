@@ -264,3 +264,35 @@ a { text-decoration: none; }
   text-align: right;
 }
 
+// Integra los controles de DataTables con tus tokens de diseño
+.dataTables_wrapper {
+  .dataTables_filter input {
+    border-radius: var(--tz-radius-sm);
+    border: 1px solid var(--tz-gray-300);
+    padding: .5rem .8rem;
+    margin-left: 8px;
+  }
+
+  .dataTables_length select {
+    border-radius: var(--tz-radius-sm);
+    border: 1px solid var(--tz-gray-300);
+    padding: .3rem .5rem;
+  }
+
+  .dataTables_paginate .page-link {
+    color: var(--tz-blue-700);
+  }
+
+  .dataTables_paginate .page-item.active .page-link {
+    background-color: var(--tz-blue-700);
+    border-color: var(--tz-blue-700);
+  }
+
+  .dt-buttons .btn {
+    margin-right: 6px;
+  }
+}
+
+table.dataTable thead th {
+  cursor: pointer;
+}
