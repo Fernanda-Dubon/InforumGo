@@ -13,30 +13,31 @@
   <div class="alert alert-danger" *ngIf="errorEliminar">{{ errorEliminar }}</div>
 
   <div class="tz-card tz-card-body">
-    <div class="search-input mb-3">
-      <i class="bi bi-search"></i>
-      <input type="text" class="form-control" placeholder="Buscar puesto o departamento..." [(ngModel)]="search">
-    </div>
+    <div *ngIf="cargando || !mostrarTabla" class="text-center text-muted py-4">Cargando puestos...</div>
 
-    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
-
-    <table class="tz-table w-100" *ngIf="!cargando">
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
       <thead>
-        <tr><th>Nombre</th><th>Departamento</th><th class="col-actions">Acciones</th></tr>
+        <tr>
+          <th>Nombre</th>
+          <th>Departamento</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let p of filtrados">
+        <tr *ngFor="let p of puestos">
           <td>{{ p.nombre }}</td>
           <td>{{ p.departamento_nombre }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a [routerLink]="['/rrhh/puestos', p.id, 'editar']" class="icon-btn"><i class="bi bi-pencil"></i></a>
-              <button class="icon-btn" (click)="eliminar(p)"><i class="bi bi-trash"></i></button>
+              <a [routerLink]="['/rrhh/puestos', p.id, 'editar']" class="icon-btn" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button class="icon-btn" (click)="eliminar(p)" title="Eliminar">
+                <i class="bi bi-trash"></i>
+              </button>
             </div>
           </td>
-        </tr>
-        <tr *ngIf="filtrados.length === 0">
-          <td colspan="3" class="text-center text-muted py-4">No se encontraron puestos</td>
         </tr>
       </tbody>
     </table>

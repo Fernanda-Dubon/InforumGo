@@ -12,12 +12,12 @@
     <div class="row g-3 mb-3">
       <div class="col-md-6">
         <label class="form-label">Nombre del Puesto</label>
-        <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" required>
+        <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" placeholder="Ej: Analista de Personal" required>
       </div>
       <div class="col-md-6">
         <label class="form-label">Departamento</label>
         <select class="form-select" [(ngModel)]="departamentoId" name="departamentoId" required>
-          <option [ngValue]="null" disabled>-- Seleccione --</option>
+          <option [ngValue]="null" disabled>Seleccione un departamento</option>
           <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
         </select>
       </div>
@@ -25,7 +25,8 @@
 
     <div class="mb-3">
       <label class="form-label">Descripción</label>
-      <textarea class="form-control" [(ngModel)]="descripcion" name="descripcion" rows="3"></textarea>
+      <textarea class="form-control" [(ngModel)]="descripcion" name="descripcion" rows="3"
+                placeholder="Describa las responsabilidades del puesto"></textarea>
     </div>
 
     <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>

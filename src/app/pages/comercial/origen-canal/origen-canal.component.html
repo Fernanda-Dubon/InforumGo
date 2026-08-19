@@ -8,48 +8,27 @@
     <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nuevo registro</button>
   </div>
 
-  <div class="tz-card">
-    <div class="tz-card-body">
-      <div class="filter-bar">
-        <div class="search-input">
-          <i class="bi bi-search"></i>
-          <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="search" name="search">
-        </div>
-        <!-- <select class="form-select">
-          <option>Todos los estados</option>
-        </select>
-        <button class="btn-tz-ghost"><i class="bi bi-funnel me-1"></i> Filtros</button> -->
-      </div>
-
-      <div class="table-scroll">
-        <table class="tz-table w-100">
-          <thead>
-            <tr>
-              <th *ngFor="let c of columns">{{ c }}</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of filteredRows">
-              <ng-container *ngFor="let cell of row; let last = last; let i = index">
-                <td>{{ cell }}</td>
-              </ng-container>
-              <td>
-                <div class="row-actions">
-                  <button class="icon-btn"><i class="bi bi-eye"></i></button>
-                  <button class="icon-btn"><i class="bi bi-pencil"></i></button>
-                  <button class="icon-btn"><i class="bi bi-trash"></i></button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="table-footer">
-        <span>Mostrando {{ filteredRows.length }} de {{ rows.length }} registros</span>
-        <span> Página 1 de 1</span>
-      </div>
-    </div>
+  <div class="tz-card tz-card-body">
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
+      <thead>
+        <tr>
+          <th *ngFor="let c of columns">{{ c }}</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows">
+              <td *ngFor="let cell of row">{{ cell }}</td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <button class="icon-btn" title="Ver"><i class="bi bi-eye"></i></button>
+              <button class="icon-btn" title="Editar"><i class="bi bi-pencil"></i></button>
+              <button class="icon-btn" title="Eliminar"><i class="bi bi-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>

@@ -1,10 +1,18 @@
-:host { display: block; height: 100%; }
+// El host solo reserva el hueco en el flex del shell; la barra en si va fija,
+// asi no se mueve al hacer scroll de la pagina.
+:host {
+  display: block;
+  width: 272px;
+  flex: 0 0 272px;
+}
 
 .tz-sidebar {
   width: 272px;
   height: 100vh;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  z-index: 1030;
   background: linear-gradient(180deg, var(--tz-blue-900) 0%, #4F474E 100%);
   display: flex;
   flex-direction: column;

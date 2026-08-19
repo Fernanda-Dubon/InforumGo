@@ -1,43 +1,50 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { DataTablesModule } from 'angular-datatables';
 import { PuestosService } from '../../../core/puestos.service';
 import { Puesto } from '../../../core/models/empleado.model';
+import { TablaBaseComponent } from '../../../core/tabla-base.component';
+import { crearDtOptions } from '../../../core/datatables-config';
 
 @Component({
   selector: 'app-puestos',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, RouterLink, DataTablesModule],
   templateUrl: './puestos.component.html',
   styleUrls: ['./puestos.component.scss']
 })
-export class PuestosComponent implements OnInit {
+export class PuestosComponent extends TablaBaseComponent implements OnInit {
   puestos: Puesto[] = [];
-  search = '';
   cargando = true;
   errorEliminar = '';
 
-  constructor(private puestosService: PuestosService) {}
+  constructor(private puestosService: PuestosService) {
+    super();
+  }
 
   ngOnInit(): void {
+    this.dtOptions = crearDtOptions({
+      titulo: 'Listado de Puestos',
+      columnDefs: [
+        { targets: 0, width: '40%' },
+        { targets: 1, width: '40%' }
+      ]
+    });
+
     this.cargar();
   }
 
   cargar(): void {
     this.cargando = true;
     this.puestosService.listar().subscribe({
-      next: (data) => { this.puestos = data; this.cargando = false; },
+      next: (data) => {
+        this.puestos = data;
+        this.cargando = false;
+        this.renderizarTabla();
+      },
       error: () => { this.cargando = false; }
     });
-  }
-
-  get filtrados(): Puesto[] {
-    if (!this.search.trim()) return this.puestos;
-    const q = this.search.toLowerCase();
-    return this.puestos.filter(p =>
-      p.nombre.toLowerCase().includes(q) || (p.departamento_nombre || '').toLowerCase().includes(q)
-    );
   }
 
   eliminar(p: Puesto): void {

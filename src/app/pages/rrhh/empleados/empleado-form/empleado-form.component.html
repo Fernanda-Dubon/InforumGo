@@ -16,7 +16,7 @@
       </div>
       <div class="col-md-5">
         <label class="form-label">Nombre Completo</label>
-        <input type="text" class="form-control" [(ngModel)]="nombreCompleto" name="nombreCompleto" required>
+        <input type="text" class="form-control" [(ngModel)]="nombreCompleto" name="nombreCompleto" placeholder="Ej: Ana Lucía Martínez" required>
       </div>
       <div class="col-md-4">
         <label class="form-label">Identidad</label>
@@ -27,7 +27,7 @@
     <div class="row g-3 mb-3">
       <div class="col-md-4">
         <label class="form-label">Correo Electrónico</label>
-        <input type="email" class="form-control" [(ngModel)]="correo" name="correo">
+        <input type="email" class="form-control" [(ngModel)]="correo" name="correo" placeholder="nombre@empresa.com">
       </div>
       <div class="col-md-4">
         <label class="form-label">Teléfono</label>
@@ -35,7 +35,7 @@
       </div>
       <div class="col-md-4">
         <label class="form-label">Fecha de Nacimiento</label>
-        <input type="date" class="form-control" [(ngModel)]="fechaNacimiento" name="fechaNacimiento">
+        <input type="date" class="form-control" [(ngModel)]="fechaNacimiento" name="fechaNacimiento" title="Fecha de nacimiento (dd/mm/aaaa)">
       </div>
     </div>
 
@@ -43,20 +43,20 @@
       <div class="col-md-3">
         <label class="form-label">Género</label>
         <select class="form-select" [(ngModel)]="genero" name="genero" required>
-          <option value="" disabled>-- Seleccione --</option>
+          <option value="" disabled>Seleccione un género</option>
           <option *ngFor="let g of generos" [value]="g">{{ g }}</option>
         </select>
       </div>
       <div class="col-md-3">
         <label class="form-label">Estado Civil</label>
         <select class="form-select" [(ngModel)]="estadoCivil" name="estadoCivil" required>
-          <option value="" disabled>-- Seleccione --</option>
+          <option value="" disabled>Seleccione un estado civil</option>
           <option *ngFor="let ec of estadosCiviles" [value]="ec">{{ ec }}</option>
         </select>
       </div>
       <div class="col-md-3">
         <label class="form-label">Fecha de Ingreso</label>
-        <input type="date" class="form-control" [(ngModel)]="fechaIngreso" name="fechaIngreso" required>
+        <input type="date" class="form-control" [(ngModel)]="fechaIngreso" name="fechaIngreso" title="Fecha de ingreso a la empresa (dd/mm/aaaa)" required>
       </div>
       <div class="col-md-3" *ngIf="esEdicion">
         <label class="form-label">Estado</label>
@@ -72,14 +72,14 @@
         <label class="form-label">Departamento</label>
         <select class="form-select" [(ngModel)]="departamentoId" name="departamentoId"
                 (ngModelChange)="onDepartamentoChange()" required>
-          <option [ngValue]="null" disabled>-- Seleccione --</option>
+          <option [ngValue]="null" disabled>Seleccione un departamento</option>
           <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
         </select>
       </div>
       <div class="col-md-6">
         <label class="form-label">Puesto o Posición</label>
         <select class="form-select" [(ngModel)]="puestoId" name="puestoId" required [disabled]="!departamentoId">
-          <option [ngValue]="null" disabled>-- Seleccione un departamento primero --</option>
+          <option [ngValue]="null" disabled>Seleccione primero un departamento</option>
           <option *ngFor="let p of puestosFiltrados" [ngValue]="p.id">{{ p.nombre }}</option>
         </select>
       </div>
@@ -88,7 +88,7 @@
     <div class="row g-3 mb-3">
       <div class="col-12">
         <label class="form-label">Dirección</label>
-        <input type="text" class="form-control" [(ngModel)]="direccion" name="direccion">
+        <input type="text" class="form-control" [(ngModel)]="direccion" name="direccion" placeholder="Ej: Col. Palmira, Tegucigalpa">
       </div>
     </div>
 

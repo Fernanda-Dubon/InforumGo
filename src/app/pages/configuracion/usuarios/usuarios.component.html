@@ -11,14 +11,10 @@
   </div>
 
   <div class="tz-card tz-card-body">
-    <div class="search-input mb-3">
-      <i class="bi bi-search"></i>
-      <input type="text" class="form-control" placeholder="Buscar por nombre o correo..." [(ngModel)]="search">
-    </div>
+    <div *ngIf="cargando || !mostrarTabla" class="text-center text-muted py-4">Cargando usuarios...</div>
 
-    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando usuarios...</div>
-
-    <table class="tz-table w-100" *ngIf="!cargando">
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
       <thead>
         <tr>
           <th>Nombre</th>
@@ -30,35 +26,33 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let usuario of usuariosFiltrados">
+        <tr *ngFor="let usuario of usuarios">
           <td>{{ usuario.nombre }}</td>
           <td>{{ usuario.email }}</td>
           <td>{{ usuario.rol_nombre || '—' }}</td>
-          <td>{{ usuario.creado_en | date:'yyyy-MM-dd HH:mm' }}</td>
-          <td>
+          <td [attr.data-order]="usuario.creado_en">{{ usuario.creado_en | date:'yyyy-MM-dd HH:mm' }}</td>
+          <td [attr.data-order]="usuario.activo">
             <span class="badge-tz" [ngClass]="usuario.activo ? 'success' : 'neutral'">
               {{ usuario.activo ? 'Activo' : 'Inactivo' }}
             </span>
           </td>
           <td class="col-actions">
             <div class="row-actions">
-              <a [routerLink]="['/configuracion/usuarios', usuario.id]" class="icon-btn">
+              <a [routerLink]="['/configuracion/usuarios', usuario.id]" class="icon-btn" title="Ver">
                 <i class="bi bi-eye"></i>
               </a>
-              <a [routerLink]="['/configuracion/usuarios', usuario.id, 'editar']" class="icon-btn">
+              <a [routerLink]="['/configuracion/usuarios', usuario.id, 'editar']" class="icon-btn" title="Editar">
                 <i class="bi bi-pencil"></i>
               </a>
-              <button class="icon-btn" (click)="eliminar(usuario)">
+              <button class="icon-btn" (click)="eliminar(usuario)" title="Eliminar">
                 <i class="bi bi-trash"></i>
               </button>
-              <button class="icon-btn" (click)="alternarEstado(usuario)">
+              <button class="icon-btn" (click)="alternarEstado(usuario)"
+                      [title]="usuario.activo ? 'Desactivar' : 'Activar'">
                 <i class="bi" [ngClass]="usuario.activo ? 'bi-toggle-on' : 'bi-toggle-off'"></i>
               </button>
             </div>
           </td>
-        </tr>
-        <tr *ngIf="usuariosFiltrados.length === 0">
-          <td colspan="6" class="text-center text-muted py-4">No se encontraron usuarios</td>
         </tr>
       </tbody>
     </table>

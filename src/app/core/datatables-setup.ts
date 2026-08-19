@@ -8,10 +8,12 @@ import 'datatables.net-buttons/js/buttons.html5';
 import 'datatables.net-buttons/js/buttons.print';
 
 import pdfMake from 'pdfmake/build/pdfmake';
-import * as pdfFontsModule from 'pdfmake/build/vfs_fonts';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
 
-const pdfFontsAny: any = pdfFontsModule;
-const vfs = pdfFontsAny?.pdfMake?.vfs ?? pdfFontsAny?.default?.pdfMake?.vfs ?? pdfFontsAny?.vfs ?? pdfFontsAny?.default?.vfs;
+// pdfmake 0.3 exporta el VFS directamente y ya no lee `pdfMake.vfs`:
+// hay que registrarlo con addVirtualFileSystem() o la exportacion a PDF
+// falla con "File 'Roboto-Regular.ttf' not found in virtual file system".
+const vfs: any = (pdfFonts as any)?.default ?? pdfFonts;
+(pdfMake as any).addVirtualFileSystem(vfs);
 
-(pdfMake as any).vfs = vfs;
 (window as any).pdfMake = pdfMake;

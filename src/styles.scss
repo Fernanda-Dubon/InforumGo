@@ -264,28 +264,40 @@ a { text-decoration: none; }
   text-align: right;
 }
 
-// Integra los controles de DataTables con tus tokens de diseño
-.dataTables_wrapper {
-  .dataTables_filter input {
+// Integra los controles de DataTables con tus tokens de diseño.
+// OJO: DataTables 2.x renombró las clases del wrapper (.dataTables_wrapper,
+// .dataTables_filter, .dataTables_length, .dataTables_paginate ya no existen);
+// ahora son .dt-container, .dt-search, .dt-length y .dt-paging.
+.dt-container {
+  .dt-search input {
     border-radius: var(--tz-radius-sm);
     border: 1px solid var(--tz-gray-300);
     padding: .5rem .8rem;
     margin-left: 8px;
   }
 
-  .dataTables_length select {
+  .dt-length select {
     border-radius: var(--tz-radius-sm);
     border: 1px solid var(--tz-gray-300);
-    padding: .3rem .5rem;
+    // Bootstrap dibuja la flecha como background-image y reserva su hueco con
+    // padding-right; un `padding` en shorthand lo borraba y la flecha quedaba
+    // encima del número. Por eso el lado derecho se declara aparte.
+    padding: .3rem 2rem .3rem .6rem;
+    min-width: 4.5rem;
   }
 
-  .dataTables_paginate .page-link {
+  .dt-paging .page-link {
     color: var(--tz-blue-700);
   }
 
-  .dataTables_paginate .page-item.active .page-link {
+  .dt-paging .page-item.active .page-link {
     background-color: var(--tz-blue-700);
     border-color: var(--tz-blue-700);
+  }
+
+  .dt-info {
+    color: var(--tz-gray-700);
+    font-size: .88rem;
   }
 
   .dt-buttons .btn {
@@ -293,6 +305,7 @@ a { text-decoration: none; }
   }
 }
 
-table.dataTable thead th {
+table.dataTable thead th.dt-orderable-asc,
+table.dataTable thead th.dt-orderable-desc {
   cursor: pointer;
 }

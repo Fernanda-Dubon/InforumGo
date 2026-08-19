@@ -12,20 +12,21 @@
     <div class="row g-3 mb-3">
       <div class="col-md-3">
         <label class="form-label">Nombre</label>
-        <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" required>
+        <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" placeholder="Ej: Ana Lucía Martínez" required>
       </div>
       <div class="col-md-3">
         <label class="form-label">Correo Electrónico</label>
-        <input type="email" class="form-control" [(ngModel)]="email" name="email" required>
+        <input type="email" class="form-control" [(ngModel)]="email" name="email" placeholder="nombre@empresa.com" required>
       </div>
       <div class="col-md-3">
         <label class="form-label">Contraseña</label>
         <input type="password" class="form-control" [(ngModel)]="password" name="password"
-               [placeholder]="esEdicion ? 'Dejar vacío para no modificar' : ''">
+               [placeholder]="esEdicion ? 'Dejar vacío para no modificar' : 'Mínimo 8 caracteres'">
       </div>
       <div class="col-md-3">
         <label class="form-label">Confirmar Contraseña</label>
-        <input type="password" class="form-control" [(ngModel)]="confirmarPassword" name="confirmarPassword">
+        <input type="password" class="form-control" [(ngModel)]="confirmarPassword" name="confirmarPassword"
+               placeholder="Repita la contraseña">
       </div>
     </div>
 
@@ -33,7 +34,7 @@
       <div class="col-md-6">
         <label class="form-label">Rol</label>
         <select class="form-select" [(ngModel)]="rolId" name="rolId" required>
-          <option [ngValue]="null" disabled>-- Seleccione --</option>
+          <option [ngValue]="null" disabled>Seleccione un rol</option>
           <option *ngFor="let rol of roles" [ngValue]="rol.id">{{ rol.nombre }}</option>
         </select>
       </div>

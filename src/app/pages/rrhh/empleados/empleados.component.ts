@@ -1,10 +1,11 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Subject } from 'rxjs';
-import { DataTablesModule, DataTableDirective } from 'angular-datatables';
+import { DataTablesModule } from 'angular-datatables';
 import { EmpleadosService } from '../../../core/empleados.service';
 import { Empleado } from '../../../core/models/empleado.model';
+import { TablaBaseComponent } from '../../../core/tabla-base.component';
+import { crearDtOptions } from '../../../core/datatables-config';
 
 @Component({
   selector: 'app-empleados',
@@ -13,68 +14,29 @@ import { Empleado } from '../../../core/models/empleado.model';
   templateUrl: './empleados.component.html',
   styleUrls: ['./empleados.component.scss']
 })
-export class EmpleadosComponent implements OnInit, OnDestroy {
-  @ViewChild(DataTableDirective) dtElement!: DataTableDirective;
-
+export class EmpleadosComponent extends TablaBaseComponent implements OnInit {
   empleadosActivos: Empleado[] = [];
   empleadosInactivos: Empleado[] = [];
   vistaActual: 'activos' | 'inactivos' = 'activos';
   cargando = true;
-  mostrarTabla = false;
 
-  dtOptions: any = {};
-  dtTrigger: Subject<any> = new Subject<any>();
-
-  constructor(private empleadosService: EmpleadosService) {}
+  constructor(private empleadosService: EmpleadosService) {
+    super();
+  }
 
   ngOnInit(): void {
-    this.dtOptions = {
-      autoWidth: false,
-      pagingType: 'full_numbers',
-      pageLength: 10,
-      lengthMenu: [5, 10, 25, 50],
+    this.dtOptions = crearDtOptions({
+      titulo: 'Listado de Empleados',
+      orientacionPdf: 'landscape',
       columnDefs: [
         { targets: 0, width: '50%' },
         { targets: 1, width: '18%' },
         { targets: 2, width: '14%' },
         { targets: 3, width: '18%' }
-      ],
-      language: {
-        url: 'https://cdn.datatables.net/plug-ins/2.3.8/i18n/es-ES.json'
-      },
-      dom: '<"d-flex justify-content-between align-items-center mb-3"Bf>rt<"d-flex justify-content-between align-items-center mt-3"lip>',
-      buttons: [
-        { extend: 'copyHtml5', text: '<i class="bi bi-clipboard"></i> Copiar', className: 'btn-tz-ghost btn-sm' },
-        { extend: 'pdfHtml5', text: '<i class="bi bi-file-earmark-pdf"></i> PDF', className: 'btn-tz-ghost btn-sm',
-          orientation: 'landscape', title: 'Listado de Empleados' }
       ]
-    };
+    });
 
     this.cargar();
-  }
-
-  ngOnDestroy(): void {
-    this.dtTrigger.unsubscribe();
-  }
-
-  private mostrarTablaConDatos(): void {
-    this.mostrarTabla = false;
-
-    setTimeout(() => {
-      this.mostrarTabla = true;
-
-      setTimeout(() => {
-        this.dtTrigger.next(null);
-        
-        setTimeout(() => {
-          if (this.dtElement) {
-            this.dtElement.dtInstance.then((dtInstance: any) => {
-              dtInstance.columns.adjust().draw(false);
-            });
-          }
-        }, 100);
-      });
-    });
   }
 
   cargar(): void {
@@ -84,15 +46,16 @@ export class EmpleadosComponent implements OnInit, OnDestroy {
         this.empleadosActivos = data.filter(e => e.activo === 1);
         this.empleadosInactivos = data.filter(e => e.activo === 0);
         this.cargando = false;
-        this.mostrarTablaConDatos();
+        this.renderizarTabla();
       },
       error: () => { this.cargando = false; }
     });
   }
 
   cambiarVista(vista: 'activos' | 'inactivos'): void {
+    if (this.vistaActual === vista) return;
     this.vistaActual = vista;
-    this.mostrarTablaConDatos();
+    this.renderizarTabla();
   }
 
   eliminar(empleado: Empleado): void {

@@ -1,41 +1,50 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { DataTablesModule } from 'angular-datatables';
 import { DepartamentosService } from '../../../core/departamentos.service';
 import { Departamento } from '../../../core/models/empleado.model';
+import { TablaBaseComponent } from '../../../core/tabla-base.component';
+import { crearDtOptions } from '../../../core/datatables-config';
 
 @Component({
   selector: 'app-departamentos',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, RouterLink, DataTablesModule],
   templateUrl: './departamentos.component.html',
   styleUrls: ['./departamentos.component.scss']
 })
-export class DepartamentosComponent implements OnInit {
+export class DepartamentosComponent extends TablaBaseComponent implements OnInit {
   departamentos: Departamento[] = [];
-  search = '';
   cargando = true;
   errorEliminar = '';
 
-  constructor(private departamentosService: DepartamentosService) {}
+  constructor(private departamentosService: DepartamentosService) {
+    super();
+  }
 
   ngOnInit(): void {
+    this.dtOptions = crearDtOptions({
+      titulo: 'Listado de Departamentos',
+      columnDefs: [
+        { targets: 0, width: '30%' },
+        { targets: 1, width: '55%' }
+      ]
+    });
+
     this.cargar();
   }
 
   cargar(): void {
     this.cargando = true;
     this.departamentosService.listar().subscribe({
-      next: (data) => { this.departamentos = data; this.cargando = false; },
+      next: (data) => {
+        this.departamentos = data;
+        this.cargando = false;
+        this.renderizarTabla();
+      },
       error: () => { this.cargando = false; }
     });
-  }
-
-  get filtrados(): Departamento[] {
-    if (!this.search.trim()) return this.departamentos;
-    const q = this.search.toLowerCase();
-    return this.departamentos.filter(d => d.nombre.toLowerCase().includes(q));
   }
 
   eliminar(d: Departamento): void {
