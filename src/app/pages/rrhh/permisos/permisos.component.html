@@ -3,31 +3,58 @@
     <div>
       <span class="page-eyebrow">Recursos Humanos</span>
       <h1 class="page-title">Permisos</h1>
-      <p class="page-subtitle">Solicitudes de permisos con y sin goce de sueldo.</p>
+      <p class="page-subtitle">Solicitudes de permisos del personal.</p>
     </div>
-    <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nueva solicitud</button>
+    <a routerLink="/rrhh/permisos/nuevo" class="btn-tz-accent">
+      <i class="bi bi-plus-lg me-1"></i> Nueva solicitud
+    </a>
   </div>
 
   <div class="tz-card tz-card-body">
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
     <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
            class="tz-table table w-100">
       <thead>
         <tr>
-          <th *ngFor="let c of columns">{{ c }}</th>
+          <th>Colaborador</th>
+          <th>Departamento</th>
+          <th>Del</th>
+          <th>Al</th>
+          <th>Motivo</th>
+          <th>Estado</th>
           <th class="col-actions">Acciones</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let row of rows">
-          <ng-container *ngFor="let cell of row; let last = last">
-            <td *ngIf="last"><span class="badge-tz" [ngClass]="badgeClass(cell)">{{ cell }}</span></td>
-            <td *ngIf="!last">{{ cell }}</td>
-          </ng-container>
+        <tr *ngFor="let s of solicitudes">
+          <td>{{ s.nombre_completo }}</td>
+          <td>{{ s.departamento_nombre }}</td>
+          <td [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+          <td [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td>{{ s.motivo }}</td>
+          <td><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
           <td class="col-actions">
             <div class="row-actions">
-              <button class="icon-btn" title="Ver"><i class="bi bi-eye"></i></button>
-              <button class="icon-btn" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="icon-btn" title="Eliminar"><i class="bi bi-trash"></i></button>
+              <a *ngIf="puedeVer" [routerLink]="['/rrhh/permisos', s.id]" class="icon-btn" title="Ver">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a *ngIf="puedeEditar && s.estado === 'Pendiente'"
+                 [routerLink]="['/rrhh/permisos', s.id, 'editar']" class="icon-btn" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button *ngIf="puedeEliminar && s.estado === 'Pendiente'"
+                      class="icon-btn" title="Eliminar" (click)="eliminar(s)">
+                <i class="bi bi-trash"></i>
+              </button>
+              <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
+                      class="icon-btn" title="Aprobar" (click)="aprobar(s)">
+                <i class="bi bi-check-lg"></i>
+              </button>
+              <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
+                      class="icon-btn" title="Rechazar" (click)="rechazar(s)">
+                <i class="bi bi-x-lg"></i>
+              </button>
             </div>
           </td>
         </tr>

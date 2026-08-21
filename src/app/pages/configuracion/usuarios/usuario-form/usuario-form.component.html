@@ -38,6 +38,17 @@
           <option *ngFor="let rol of roles" [ngValue]="rol.id">{{ rol.nombre }}</option>
         </select>
       </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Empleado Asociado (opcional)</label>
+        <select class="form-select" [(ngModel)]="empleadoId" name="empleadoId">
+          <option [ngValue]="null">-- Ninguno --</option>
+          <option *ngFor="let emp of empleadosDisponibles" [ngValue]="emp.id">
+            {{ emp.nombre_completo }} ({{ emp.codigo }})
+          </option>
+        </select>
+      </div>
+      
       <div class="col-md-6">
         <label class="form-label">Estado de la Cuenta</label>
         <select class="form-select" [(ngModel)]="activo" name="activo">

@@ -16,6 +16,10 @@ export class DepartamentoFormComponent implements OnInit {
   id: number | null = null;
   nombre = '';
   descripcion = '';
+  jefeUsuarioId: number | null = null;
+
+  jefesDisponibles: { id: number; nombre: string; rol_nombre: string }[] = [];
+
   cargando = false;
   guardando = false;
   errorMensaje = '';
@@ -31,12 +35,17 @@ export class DepartamentoFormComponent implements OnInit {
     this.esEdicion = !!idParam;
     this.id = idParam ? Number(idParam) : null;
 
+    this.departamentosService.listarJefesDisponibles().subscribe({
+      next: (data) => { this.jefesDisponibles = data; }
+    });
+
     if (this.esEdicion && this.id) {
       this.cargando = true;
       this.departamentosService.obtener(this.id).subscribe({
-        next: (d) => {
+        next: (d: any) => {
           this.nombre = d.nombre;
           this.descripcion = d.descripcion || '';
+          this.jefeUsuarioId = d.jefe_usuario_id;
           this.cargando = false;
         },
         error: () => { this.cargando = false; this.errorMensaje = 'No se pudo cargar el departamento'; }
@@ -52,11 +61,15 @@ export class DepartamentoFormComponent implements OnInit {
     }
 
     this.guardando = true;
-    const payload = { nombre: this.nombre.trim(), descripcion: this.descripcion.trim() || undefined };
+    const payload = {
+      nombre: this.nombre.trim(),
+      descripcion: this.descripcion.trim() || undefined,
+      jefeUsuarioId: this.jefeUsuarioId
+    };
 
     const peticion = this.esEdicion && this.id
-      ? this.departamentosService.actualizar(this.id, payload)
-      : this.departamentosService.crear(payload);
+      ? this.departamentosService.actualizar(this.id, payload as any)
+      : this.departamentosService.crear(payload as any);
 
     peticion.subscribe({
       next: () => this.router.navigate(['/rrhh/departamentos']),

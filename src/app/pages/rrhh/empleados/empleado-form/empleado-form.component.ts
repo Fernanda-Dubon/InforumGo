@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms'; //Permite trabajar con formularios ngmodel
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EmpleadosService } from '../../../../core/empleados.service';
 import { DepartamentosService } from '../../../../core/departamentos.service';
@@ -15,8 +15,8 @@ import { Departamento, Puesto, Genero, EstadoCivil } from '../../../../core/mode
   styleUrl: './empleado-form.component.scss'
 })
 export class EmpleadoFormComponent implements OnInit {
-  esEdicion = false;
-  empleadoId: number | null = null;
+  esEdicion = false; //indica si el form se está editando o no, si encuentra un id en el url
+  empleadoId: number | null = null; //Almacena el id del empleado con valor null o number
 
   // ---- Campos del formulario ----
   codigo = '';
@@ -27,23 +27,24 @@ export class EmpleadoFormComponent implements OnInit {
   fechaNacimiento = '';
   genero: Genero | '' = '';
   estadoCivil: EstadoCivil | '' = '';
-  departamentoId: number | null = null;
-  puestoId: number | null = null;
+  departamentoId: number | null = null; //Guarda el id del departamento
+  puestoId: number | null = null; //Guarda el id del puesto
   fechaIngreso = '';
   direccion = '';
   activo = true;
 
-  departamentos: Departamento[] = [];
-  puestosFiltrados: Puesto[] = [];
+  departamentos: Departamento[] = []; // arreglo dónde se almacena todos los departamentos
+  puestosFiltrados: Puesto[] = []; //arreglo dónde se almacen solo los puestos del departamento.
 
-  cargando = true;
+  cargando = true; //Indica que el componente está cargando información.
   guardando = false;
   errorMensaje = '';
 
-  readonly generos: Genero[] = ['Masculino', 'Femenino'];
+  //readonly significa que la referencia no debe modificarse
+  readonly generos: Genero[] = ['Masculino', 'Femenino']; // crea una lista de opciones
   readonly estadosCiviles: EstadoCivil[] = ['Soltero', 'Casado', 'Divorciado', 'Viudo', 'Unión libre'];
 
-  constructor(
+  constructor( //Constructor que recibe los servicios que el componente requiere
     private route: ActivatedRoute,
     private router: Router,
     private empleadosService: EmpleadosService,
@@ -52,7 +53,7 @@ export class EmpleadoFormComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const idParam = this.route.snapshot.paramMap.get('id');
+    const idParam = this.route.snapshot.paramMap.get('id'); //Busca el parámetro id en la URL.
     this.esEdicion = !!idParam;
     this.empleadoId = idParam ? Number(idParam) : null;
 

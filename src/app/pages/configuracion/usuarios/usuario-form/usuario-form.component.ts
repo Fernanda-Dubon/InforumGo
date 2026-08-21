@@ -22,9 +22,11 @@ export class UsuarioFormComponent implements OnInit {
   password = '';
   confirmarPassword = '';
   rolId: number | null = null;
-  activo = true; // true = Activo, false = Inactivo
+  empleadoId: number | null = null;
+  activo = true;
 
   roles: Rol[] = [];
+  empleadosDisponibles: { id: number; nombre_completo: string; codigo: string }[] = [];
   cargando = true;
   guardando = false;
   errorMensaje = '';
@@ -52,14 +54,19 @@ export class UsuarioFormComponent implements OnInit {
       },
       error: () => { this.cargando = false; this.errorMensaje = 'No se pudieron cargar los roles'; }
     });
+
+    this.usuariosService.listarEmpleadosDisponibles(this.usuarioId || undefined).subscribe({
+      next: (data) => { this.empleadosDisponibles = data; }
+    });
   }
 
   cargarUsuarioExistente(id: number): void {
     this.usuariosService.obtener(id).subscribe({
-      next: (usuario) => {
+      next: (usuario: any) => {
         this.nombre = usuario.nombre;
         this.email = usuario.email;
         this.rolId = usuario.rol_id;
+        this.empleadoId = usuario.empleado_id;
         this.activo = !!usuario.activo;
         this.cargando = false;
       },
@@ -70,14 +77,11 @@ export class UsuarioFormComponent implements OnInit {
   guardar(): void {
     this.errorMensaje = '';
 
-    // ---- Validaciones ----
     if (!this.nombre.trim() || !this.email.trim() || !this.rolId) {
       this.errorMensaje = 'Nombre, correo y rol son obligatorios';
       return;
     }
 
-    // En creación, la contraseña es obligatoria.
-    // En edición, es opcional (solo si el admin quiere cambiarla).
     const quiereCambiarPassword = this.password.trim().length > 0;
 
     if (!this.esEdicion && !quiereCambiarPassword) {
@@ -110,8 +114,9 @@ export class UsuarioFormComponent implements OnInit {
       nombre: this.nombre.trim(),
       email: this.email.trim().toLowerCase(),
       password: this.password,
-      rolId: this.rolId!
-    }).subscribe({
+      rolId: this.rolId!,
+      empleadoId: this.empleadoId
+    } as any).subscribe({
       next: () => this.router.navigate(['/configuracion/usuarios']),
       error: (err) => this.manejarError(err)
     });
@@ -121,10 +126,10 @@ export class UsuarioFormComponent implements OnInit {
     this.usuariosService.actualizar(id, {
       nombre: this.nombre.trim(),
       email: this.email.trim().toLowerCase(),
-      rolId: this.rolId!
-    }).subscribe({
+      rolId: this.rolId!,
+      empleadoId: this.empleadoId
+    } as any).subscribe({
       next: () => {
-        // El estado (activo/inactivo) se guarda con su propio endpoint
         this.usuariosService.actualizarEstado(id, this.activo).subscribe();
 
         if (quiereCambiarPassword) {

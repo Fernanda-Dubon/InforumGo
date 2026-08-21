@@ -1,0 +1,67 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">Nueva Solicitud de Permiso</h1>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando tu perfil...</div>
+
+  <div class="alert alert-danger" *ngIf="errorMensaje && !perfil">{{ errorMensaje }}</div>
+
+  <form *ngIf="!cargando && perfil" (ngSubmit)="guardar()" class="tz-card tz-card-body">
+    <!-- Datos autocompletados, solo lectura -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Empleado</label>
+        <input type="text" class="form-control" [value]="perfil.nombre_completo" disabled>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Departamento</label>
+        <input type="text" class="form-control" [value]="perfil.departamento_nombre" disabled>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Puesto</label>
+        <input type="text" class="form-control" [value]="perfil.puesto_nombre" disabled>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Código</label>
+        <input type="text" class="form-control" [value]="perfil.codigo" disabled>
+      </div>
+    </div>
+
+    <!-- Datos que sí llena el empleado -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Fecha Inicio</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Fecha Fin</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaFin" name="fechaFin" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Horario</label>
+        <input type="text" class="form-control" placeholder="Ej: 8:00 AM - 5:00 PM"
+               [(ngModel)]="horario" name="horario" required>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12">
+        <label class="form-label">Motivo</label>
+        <textarea class="form-control" rows="3" [(ngModel)]="motivo" name="motivo" required></textarea>
+      </div>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+        {{ guardando ? 'Enviando...' : 'Enviar Solicitud' }}
+      </button>
+      <a routerLink="/rrhh/permisos" class="btn-tz-ghost">Cancelar</a>
+    </div>
+  </form>
+</div>

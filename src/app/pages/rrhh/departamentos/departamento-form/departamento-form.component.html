@@ -14,6 +14,15 @@
       <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" placeholder="Ej: Recursos Humanos" required>
     </div>
     <div class="mb-3">
+      <label class="form-label">Jefe de Área</label>
+      <select class="form-select" [(ngModel)]="jefeUsuarioId" name="jefeUsuarioId">
+        <option [ngValue]="null">-- Sin asignar --</option>
+        <option *ngFor="let j of jefesDisponibles" [ngValue]="j.id">
+          {{ j.nombre }} ({{ j.rol_nombre }})
+        </option>
+      </select>
+    </div>
+    <div class="mb-3">
       <label class="form-label">Descripción</label>
       <textarea class="form-control" [(ngModel)]="descripcion" name="descripcion" rows="3"
                 placeholder="Describa brevemente las funciones del departamento"></textarea>

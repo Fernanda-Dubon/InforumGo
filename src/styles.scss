@@ -247,6 +247,7 @@ a { text-decoration: none; }
   .icon-btn:nth-child(2) { background-color: #5b7290; } /* Editar */
   .icon-btn:nth-child(3) { background-color: #e74c3c; } /* Eliminar */
   .icon-btn:nth-child(4) { background-color: #1F2937;} 
+  .icon-btn:nth-child(5) { background-color: #5b7290;}
 
   .icon-btn:hover { opacity: 0.85; }
 
@@ -264,10 +265,7 @@ a { text-decoration: none; }
   text-align: right;
 }
 
-// Integra los controles de DataTables con tus tokens de diseño.
-// OJO: DataTables 2.x renombró las clases del wrapper (.dataTables_wrapper,
-// .dataTables_filter, .dataTables_length, .dataTables_paginate ya no existen);
-// ahora son .dt-container, .dt-search, .dt-length y .dt-paging.
+//DataTables
 .dt-container {
   .dt-search input {
     border-radius: var(--tz-radius-sm);
@@ -285,9 +283,9 @@ a { text-decoration: none; }
     padding: .3rem 2rem .3rem .6rem;
     min-width: 4.5rem;
   }
-
+//Letra de paginación del DT
   .dt-paging .page-link {
-    color: var(--tz-blue-700);
+    color:cornflowerblue;
   }
 
   .dt-paging .page-item.active .page-link {
@@ -309,3 +307,9 @@ table.dataTable thead th.dt-orderable-asc,
 table.dataTable thead th.dt-orderable-desc {
   cursor: pointer;
 }
+
+.btn-tz-ghost.btn-sm:hover{
+  background-color:#1e2a3a;
+}
+
+

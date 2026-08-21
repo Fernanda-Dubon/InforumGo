@@ -1,0 +1,33 @@
+export interface PerfilEmpleado {
+  id: number;
+  nombre_completo: string;
+  codigo: string;
+  departamento_id: number;
+  departamento_nombre: string;
+  puesto_id: number;
+  puesto_nombre: string;
+}
+
+export interface SolicitudPermiso {
+  id: number;
+  empleado_id: number;
+  creado_por_usuario_id: number;
+  nombre_completo: string;
+  codigo: string;
+  departamento_nombre: string;
+  puesto_nombre: string;
+  fecha_inicio: string;
+  fecha_fin: string;
+  horario: string;
+  motivo: string;
+  estado: 'Pendiente' | 'Aprobado' | 'Rechazado';
+  comentario_revision: string | null;
+  creado_en: string;
+}
+
+export interface SolicitudPermisoPayload {
+  fechaInicio: string;
+  fechaFin: string;
+  horario: string;
+  motivo: string;
+}

@@ -26,6 +26,8 @@ import { EmpleadoFormComponent } from './pages/rrhh/empleados/empleado-form/empl
 import { EmpleadoDetalleComponent } from './pages/rrhh/empleados/empleado-detalle/empleado-detalle.component';
 import { DepartamentoFormComponent } from './pages/rrhh/departamentos/departamento-form/departamento-form.component';
 import { PuestoFormComponent } from './pages/rrhh/puestos/puesto-form/puesto-form.component';
+import { PermisoFormComponent } from './pages/rrhh/permisos/permiso-form/permiso-form.component';
+import { PermisoDetalleComponent } from './pages/rrhh/permisos/permiso-detalle/permiso-detalle.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -74,6 +76,15 @@ export const routes: Routes = [
       { path: 'rrhh/puestos', component: PuestosComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.ver' } },
       { path: 'rrhh/puestos/nuevo', component: PuestoFormComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.crear' } },
       { path: 'rrhh/puestos/:id/editar', component: PuestoFormComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.editar' } },
+
+      { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
+      { path: 'rrhh/permisos/nuevo', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.crear' } },
+       
+      { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
+      { path: 'rrhh/permisos/nuevo', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.crear' } },
+      { path: 'rrhh/permisos/:id', component: PermisoDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
+      { path: 'rrhh/permisos/:id/editar', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.editar' } },
+
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

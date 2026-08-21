@@ -36,4 +36,9 @@ export class UsuariosService {
   eliminar(id: number): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
   }
+
+  listarEmpleadosDisponibles(usuarioId?: number): Observable<{ id: number; nombre_completo: string; codigo: string }[]> {
+  const params: any = usuarioId ? { usuarioId } : {};
+  return this.http.get<any[]>('http://localhost:3000/api/empleados/disponibles', { params });
+}
 }

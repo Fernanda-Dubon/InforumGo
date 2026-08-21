@@ -28,4 +28,8 @@ export class DepartamentosService {
   eliminar(id: number): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
   }
+
+  listarJefesDisponibles(): Observable<{ id: number; nombre: string; rol_nombre: string }[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/jefes-disponibles`);
+  }
 }
