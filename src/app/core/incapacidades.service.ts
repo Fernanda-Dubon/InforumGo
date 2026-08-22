@@ -1,0 +1,65 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { PerfilEmpleado } from './models/solicitud-permiso.model';
+import { Incapacidad, IncapacidadPayload } from './models/incapacidad.model';
+
+@Injectable({ providedIn: 'root' })
+export class IncapacidadesService {
+  private apiUrl = 'http://localhost:3000/api/incapacidades';
+
+  constructor(private http: HttpClient) {}
+
+  miPerfilEmpleado(): Observable<PerfilEmpleado> {
+    return this.http.get<PerfilEmpleado>(`${this.apiUrl}/mi-perfil-empleado`);
+  }
+
+  listar(): Observable<Incapacidad[]> {
+    return this.http.get<Incapacidad[]>(this.apiUrl);
+  }
+
+  obtener(id: number): Observable<Incapacidad> {
+    return this.http.get<Incapacidad>(`${this.apiUrl}/${id}`);
+  }
+
+  private armarFormData(payload: IncapacidadPayload): FormData {
+    const formData = new FormData();
+    formData.append('tipoIncapacidad', payload.tipoIncapacidad);
+    formData.append('numeroIncapacidad', payload.numeroIncapacidad);
+    formData.append('fechaInicio', payload.fechaInicio);
+    formData.append('fechaFin', payload.fechaFin);
+    formData.append('diagnostico', payload.diagnostico);
+    if (payload.evidencia) {
+      formData.append('evidencia', payload.evidencia);
+    }
+    return formData;
+  }
+
+  crear(payload: IncapacidadPayload): Observable<{ id: number; mensaje: string }> {
+    return this.http.post<{ id: number; mensaje: string }>(this.apiUrl, this.armarFormData(payload));
+  }
+
+  actualizar(id: number, payload: IncapacidadPayload): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}`, this.armarFormData(payload));
+  }
+
+  actualizarEstado(id: number, estado: 'Aprobado' | 'Rechazado', comentario?: string): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/estado`, { estado, comentario });
+  }
+
+  eliminar(id: number): Observable<{ mensaje: string }> {
+    return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
+  }
+
+  // Descarga el archivo autenticado (el interceptor agrega el Bearer token)
+  // y lo abre en una pestaña nueva como blob.
+  verArchivo(id: number): void {
+    this.http.get(`${this.apiUrl}/${id}/archivo`, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        window.open(url, '_blank');
+      },
+      error: () => alert('No se pudo abrir el archivo')
+    });
+  }
+}

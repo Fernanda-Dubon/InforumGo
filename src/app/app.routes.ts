@@ -28,6 +28,8 @@ import { DepartamentoFormComponent } from './pages/rrhh/departamentos/departamen
 import { PuestoFormComponent } from './pages/rrhh/puestos/puesto-form/puesto-form.component';
 import { PermisoFormComponent } from './pages/rrhh/permisos/permiso-form/permiso-form.component';
 import { PermisoDetalleComponent } from './pages/rrhh/permisos/permiso-detalle/permiso-detalle.component';
+import { IncapacidadFormComponent } from './pages/rrhh/incapacidades/incapacidad-form/incapacidad-form.component';
+import { IncapacidadDetalleComponent } from './pages/rrhh/incapacidades/incapacidad-detalle/incapacidad-detalle.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -85,6 +87,10 @@ export const routes: Routes = [
       { path: 'rrhh/permisos/:id', component: PermisoDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
       { path: 'rrhh/permisos/:id/editar', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.editar' } },
 
+      { path: 'rrhh/incapacidades', component: IncapacidadesComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
+      { path: 'rrhh/incapacidades/nuevo', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.crear' } },
+      { path: 'rrhh/incapacidades/:id', component: IncapacidadDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
+      { path: 'rrhh/incapacidades/:id/editar', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.editar' } },
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

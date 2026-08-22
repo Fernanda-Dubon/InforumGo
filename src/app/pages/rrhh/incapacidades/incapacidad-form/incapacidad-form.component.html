@@ -1,0 +1,92 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">{{ esEdicion ? 'Editar Incapacidad' : 'Nueva Incapacidad' }}</h1>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <div class="alert alert-danger" *ngIf="errorMensaje && !perfil">{{ errorMensaje }}</div>
+
+  <form *ngIf="!cargando && perfil" (ngSubmit)="guardar()" class="tz-card tz-card-body">
+    <!-- Datos autocompletados, solo lectura -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Empleado</label>
+        <input type="text" class="form-control" [value]="perfil.nombre_completo" disabled>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Departamento</label>
+        <input type="text" class="form-control" [value]="perfil.departamento_nombre" disabled>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Puesto</label>
+        <input type="text" class="form-control" [value]="perfil.puesto_nombre" disabled>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Código</label>
+        <input type="text" class="form-control" [value]="perfil.codigo" disabled>
+      </div>
+    </div>
+
+    <!-- Datos que sí llena el empleado -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Tipo de incapacidad</label>
+        <select class="form-select" [(ngModel)]="tipoIncapacidad" name="tipoIncapacidad" required>
+          <option value="" disabled>Selecciona un tipo</option>
+          <option *ngFor="let t of tiposIncapacidad" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">N.º de incapacidad</label>
+        <input type="text" class="form-control" placeholder="Ej: INC-2026-00123"
+               [(ngModel)]="numeroIncapacidad" name="numeroIncapacidad" required>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Fecha Inicio</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Fecha Fin</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaFin" name="fechaFin" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Diagnóstico</label>
+        <input type="text" class="form-control" placeholder="Ej: Gripe estacional"
+               [(ngModel)]="diagnostico" name="diagnostico" required>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12">
+        <label class="form-label">
+          Evidencia (PDF, JPG o PNG, máx. 5 MB)
+          <span *ngIf="esEdicion" class="text-muted"> — deja vacío para conservar el archivo actual</span>
+        </label>
+        <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png"
+               (change)="onArchivoSeleccionado($event)">
+        <small *ngIf="esEdicion && archivoNombreActual && !archivoSeleccionado" class="text-muted d-block mt-1">
+          Archivo actual: {{ archivoNombreActual }}
+        </small>
+        <small *ngIf="archivoSeleccionado" class="text-success d-block mt-1">
+          Nuevo archivo: {{ archivoSeleccionado.name }}
+        </small>
+      </div>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-tz-accent" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (esEdicion ? 'Guardar Cambios' : 'Registrar Incapacidad') }}
+      </button>
+      <a routerLink="/rrhh/incapacidades" class="btn-tz-ghost">Cancelar</a>
+    </div>
+  </form>
+</div>

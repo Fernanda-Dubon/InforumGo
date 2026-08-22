@@ -1,0 +1,62 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">Detalle de Incapacidad</h1>
+    </div>
+    <a routerLink="/rrhh/incapacidades" class="btn-tz-ghost"><i class="bi bi-arrow-left"></i> Volver</a>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <div class="tz-card tz-card-body" *ngIf="!cargando && incapacidad">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <span class="form-label d-block">Empleado</span>
+        <span class="detalle-valor">{{ incapacidad.nombre_completo }} ({{ incapacidad.codigo }})</span>
+      </div>
+      <div class="col-md-4">
+        <span class="form-label d-block">Departamento</span>
+        <span class="detalle-valor">{{ incapacidad.departamento_nombre }}</span>
+      </div>
+      <div class="col-md-4">
+        <span class="form-label d-block">Puesto</span>
+        <span class="detalle-valor">{{ incapacidad.puesto_nombre }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">Tipo de incapacidad</span>
+        <span class="detalle-valor">{{ incapacidad.tipo_incapacidad }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">N.º de incapacidad</span>
+        <span class="detalle-valor">{{ incapacidad.numero_incapacidad }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">Fecha Inicio</span>
+        <span class="detalle-valor">{{ incapacidad.fecha_inicio | date:'dd/MM/yyyy' }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">Fecha Fin</span>
+        <span class="detalle-valor">{{ incapacidad.fecha_fin | date:'dd/MM/yyyy' }}</span>
+      </div>
+      <div class="col-md-9">
+        <span class="form-label d-block">Diagnóstico</span>
+        <span class="detalle-valor">{{ incapacidad.diagnostico }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">Estado</span>
+        <span class="badge-tz" [ngClass]="badgeClass(incapacidad.estado)">{{ incapacidad.estado }}</span>
+      </div>
+      <div class="col-12">
+        <span class="form-label d-block">Evidencia</span>
+        <button class="btn-tz-ghost" (click)="verArchivo()">
+          <i class="bi bi-file-earmark-medical"></i> {{ incapacidad.archivo_nombre }}
+        </button>
+      </div>
+      <div class="col-12" *ngIf="incapacidad.comentario_revision">
+        <span class="form-label d-block">Comentario de revisión</span>
+        <span class="detalle-valor">{{ incapacidad.comentario_revision }}</span>
+      </div>
+    </div>
+  </div>
+</div>

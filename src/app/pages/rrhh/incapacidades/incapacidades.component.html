@@ -3,31 +3,63 @@
     <div>
       <span class="page-eyebrow">Recursos Humanos</span>
       <h1 class="page-title">Incapacidades</h1>
-      <p class="page-subtitle">Registro y soportes de incapacidades del personal.</p>
+      <p class="page-subtitle">Registro de incapacidades del personal.</p>
     </div>
-    <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nueva incapacidad</button>
+    <a routerLink="/rrhh/incapacidades/nuevo" class="btn-tz-accent">
+      <i class="bi bi-plus-lg me-1"></i> Nueva incapacidad
+    </a>
   </div>
 
   <div class="tz-card tz-card-body">
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
     <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
            class="tz-table table w-100">
       <thead>
         <tr>
-          <th *ngFor="let c of columns">{{ c }}</th>
+          <th>Colaborador</th>
+          <th>Departamento</th>
+          <th>Tipo</th>
+          <th>N.º Incapacidad</th>
+          <th>Del</th>
+          <th>Al</th>
+          <th>Estado</th>
           <th class="col-actions">Acciones</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let row of rows">
-          <ng-container *ngFor="let cell of row; let last = last">
-            <td *ngIf="last"><span class="badge-tz" [ngClass]="badgeClass(cell)">{{ cell }}</span></td>
-            <td *ngIf="!last">{{ cell }}</td>
-          </ng-container>
+        <tr *ngFor="let i of incapacidades">
+          <td>{{ i.nombre_completo }}</td>
+          <td>{{ i.departamento_nombre }}</td>
+          <td>{{ i.tipo_incapacidad }}</td>
+          <td>{{ i.numero_incapacidad }}</td>
+          <td [attr.data-order]="i.fecha_inicio">{{ i.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+          <td [attr.data-order]="i.fecha_fin">{{ i.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td><span class="badge-tz" [ngClass]="badgeClass(i.estado)">{{ i.estado }}</span></td>
           <td class="col-actions">
             <div class="row-actions">
-              <button class="icon-btn" title="Ver"><i class="bi bi-eye"></i></button>
-              <button class="icon-btn" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="icon-btn" title="Eliminar"><i class="bi bi-trash"></i></button>
+              <a *ngIf="puedeVer" [routerLink]="['/rrhh/incapacidades', i.id]" class="icon-btn" title="Ver">
+                <i class="bi bi-eye"></i>
+              </a>
+              <button *ngIf="puedeVer" class="icon-btn" title="Ver evidencia" (click)="verArchivo(i)">
+                <i class="bi bi-file-earmark-medical"></i>
+              </button>
+              <a *ngIf="puedeEditar && i.estado === 'Pendiente'"
+                 [routerLink]="['/rrhh/incapacidades', i.id, 'editar']" class="icon-btn" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button *ngIf="puedeEliminar && i.estado === 'Pendiente'"
+                      class="icon-btn" title="Eliminar" (click)="eliminar(i)">
+                <i class="bi bi-trash"></i>
+              </button>
+              <button *ngIf="puedeAprobar && i.estado === 'Pendiente' && !esPropia(i)"
+                      class="icon-btn" title="Aprobar" (click)="aprobar(i)">
+                <i class="bi bi-check-lg"></i>
+              </button>
+              <button *ngIf="puedeAprobar && i.estado === 'Pendiente' && !esPropia(i)"
+                      class="icon-btn" title="Rechazar" (click)="rechazar(i)">
+                <i class="bi bi-x-lg"></i>
+              </button>
             </div>
           </td>
         </tr>
