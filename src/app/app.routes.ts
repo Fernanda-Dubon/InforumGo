@@ -30,6 +30,7 @@ import { PermisoFormComponent } from './pages/rrhh/permisos/permiso-form/permiso
 import { PermisoDetalleComponent } from './pages/rrhh/permisos/permiso-detalle/permiso-detalle.component';
 import { IncapacidadFormComponent } from './pages/rrhh/incapacidades/incapacidad-form/incapacidad-form.component';
 import { IncapacidadDetalleComponent } from './pages/rrhh/incapacidades/incapacidad-detalle/incapacidad-detalle.component';
+import { PerfilComponent } from './pages/perfil/perfil.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -91,6 +92,8 @@ export const routes: Routes = [
       { path: 'rrhh/incapacidades/nuevo', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.crear' } },
       { path: 'rrhh/incapacidades/:id', component: IncapacidadDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/incapacidades/:id/editar', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.editar' } },
+
+      { path: 'perfil', component: PerfilComponent },
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

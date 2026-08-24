@@ -1,0 +1,109 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Mi Cuenta</span>
+      <h1 class="page-title">Mi Perfil</h1>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <div class="detalle-grid" *ngIf="!cargando && perfil">
+    <!-- Columna izquierda: datos -->
+    <div class="tz-card tz-card-body">
+      <span class="page-eyebrow d-block mb-3">Información de la cuenta</span>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <span class="form-label d-block">Correo electrónico</span>
+          <span class="detalle-valor">{{ perfil.email }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="form-label d-block">Rol</span>
+          <span class="badge-tz-permiso">{{ perfil.rol_nombre }}</span>
+        </div>
+
+        <ng-container *ngIf="perfil.empleado_id">
+          <div class="col-md-4">
+            <span class="form-label d-block">Código de empleado</span>
+            <span class="detalle-valor">{{ perfil.empleado_codigo }}</span>
+          </div>
+          <div class="col-md-4">
+            <span class="form-label d-block">Departamento</span>
+            <span class="detalle-valor">{{ perfil.departamento_nombre }}</span>
+          </div>
+          <div class="col-md-4">
+            <span class="form-label d-block">Puesto</span>
+            <span class="detalle-valor">{{ perfil.puesto_nombre }}</span>
+          </div>
+        </ng-container>
+
+        <p class="text-muted mb-0" *ngIf="!perfil.empleado_id">
+          Tu usuario no tiene un empleado vinculado.
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- Editar nombre -->
+      <span class="page-eyebrow d-block mb-3 mt-2">Editar nombre</span>
+      <form (ngSubmit)="guardarNombre()" class="row g-3 align-items-end">
+        <div class="col-md-8">
+          <label class="form-label">Nombre completo</label>
+          <input type="text" class="form-control" [(ngModel)]="nombreEditado" name="nombreEditado" required>
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn-tz-primary w-100" [disabled]="guardandoNombre">
+            {{ guardandoNombre ? 'Guardando...' : 'Guardar nombre' }}
+          </button>
+        </div>
+      </form>
+      <div class="alert alert-danger mt-2" *ngIf="errorNombre">{{ errorNombre }}</div>
+      <div class="alert alert-success mt-2" *ngIf="exitoNombre">{{ exitoNombre }}</div>
+
+      <hr>
+
+      <!-- Cambiar contraseña -->
+      <span class="page-eyebrow d-block mb-3 mt-2">Cambiar contraseña</span>
+      <form (ngSubmit)="cambiarPassword()" class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Contraseña actual</label>
+          <input type="password" class="form-control" [(ngModel)]="passwordActual" name="passwordActual" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Nueva contraseña</label>
+          <input type="password" class="form-control" [(ngModel)]="passwordNuevo" name="passwordNuevo" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Confirmar nueva contraseña</label>
+          <input type="password" class="form-control" [(ngModel)]="passwordConfirmar" name="passwordConfirmar" required>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn-tz-primary" [disabled]="guardandoPassword">
+            {{ guardandoPassword ? 'Guardando...' : 'Cambiar contraseña' }}
+          </button>
+        </div>
+      </form>
+      <div class="alert alert-danger mt-2" *ngIf="errorPassword">{{ errorPassword }}</div>
+      <div class="alert alert-success mt-2" *ngIf="exitoPassword">{{ exitoPassword }}</div>
+    </div>
+
+    <!-- Columna derecha: foto -->
+    <div class="detalle-lateral">
+      <div class="tz-card tz-card-body text-center perfil-card">
+        <img *ngIf="urlFoto" [src]="urlFoto" alt="Foto de perfil" class="perfil-foto">
+        <div *ngIf="!urlFoto" class="perfil-avatar">{{ iniciales(perfil.nombre) }}</div>
+
+        <h2 class="perfil-nombre">{{ perfil.nombre }}</h2>
+        <p class="perfil-puesto">{{ perfil.empleado_nombre ? perfil.puesto_nombre : perfil.rol_nombre }}</p>
+
+        <label class="btn-tz-ghost w-100" style="cursor: pointer;">
+          <i class="bi bi-camera"></i> {{ subiendoFoto ? 'Subiendo...' : 'Cambiar foto' }}
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onFotoSeleccionada($event)" hidden [disabled]="subiendoFoto">
+        </label>
+        <div class="alert alert-danger mt-2 mb-0" *ngIf="errorFoto">{{ errorFoto }}</div>
+        <small class="text-muted d-block mt-2">JPG, PNG o WEBP, máx. 2 MB</small>
+      </div>
+    </div>
+  </div>
+</div>

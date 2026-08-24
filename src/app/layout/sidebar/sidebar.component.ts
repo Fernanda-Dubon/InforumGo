@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { PerfilService } from '../../core/perfil.service';
 
 interface NavLink { label: string; path: string; icon: string; permiso: string; }
 interface NavSection { title: string; links: NavLink[]; }
@@ -53,8 +54,9 @@ export class SidebarComponent implements OnInit {
 
   sections: NavSection[] = [];
   currentUser = { name: '', email: '' };
+  fotoUrl: string | null = null;
 
-  constructor(private auth: AuthService) {}
+  constructor(private auth: AuthService, private perfilService: PerfilService) {}
 
   ngOnInit(): void {
     this.sections = this.todasLasSecciones
@@ -69,6 +71,7 @@ export class SidebarComponent implements OnInit {
       name: usuario?.nombre || '',
       email: usuario?.email || ''
     };
+    this.fotoUrl = this.perfilService.urlFoto(usuario?.fotoPerfil || null);
   }
 
   cerrarSesion(): void {

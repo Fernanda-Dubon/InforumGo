@@ -8,6 +8,7 @@ interface UsuarioSesion {
   nombre: string;
   email: string;
   rolId: number;
+  fotoPerfil: string | null;
   permisos: string[];
 }
 
@@ -48,6 +49,23 @@ export class AuthService {
   getUsuario(): UsuarioSesion | null {
     const data = localStorage.getItem('usuario');
     return data ? JSON.parse(data) : null;
+  }
+
+  // Actualiza el nombre guardado en la sesión (ej. al editarlo desde Mi Perfil)
+  // sin necesidad de volver a iniciar sesión para que se refleje en el sidebar.
+  actualizarNombreEnSesion(nombre: string): void {
+    const usuario = this.getUsuario();
+    if (!usuario) return;
+    usuario.nombre = nombre;
+    localStorage.setItem('usuario', JSON.stringify(usuario));
+  }
+
+  // Igual que arriba, pero para la foto de perfil (al subir una nueva desde Mi Perfil).
+  actualizarFotoEnSesion(fotoPerfil: string | null): void {
+    const usuario = this.getUsuario();
+    if (!usuario) return;
+    usuario.fotoPerfil = fotoPerfil;
+    localStorage.setItem('usuario', JSON.stringify(usuario));
   }
 
   // ----helpers de permisos ----

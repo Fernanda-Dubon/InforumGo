@@ -29,9 +29,9 @@ export class LoginComponent {
         this.cargando = false;
         this.router.navigate(['/dashboard']);
       },
-      error: () => {
+      error: (err) => {
         this.cargando = false;
-        this.errorMensaje = 'Correo o contraseña incorrectos';
+        this.errorMensaje = err?.error?.mensaje || 'Correo o contraseña incorrectos';
       }
     });
   }

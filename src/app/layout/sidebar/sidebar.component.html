@@ -8,10 +8,7 @@
   </a>
 
   <nav class="tz-nav">
-    <a
-      class="tz-main-link"
-      routerLink="/dashboard"
-      routerLinkActive="active">
+    <a class="tz-main-link" routerLink="/dashboard" routerLinkActive="active">
       <i class="bi bi-speedometer2"></i>
       <span>Panel Principal</span>
     </a>
@@ -22,24 +19,22 @@
         {{ section.title }}
       </div>
 
-      <a
-        *ngFor="let link of section.links"
-        class="tz-link"
-        [routerLink]="link.path"
-        routerLinkActive="active">
+      <a *ngFor="let link of section.links" class="tz-link" [routerLink]="link.path" routerLinkActive="active">
         <i class="bi" [ngClass]="link.icon"></i>
         <span>{{ link.label }}</span>
       </a>
     </div>
   </nav>
 
-  <div class="tz-user">
-    <div class="avatar-circle">{{ currentUser.name.charAt(0) }}</div>
+  <a routerLink="/perfil" class="tz-user" routerLinkActive="active">
+    <img *ngIf="fotoUrl" [src]="fotoUrl" alt="" class="avatar-circle avatar-foto">
+    <div *ngIf="!fotoUrl" class="avatar-circle">{{ currentUser.name.charAt(0) }}</div>
     <div class="tz-user-info">
       <span class="tz-user-name">{{ currentUser.name }}</span>
       <span class="tz-user-email">{{ currentUser.email }}</span>
     </div>
-  </div>
+  </a>
+
   <a routerLink="/login" class="tz-logout">
     <i class="bi bi-box-arrow-right"></i> Cerrar sesión
   </a>
