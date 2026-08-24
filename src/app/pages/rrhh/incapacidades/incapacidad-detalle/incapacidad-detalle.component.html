@@ -53,6 +53,10 @@
           <i class="bi bi-file-earmark-medical"></i> {{ incapacidad.archivo_nombre }}
         </button>
       </div>
+      <div class="col-12" *ngIf="incapacidad.revisado_por_nombre">
+        <span class="form-label d-block">Revisado por</span>
+        <span class="detalle-valor">{{ incapacidad.revisado_por_nombre }}</span>
+      </div>
       <div class="col-12" *ngIf="incapacidad.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ incapacidad.comentario_revision }}</span>

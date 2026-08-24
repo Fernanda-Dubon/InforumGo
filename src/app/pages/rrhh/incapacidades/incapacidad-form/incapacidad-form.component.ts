@@ -19,7 +19,7 @@ const TAMANO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, debe coincidir con el límite
 export class IncapacidadFormComponent implements OnInit {
   perfil: PerfilEmpleado | null = null;
 
-  tiposIncapacidad: TipoIncapacidad[] = ['Enfermedad', 'Accidente laboral', 'Accidente externo', 'Maternidad'];
+  tiposIncapacidad: TipoIncapacidad[] = ['Enfermedad', 'Accidente laboral', 'Accidente externo'];
 
   tipoIncapacidad: TipoIncapacidad | '' = '';
   numeroIncapacidad = '';
@@ -29,6 +29,9 @@ export class IncapacidadFormComponent implements OnInit {
 
   archivoSeleccionado: File | null = null;
   archivoNombreActual = ''; // solo informativo en edición, cuando aún no se elige uno nuevo
+
+  // Fecha mínima seleccionable en los inputs type="date" (hoy, formato YYYY-MM-DD)
+  hoy = new Date().toISOString().substring(0, 10);
 
   cargando = true;
   guardando = false;
@@ -106,6 +109,10 @@ export class IncapacidadFormComponent implements OnInit {
     if (!this.tipoIncapacidad || !this.numeroIncapacidad.trim() || !this.fechaInicio ||
         !this.fechaFin || !this.diagnostico.trim()) {
       this.errorMensaje = 'Todos los campos son obligatorios';
+      return;
+    }
+    if (this.fechaInicio < this.hoy) {
+      this.errorMensaje = 'La fecha de inicio no puede ser anterior a hoy';
       return;
     }
     if (this.fechaFin < this.fechaInicio) {

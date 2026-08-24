@@ -20,6 +20,9 @@ export class PermisoFormComponent implements OnInit {
   horario = '';
   motivo = '';
 
+  // Fecha mínima seleccionable en los inputs type="date" (hoy, formato YYYY-MM-DD)
+  hoy = new Date().toISOString().substring(0, 10);
+
   cargando = true;
   guardando = false;
   errorMensaje = '';
@@ -70,6 +73,10 @@ export class PermisoFormComponent implements OnInit {
 
     if (!this.fechaInicio || !this.fechaFin || !this.horario.trim() || !this.motivo.trim()) {
       this.errorMensaje = 'Todos los campos son obligatorios';
+      return;
+    }
+    if (this.fechaInicio < this.hoy) {
+      this.errorMensaje = 'La fecha de inicio no puede ser anterior a hoy';
       return;
     }
     if (this.fechaFin < this.fechaInicio) {

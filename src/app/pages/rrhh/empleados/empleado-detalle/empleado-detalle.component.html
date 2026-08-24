@@ -85,4 +85,70 @@
       </div>
     </div>
   </div>
+
+  <!-- Historial de Permisos -->
+  <div class="tz-card tz-card-body mt-4" *ngIf="!cargando && empleado && puedeVerPermisos">
+    <span class="page-eyebrow d-block mb-3">Historial de Permisos</span>
+
+    <div *ngIf="cargandoPermisos" class="text-center text-muted py-3">Cargando...</div>
+    <div class="alert alert-danger" *ngIf="errorPermisos">{{ errorPermisos }}</div>
+    <p class="text-muted" *ngIf="!cargandoPermisos && !errorPermisos && permisos.length === 0">
+      Este empleado no tiene solicitudes de permiso registradas.
+    </p>
+
+    <table class="tz-table table w-100" *ngIf="!cargandoPermisos && permisos.length > 0">
+      <thead>
+        <tr>
+          <th>Del</th>
+          <th>Al</th>
+          <th>Motivo</th>
+          <th>Estado</th>
+          <th>Revisado por</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of permisos">
+          <td>{{ p.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+          <td>{{ p.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td>{{ p.motivo }}</td>
+          <td><span class="badge-tz" [ngClass]="badgeClass(p.estado)">{{ p.estado }}</span></td>
+          <td>{{ p.revisado_por_nombre || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Historial de Incapacidades -->
+  <div class="tz-card tz-card-body mt-4" *ngIf="!cargando && empleado && puedeVerIncapacidades">
+    <span class="page-eyebrow d-block mb-3">Historial de Incapacidades</span>
+
+    <div *ngIf="cargandoIncapacidades" class="text-center text-muted py-3">Cargando...</div>
+    <div class="alert alert-danger" *ngIf="errorIncapacidades">{{ errorIncapacidades }}</div>
+    <p class="text-muted" *ngIf="!cargandoIncapacidades && !errorIncapacidades && incapacidades.length === 0">
+      Este empleado no tiene incapacidades registradas.
+    </p>
+
+    <table class="tz-table table w-100" *ngIf="!cargandoIncapacidades && incapacidades.length > 0">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>N.º Incapacidad</th>
+          <th>Del</th>
+          <th>Al</th>
+          <th>Estado</th>
+          <th>Revisado por</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inc of incapacidades">
+          <td>{{ inc.tipo_incapacidad }}</td>
+          <td>{{ inc.numero_incapacidad }}</td>
+          <td>{{ inc.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+          <td>{{ inc.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td><span class="badge-tz" [ngClass]="badgeClass(inc.estado)">{{ inc.estado }}</span></td>
+          <td>{{ inc.revisado_por_nombre || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

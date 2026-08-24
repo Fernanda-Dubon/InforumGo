@@ -24,6 +24,7 @@
           <th>Del</th>
           <th>Al</th>
           <th>Estado</th>
+          <th>Revisado Por</th>
           <th class="col-actions">Acciones</th>
         </tr>
       </thead>
@@ -36,28 +37,29 @@
           <td [attr.data-order]="i.fecha_inicio">{{ i.fecha_inicio | date:'dd/MM/yyyy' }}</td>
           <td [attr.data-order]="i.fecha_fin">{{ i.fecha_fin | date:'dd/MM/yyyy' }}</td>
           <td><span class="badge-tz" [ngClass]="badgeClass(i.estado)">{{ i.estado }}</span></td>
+          <td>{{ i.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a *ngIf="puedeVer" [routerLink]="['/rrhh/incapacidades', i.id]" class="icon-btn" title="Ver">
+              <a *ngIf="puedeVer" [routerLink]="['/rrhh/incapacidades', i.id]" class="icon-btn icon-btn-ver" title="Ver">
                 <i class="bi bi-eye"></i>
               </a>
-              <button *ngIf="puedeVer" class="icon-btn" title="Ver evidencia" (click)="verArchivo(i)">
+              <button *ngIf="puedeVer" class="icon-btn icon-btn-evidencia" title="Ver evidencia" (click)="verArchivo(i)">
                 <i class="bi bi-file-earmark-medical"></i>
               </button>
               <a *ngIf="puedeEditar && i.estado === 'Pendiente'"
-                 [routerLink]="['/rrhh/incapacidades', i.id, 'editar']" class="icon-btn" title="Editar">
+                 [routerLink]="['/rrhh/incapacidades', i.id, 'editar']" class="icon-btn icon-btn-editar" title="Editar">
                 <i class="bi bi-pencil"></i>
               </a>
               <button *ngIf="puedeEliminar && i.estado === 'Pendiente'"
-                      class="icon-btn" title="Eliminar" (click)="eliminar(i)">
+                      class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar(i)">
                 <i class="bi bi-trash"></i>
               </button>
               <button *ngIf="puedeAprobar && i.estado === 'Pendiente' && !esPropia(i)"
-                      class="icon-btn" title="Aprobar" (click)="aprobar(i)">
+                      class="icon-btn icon-btn-aprobar" title="Aprobar" (click)="aprobar(i)">
                 <i class="bi bi-check-lg"></i>
               </button>
               <button *ngIf="puedeAprobar && i.estado === 'Pendiente' && !esPropia(i)"
-                      class="icon-btn" title="Rechazar" (click)="rechazar(i)">
+                      class="icon-btn icon-btn-rechazar" title="Rechazar" (click)="rechazar(i)">
                 <i class="bi bi-x-lg"></i>
               </button>
             </div>

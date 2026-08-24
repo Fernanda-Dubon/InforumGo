@@ -35,11 +35,11 @@
     <div class="row g-3 mb-3">
       <div class="col-md-3">
         <label class="form-label">Fecha Inicio</label>
-        <input type="date" class="form-control" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+        <input type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio" required>
       </div>
       <div class="col-md-3">
         <label class="form-label">Fecha Fin</label>
-        <input type="date" class="form-control" [(ngModel)]="fechaFin" name="fechaFin" required>
+        <input type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaFin" name="fechaFin" required>
       </div>
       <div class="col-md-6">
         <label class="form-label">Horario</label>

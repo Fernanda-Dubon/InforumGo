@@ -36,4 +36,8 @@ export class SolicitudesPermisoService {
   actualizar(id: number, payload: SolicitudPermisoPayload): Observable<{ mensaje: string }> {
     return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}`, payload);
   }
+
+  listarPorEmpleado(empleadoId: number): Observable<SolicitudPermiso[]> {
+    return this.http.get<SolicitudPermiso[]>(`${this.apiUrl}/empleado/${empleadoId}`);
+  }
 }

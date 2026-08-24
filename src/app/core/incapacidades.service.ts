@@ -47,6 +47,10 @@ export class IncapacidadesService {
     return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/estado`, { estado, comentario });
   }
 
+  listarPorEmpleado(empleadoId: number): Observable<Incapacidad[]> {
+    return this.http.get<Incapacidad[]>(`${this.apiUrl}/empleado/${empleadoId}`);
+  }
+
   eliminar(id: number): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
   }

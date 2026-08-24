@@ -23,6 +23,7 @@
           <th>Al</th>
           <th>Motivo</th>
           <th>Estado</th>
+          <th>Revisado Por</th>
           <th class="col-actions">Acciones</th>
         </tr>
       </thead>
@@ -34,6 +35,7 @@
           <td [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy' }}</td>
           <td>{{ s.motivo }}</td>
           <td><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
+          <td>{{ s.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <a *ngIf="puedeVer" [routerLink]="['/rrhh/permisos', s.id]" class="icon-btn" title="Ver">
