@@ -8,6 +8,7 @@ interface UsuarioSesion {
   nombre: string;
   email: string;
   rolId: number;
+  rolNombre: string;
   fotoPerfil: string | null;
   permisos: string[];
 }
@@ -74,6 +75,13 @@ export class AuthService {
     return this.getUsuario()?.permisos || [];
   }
 
+  // Útil para pantallas que solo se gestionan desde Admin/RRHH y que no tienen
+// sus propios códigos de permiso (ej. Feriados).
+  esAdminORRHH(): boolean {
+    const rol = this.getUsuario()?.rolNombre;
+    return rol === 'Admin' || rol === 'RRHH';
+  }
+
   /** ¿El usuario tiene el permiso?*/
   tienePermiso(codigo: string): boolean {
     return this.getPermisos().includes(codigo);
@@ -85,3 +93,4 @@ export class AuthService {
     return codigos.some(c => propios.includes(c));
   }
 }
+

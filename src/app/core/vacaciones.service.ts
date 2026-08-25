@@ -1,0 +1,52 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { PerfilEmpleado } from './models/solicitud-permiso.model';
+import { SolicitudVacacion, SaldoVacaciones } from './models/vacaciones.model';
+
+@Injectable({ providedIn: 'root' })
+export class VacacionesService {
+  private apiUrl = 'http://localhost:3000/api/vacaciones';
+
+  constructor(private http: HttpClient) {}
+
+  miPerfilEmpleado(): Observable<PerfilEmpleado> {
+    return this.http.get<PerfilEmpleado>(`${this.apiUrl}/mi-perfil-empleado`);
+  }
+
+  miSaldo(): Observable<SaldoVacaciones> {
+    return this.http.get<SaldoVacaciones>(`${this.apiUrl}/mi-saldo`);
+  }
+
+  saldoDeEmpleado(empleadoId: number): Observable<SaldoVacaciones> {
+    return this.http.get<SaldoVacaciones>(`${this.apiUrl}/saldo/${empleadoId}`);
+  }
+
+  listar(): Observable<SolicitudVacacion[]> {
+    return this.http.get<SolicitudVacacion[]>(this.apiUrl);
+  }
+
+  listarPorEmpleado(empleadoId: number): Observable<SolicitudVacacion[]> {
+    return this.http.get<SolicitudVacacion[]>(`${this.apiUrl}/empleado/${empleadoId}`);
+  }
+
+  obtener(id: number): Observable<SolicitudVacacion> {
+    return this.http.get<SolicitudVacacion>(`${this.apiUrl}/${id}`);
+  }
+
+  crear(payload: { fechaInicio: string; fechaFin: string; motivo?: string }): Observable<{ id: number; diasSolicitados: number; mensaje: string }> {
+    return this.http.post<{ id: number; diasSolicitados: number; mensaje: string }>(this.apiUrl, payload);
+  }
+
+  actualizar(id: number, payload: { fechaInicio: string; fechaFin: string; motivo?: string }): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}`, payload);
+  }
+
+  actualizarEstado(id: number, estado: 'Aprobado' | 'Rechazado', comentario?: string): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/estado`, { estado, comentario });
+  }
+
+  eliminar(id: number): Observable<{ mensaje: string }> {
+    return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
+  }
+}

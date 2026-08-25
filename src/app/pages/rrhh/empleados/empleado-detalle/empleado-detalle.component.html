@@ -151,4 +151,55 @@
       </tbody>
     </table>
   </div>
+
+  <!-- Vacaciones: saldo + historial -->
+  <div class="tz-card tz-card-body mt-4" *ngIf="!cargando && empleado && puedeVerVacaciones">
+    <span class="page-eyebrow d-block mb-3">Vacaciones</span>
+
+    <div *ngIf="!cargandoSaldoVacaciones && saldoVacaciones" class="row g-4 mb-4">
+      <div class="col-md-3">
+        <span class="form-label d-block">Días disponibles</span>
+        <span class="detalle-valor" style="font-size:1.4rem;">{{ saldoVacaciones.diasDisponibles }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">Correspondientes acumulados</span>
+        <span class="detalle-valor">{{ saldoVacaciones.diasCorrespondientes }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">Ya tomados</span>
+        <span class="detalle-valor">{{ saldoVacaciones.diasTomados }}</span>
+      </div>
+      <div class="col-md-3">
+        <span class="form-label d-block">Próximo aniversario</span>
+        <span class="detalle-valor">{{ saldoVacaciones.fechaProximoAniversario | date:'dd/MM/yyyy' }} (+{{ saldoVacaciones.diasQueGanaraProximoAniversario }} días)</span>
+      </div>
+    </div>
+
+    <div *ngIf="cargandoVacaciones" class="text-center text-muted py-3">Cargando...</div>
+    <div class="alert alert-danger" *ngIf="errorVacaciones">{{ errorVacaciones }}</div>
+    <p class="text-muted" *ngIf="!cargandoVacaciones && !errorVacaciones && vacaciones.length === 0">
+      Este empleado no tiene solicitudes de vacaciones registradas.
+    </p>
+
+    <table class="tz-table table w-100" *ngIf="!cargandoVacaciones && vacaciones.length > 0">
+      <thead>
+        <tr>
+          <th>Del</th>
+          <th>Al</th>
+          <th>Días</th>
+          <th>Estado</th>
+          <th>Revisado por</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of vacaciones">
+          <td>{{ v.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+          <td>{{ v.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td>{{ v.dias_solicitados }}</td>
+          <td><span class="badge-tz" [ngClass]="badgeClass(v.estado)">{{ v.estado }}</span></td>
+          <td>{{ v.revisado_por_nombre || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

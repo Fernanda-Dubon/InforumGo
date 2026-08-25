@@ -5,8 +5,10 @@ import { EmpleadosService } from '../../../../core/empleados.service';
 import { Empleado } from '../../../../core/models/empleado.model';
 import { SolicitudesPermisoService } from '../../../../core/solicitudes-permiso.service';
 import { IncapacidadesService } from '../../../../core/incapacidades.service';
+import { VacacionesService } from '../../../../core/vacaciones.service';
 import { SolicitudPermiso } from '../../../../core/models/solicitud-permiso.model';
 import { Incapacidad } from '../../../../core/models/incapacidad.model';
+import { SolicitudVacacion, SaldoVacaciones } from '../../../../core/models/vacaciones.model';
 import { AuthService } from '../../../../core/auth.service';
 
 @Component({
@@ -28,16 +30,24 @@ export class EmpleadoDetalleComponent implements OnInit {
   cargandoIncapacidades = true;
   errorIncapacidades = '';
 
+  vacaciones: SolicitudVacacion[] = [];
+  cargandoVacaciones = true;
+  errorVacaciones = '';
+  saldoVacaciones: SaldoVacaciones | null = null;
+  cargandoSaldoVacaciones = true;
+
   constructor(
     private route: ActivatedRoute,
     private empleadosService: EmpleadosService,
     private solicitudesService: SolicitudesPermisoService,
     private incapacidadesService: IncapacidadesService,
+    private vacacionesService: VacacionesService,
     private auth: AuthService
   ) {}
 
   get puedeVerPermisos(): boolean { return this.auth.tienePermiso('permisos.ver'); }
   get puedeVerIncapacidades(): boolean { return this.auth.tienePermiso('incapacidades.ver'); }
+  get puedeVerVacaciones(): boolean { return this.auth.tienePermiso('vacaciones.ver'); }
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -59,7 +69,7 @@ export class EmpleadoDetalleComponent implements OnInit {
       this.cargandoPermisos = false;
     }
 
-    if (this.puedeVerIncapacidades) {
+        if (this.puedeVerIncapacidades) {
       this.incapacidadesService.listarPorEmpleado(id).subscribe({
         next: (data) => { this.incapacidades = data; this.cargandoIncapacidades = false; },
         error: (err) => {
@@ -69,6 +79,23 @@ export class EmpleadoDetalleComponent implements OnInit {
       });
     } else {
       this.cargandoIncapacidades = false;
+    }
+
+    if (this.puedeVerVacaciones) {
+      this.vacacionesService.listarPorEmpleado(id).subscribe({
+        next: (data) => { this.vacaciones = data; this.cargandoVacaciones = false; },
+        error: (err) => {
+          this.cargandoVacaciones = false;
+          this.errorVacaciones = err?.error?.mensaje || 'No se pudo cargar el historial de vacaciones';
+        }
+      });
+      this.vacacionesService.saldoDeEmpleado(id).subscribe({
+        next: (data) => { this.saldoVacaciones = data; this.cargandoSaldoVacaciones = false; },
+        error: () => { this.cargandoSaldoVacaciones = false; }
+      });
+    } else {
+      this.cargandoVacaciones = false;
+      this.cargandoSaldoVacaciones = false;
     }
   }
 

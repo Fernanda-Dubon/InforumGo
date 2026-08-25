@@ -31,6 +31,9 @@ import { PermisoDetalleComponent } from './pages/rrhh/permisos/permiso-detalle/p
 import { IncapacidadFormComponent } from './pages/rrhh/incapacidades/incapacidad-form/incapacidad-form.component';
 import { IncapacidadDetalleComponent } from './pages/rrhh/incapacidades/incapacidad-detalle/incapacidad-detalle.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
+import { VacacionFormComponent } from './pages/rrhh/vacaciones/vacaciones-form/vacaciones-form.component';
+import { VacacionDetalleComponent } from './pages/rrhh/vacaciones/vacaciones-detalle/vacaciones-detalle.component';
+import { FeriadosComponent } from './pages/configuracion/feriados/feriados.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -48,6 +51,9 @@ export const routes: Routes = [
       { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
       { path: 'rrhh/incapacidades', component: IncapacidadesComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/vacaciones', component: VacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
+      { path: 'rrhh/vacaciones/nuevo', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.crear' } },
+      { path: 'rrhh/vacaciones/:id', component: VacacionDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
+      { path: 'rrhh/vacaciones/:id/editar', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.editar' } },
 
       { path: 'comercial/clientes', component: ClientesComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.ver' } },
       { path: 'comercial/origen-canal', component: OrigenCanalComponent, canActivate: [permisoGuard], data: { permiso: 'canal_msj.ver' } },
@@ -93,6 +99,8 @@ export const routes: Routes = [
       { path: 'rrhh/incapacidades/:id', component: IncapacidadDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/incapacidades/:id/editar', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.editar' } },
 
+      { path: 'configuracion/feriados', component: FeriadosComponent, canActivate: [permisoGuard], data: { permiso: 'roles.ver' } },
+      
       { path: 'perfil', component: PerfilComponent },
     ]
   },

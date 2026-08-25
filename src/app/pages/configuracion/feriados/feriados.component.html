@@ -1,0 +1,58 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Configuración</span>
+      <h1 class="page-title">Feriados Nacionales</h1>
+      <p class="page-subtitle">Se excluyen automáticamente del cálculo de días de vacaciones.</p>
+    </div>
+  </div>
+
+  <div class="tz-card tz-card-body mb-4">
+    <span class="page-eyebrow d-block mb-3">Agregar feriado</span>
+    <form (ngSubmit)="agregar()" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" [(ngModel)]="nuevaFecha" name="nuevaFecha" required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" placeholder="Ej: Día de la Independencia" [(ngModel)]="nuevoNombre" name="nuevoNombre" required>
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn-tz-primary w-100" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+    <div class="alert alert-danger mt-2" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+  </div>
+
+  <div class="tz-card tz-card-body">
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+    <p class="text-muted" *ngIf="!cargando && feriados.length === 0">
+      No hay feriados registrados todavía.
+    </p>
+
+    <table class="tz-table table w-100" *ngIf="!cargando && feriados.length > 0">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Nombre</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of feriados">
+          <td>{{ f.fecha | date:'dd/MM/yyyy' }}</td>
+          <td>{{ f.nombre }}</td>
+          <td class="col-actions">
+            <button class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar(f)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

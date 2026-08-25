@@ -1,0 +1,83 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">{{ esEdicion ? 'Editar Solicitud de Vacaciones' : 'Solicitar Vacaciones' }}</h1>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <div class="alert alert-danger" *ngIf="errorMensaje && !perfil">{{ errorMensaje }}</div>
+
+  <div class="row g-3" *ngIf="!cargando && perfil">
+    <div class="col-lg-8">
+      <form (ngSubmit)="guardar()" class="tz-card tz-card-body">
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Empleado</label>
+            <input type="text" class="form-control" [value]="perfil.nombre_completo" disabled>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Departamento</label>
+            <input type="text" class="form-control" [value]="perfil.departamento_nombre" disabled>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Puesto</label>
+            <input type="text" class="form-control" [value]="perfil.puesto_nombre" disabled>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Fecha Inicio</label>
+            <input type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio"
+                   (ngModelChange)="recalcularDias()" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Fecha Fin</label>
+            <input type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaFin" name="fechaFin"
+                   (ngModelChange)="recalcularDias()" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Días laborables solicitados</label>
+            <input type="text" class="form-control" [value]="diasCalculados" disabled
+                   [class.is-invalid]="excedeSaldo">
+            <small class="text-muted">No cuenta sábados, domingos ni feriados nacionales</small>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-12">
+            <label class="form-label">Motivo (opcional)</label>
+            <input type="text" class="form-control" placeholder="Ej: Viaje familiar" [(ngModel)]="motivo" name="motivo">
+          </div>
+        </div>
+
+        <div class="alert alert-warning" *ngIf="excedeSaldo">
+          Solo tienes <strong>{{ saldo?.diasDisponibles }}</strong> días disponibles y estás solicitando <strong>{{ diasCalculados }}</strong>.
+        </div>
+        <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn-tz-primary" [disabled]="guardando || excedeSaldo">
+            {{ guardando ? 'Guardando...' : (esEdicion ? 'Guardar Cambios' : 'Enviar Solicitud') }}
+          </button>
+          <a routerLink="/rrhh/vacaciones" class="btn-tz-ghost">Cancelar</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Saldo actual, para referencia mientras llena el formulario -->
+    <div class="col-lg-4" *ngIf="saldo">
+      <div class="tz-card tz-card-body">
+        <span class="page-eyebrow d-block mb-3">Tu saldo actual</span>
+        <span class="form-label d-block">Días disponibles</span>
+        <span class="saldo-numero">{{ saldo.diasDisponibles }}</span>
+        <hr>
+        <p class="text-muted mb-1">Correspondientes acumulados: <strong>{{ saldo.diasCorrespondientes }}</strong></p>
+        <p class="text-muted mb-0">Ya tomados: <strong>{{ saldo.diasTomados }}</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
