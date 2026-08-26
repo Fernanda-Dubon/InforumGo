@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AnunciosService } from '../../../core/anuncios.service';
 import { AuthService } from '../../../core/auth.service';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 import { Anuncio } from '../../../core/models/anuncio.model';
 
 @Component({
@@ -18,7 +19,8 @@ export class AnunciosComponent implements OnInit {
 
   constructor(
     private anunciosService: AnunciosService,
-    private auth: AuthService
+    private auth: AuthService,
+    private confirmDialog: ConfirmDialogService
   ) {}
 
   ngOnInit(): void {
@@ -34,8 +36,21 @@ export class AnunciosComponent implements OnInit {
   }
 
   get puedeCrear(): boolean { return this.auth.tienePermiso('anuncios.crear'); }
-  get puedeEditar(): boolean { return this.auth.tienePermiso('anuncios.editar'); }
-  get puedeEliminar(): boolean { return this.auth.tienePermiso('anuncios.eliminar'); }
+
+  // No basta con tener el permiso de editar/eliminar: además debe ser
+  // Admin, o el autor original del anuncio (ni siquiera RRHH puede tocar
+  // los anuncios de otra persona).
+  puedeGestionar(a: Anuncio): boolean {
+    return this.auth.esAdmin() || a.creado_por_usuario_id === this.auth.getUsuario()?.id;
+  }
+
+  puedeEditarEste(a: Anuncio): boolean {
+    return this.auth.tienePermiso('anuncios.editar') && this.puedeGestionar(a);
+  }
+
+  puedeEliminarEste(a: Anuncio): boolean {
+    return this.auth.tienePermiso('anuncios.eliminar') && this.puedeGestionar(a);
+  }
 
   seccion(a: Anuncio): string {
     return a.departamento_nombre || 'Todas las secciones';
@@ -50,10 +65,14 @@ export class AnunciosComponent implements OnInit {
     return texto.length > 140 ? texto.substring(0, 140) + '...' : texto;
   }
 
-  eliminar(a: Anuncio, event: Event): void {
+  async eliminar(a: Anuncio, event: Event): Promise<void> {
     event.stopPropagation();
     event.preventDefault();
-    if (!confirm(`¿Eliminar el anuncio "${a.titulo}"?`)) return;
+
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar el anuncio "${a.titulo}"?`
+    });
+    if (!confirmado) return;
 
     this.anunciosService.eliminar(a.id).subscribe({
       next: () => this.cargar(),

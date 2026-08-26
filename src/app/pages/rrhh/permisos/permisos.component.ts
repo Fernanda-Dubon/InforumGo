@@ -7,6 +7,7 @@ import { crearDtOptions } from '../../../core/datatables-config';
 import { SolicitudesPermisoService } from '../../../core/solicitudes-permiso.service';
 import { AuthService } from '../../../core/auth.service';
 import { SolicitudPermiso } from '../../../core/models/solicitud-permiso.model';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-permisos',
@@ -21,7 +22,8 @@ export class PermisosComponent extends TablaBaseComponent implements OnInit {
 
   constructor(
     private solicitudesService: SolicitudesPermisoService,
-    private auth: AuthService
+    private auth: AuthService,
+    private confirmDialog: ConfirmDialogService
   ) {
     super();
   }
@@ -70,8 +72,11 @@ export class PermisosComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
-  eliminar(s: SolicitudPermiso): void {
-    if (!confirm(`¿Eliminar la solicitud de "${s.nombre_completo}"?`)) return;
+  async eliminar(s: SolicitudPermiso): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar la solicitud de "${s.nombre_completo}"?`
+    });
+    if (!confirmado) return;
 
     this.solicitudesService.eliminar(s.id).subscribe({
       next: () => this.cargar(),

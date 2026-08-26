@@ -7,6 +7,7 @@ import { crearDtOptions } from '../../../core/datatables-config';
 import { VacacionesService } from '../../../core/vacaciones.service';
 import { AuthService } from '../../../core/auth.service';
 import { SolicitudVacacion, SaldoVacaciones } from '../../../core/models/vacaciones.model';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-vacaciones',
@@ -24,7 +25,8 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
 
   constructor(
     private vacacionesService: VacacionesService,
-    private auth: AuthService
+    private auth: AuthService,
+    private confirmDialog: ConfirmDialogService
   ) {
     super();
   }
@@ -82,8 +84,12 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
-  eliminar(s: SolicitudVacacion): void {
-    if (!confirm(`¿Eliminar la solicitud de vacaciones de "${s.nombre_completo}"?`)) return;
+  async eliminar(s: SolicitudVacacion): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar la solicitud de vacaciones de "${s.nombre_completo}"?`
+    });
+    if (!confirmado) return;
+
     this.vacacionesService.eliminar(s.id).subscribe({
       next: () => this.cargar(),
       error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar la solicitud')

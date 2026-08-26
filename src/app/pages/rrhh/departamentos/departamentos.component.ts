@@ -6,6 +6,7 @@ import { DepartamentosService } from '../../../core/departamentos.service';
 import { Departamento } from '../../../core/models/empleado.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-departamentos',
@@ -19,7 +20,7 @@ export class DepartamentosComponent extends TablaBaseComponent implements OnInit
   cargando = true;
   errorEliminar = '';
 
-  constructor(private departamentosService: DepartamentosService) {
+  constructor(private departamentosService: DepartamentosService, private confirmDialog: ConfirmDialogService) {
     super();
   }
 
@@ -47,8 +48,10 @@ export class DepartamentosComponent extends TablaBaseComponent implements OnInit
     });
   }
 
-  eliminar(d: Departamento): void {
-    const confirmado = confirm(`¿Eliminar el departamento "${d.nombre}"?`);
+  async eliminar(d: Departamento): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar el departamento "${d.nombre}"?`
+    });
     if (!confirmado) return;
 
     this.errorEliminar = '';

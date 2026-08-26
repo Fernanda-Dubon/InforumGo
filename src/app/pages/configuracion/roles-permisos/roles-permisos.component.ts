@@ -6,6 +6,7 @@ import { RolesService } from '../../../core/roles.service';
 import { Rol } from '../../../core/models/rol.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-roles-permisos',
@@ -18,7 +19,7 @@ export class RolesPermisosComponent extends TablaBaseComponent implements OnInit
   roles: Rol[] = [];
   cargando = true;
 
-  constructor(private rolesService: RolesService) {
+  constructor(private rolesService: RolesService, private confirmDialog: ConfirmDialogService) {
     super();
   }
 
@@ -47,8 +48,10 @@ export class RolesPermisosComponent extends TablaBaseComponent implements OnInit
     });
   }
 
-  eliminar(rol: Rol): void {
-    const confirmado = confirm(`¿Eliminar el rol "${rol.nombre}"? Esta acción no se puede deshacer.`);
+  async eliminar(rol: Rol): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar el rol "${rol.nombre}"? Esta acción no se puede deshacer.`
+    });
     if (!confirmado) return;
 
     this.rolesService.eliminar(rol.id).subscribe({

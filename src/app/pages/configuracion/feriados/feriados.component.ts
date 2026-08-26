@@ -6,6 +6,7 @@ import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { FeriadosService } from '../../../core/feriados.service';
 import { Feriado } from '../../../core/models/feriado.model';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-feriados',
@@ -23,7 +24,7 @@ export class FeriadosComponent extends TablaBaseComponent implements OnInit {
   guardando = false;
   errorMensaje = '';
 
-  constructor(private feriadosService: FeriadosService) {
+  constructor(private feriadosService: FeriadosService, private confirmDialog: ConfirmDialogService) {
     super();
   }
 
@@ -62,8 +63,12 @@ export class FeriadosComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
-  eliminar(f: Feriado): void {
-    if (!confirm(`¿Eliminar el feriado "${f.nombre}"?`)) return;
+  async eliminar(f: Feriado): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar el feriado "${f.nombre}"?`
+    });
+    if (!confirmado) return;
+
     this.feriadosService.eliminar(f.id).subscribe({
       next: () => this.cargar(),
       error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar')

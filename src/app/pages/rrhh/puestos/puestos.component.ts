@@ -6,6 +6,7 @@ import { PuestosService } from '../../../core/puestos.service';
 import { Puesto } from '../../../core/models/empleado.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-puestos',
@@ -19,7 +20,7 @@ export class PuestosComponent extends TablaBaseComponent implements OnInit {
   cargando = true;
   errorEliminar = '';
 
-  constructor(private puestosService: PuestosService) {
+  constructor(private puestosService: PuestosService, private confirmDialog: ConfirmDialogService) {
     super();
   }
 
@@ -47,8 +48,10 @@ export class PuestosComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
-  eliminar(p: Puesto): void {
-    const confirmado = confirm(`¿Eliminar el puesto "${p.nombre}"?`);
+  async eliminar(p: Puesto): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar el puesto "${p.nombre}"?`
+    });
     if (!confirmado) return;
 
     this.errorEliminar = '';

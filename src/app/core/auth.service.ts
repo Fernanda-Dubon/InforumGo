@@ -76,10 +76,16 @@ export class AuthService {
   }
 
   // Útil para pantallas que solo se gestionan desde Admin/RRHH y que no tienen
-// sus propios códigos de permiso (ej. Feriados).
+  // sus propios códigos de permiso (ej. Feriados).
   esAdminORRHH(): boolean {
     const rol = this.getUsuario()?.rolNombre;
     return rol === 'Admin' || rol === 'RRHH';
+  }
+
+  // Solo Admin (a diferencia de esAdminORRHH). Se usa donde ni siquiera RRHH
+  // debe tener un privilegio total (ej. editar anuncios de otra persona).
+  esAdmin(): boolean {
+    return this.getUsuario()?.rolNombre === 'Admin';
   }
 
   /** ¿El usuario tiene el permiso?*/
@@ -93,4 +99,3 @@ export class AuthService {
     return codigos.some(c => propios.includes(c));
   }
 }
-

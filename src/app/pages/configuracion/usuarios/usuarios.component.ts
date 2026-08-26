@@ -6,6 +6,7 @@ import { UsuariosService } from '../../../core/usuarios.service';
 import { Usuario } from '../../../core/models/usuario.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-usuarios',
@@ -18,7 +19,7 @@ export class UsuariosComponent extends TablaBaseComponent implements OnInit {
   usuarios: Usuario[] = [];
   cargando = true;
 
-  constructor(private usuariosService: UsuariosService) {
+  constructor(private usuariosService: UsuariosService, private confirmDialog: ConfirmDialogService) {
     super();
   }
 
@@ -51,8 +52,10 @@ export class UsuariosComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
-  eliminar(usuario: Usuario): void {
-    const confirmado = confirm(`¿Eliminar al usuario "${usuario.nombre}"? Esta acción no se puede deshacer.`);
+  async eliminar(usuario: Usuario): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar al usuario "${usuario.nombre}"? Esta acción no se puede deshacer.`
+    });
     if (!confirmado) return;
 
     this.usuariosService.eliminar(usuario.id).subscribe({

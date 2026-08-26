@@ -36,12 +36,12 @@
           <span class="anuncio-fecha-label">Publicado el:</span>
           <span class="anuncio-fecha-valor">{{ a.fecha_publicacion | date:'d MMM y, HH:mm' }}</span>
         </div>
-        <div class="anuncio-acciones" *ngIf="puedeEditar || puedeEliminar">
-          <a *ngIf="puedeEditar" [routerLink]="['/novedades/anuncios', a.id, 'editar']"
+        <div class="anuncio-acciones" *ngIf="puedeEditarEste(a) || puedeEliminarEste(a)">
+          <a *ngIf="puedeEditarEste(a)" [routerLink]="['/novedades/anuncios', a.id, 'editar']"
              class="icon-btn icon-btn-editar" title="Editar" (click)="$event.stopPropagation()">
             <i class="bi bi-pencil"></i>
           </a>
-          <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar" title="Eliminar"
+          <button *ngIf="puedeEliminarEste(a)" class="icon-btn icon-btn-eliminar" title="Eliminar"
                   (click)="eliminar(a, $event)">
             <i class="bi bi-trash"></i>
           </button>

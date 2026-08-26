@@ -7,6 +7,7 @@ import { crearDtOptions } from '../../../core/datatables-config';
 import { IncapacidadesService } from '../../../core/incapacidades.service';
 import { AuthService } from '../../../core/auth.service';
 import { Incapacidad } from '../../../core/models/incapacidad.model';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-incapacidades',
@@ -21,7 +22,8 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
 
   constructor(
     private incapacidadesService: IncapacidadesService,
-    private auth: AuthService
+    private auth: AuthService,
+    private confirmDialog: ConfirmDialogService
   ) {
     super();
   }
@@ -74,8 +76,11 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
     });
   }
 
-  eliminar(i: Incapacidad): void {
-    if (!confirm(`¿Eliminar la incapacidad de "${i.nombre_completo}"?`)) return;
+  async eliminar(i: Incapacidad): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar la incapacidad de "${i.nombre_completo}"?`
+    });
+    if (!confirmado) return;
 
     this.incapacidadesService.eliminar(i.id).subscribe({
       next: () => this.cargar(),

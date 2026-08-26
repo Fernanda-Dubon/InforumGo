@@ -6,6 +6,7 @@ import { EmpleadosService } from '../../../core/empleados.service'; //Comunicaci
 import { Empleado } from '../../../core/models/empleado.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({ //indica que la clase a continuación es un componente
   selector: 'app-empleados', //Define el nombre HTML del componente
@@ -20,7 +21,7 @@ export class EmpleadosComponent extends TablaBaseComponent implements OnInit { /
   vistaActual: 'activos' | 'inactivos' = 'activos'; // Union Type de Typescript, activos o inactivos "='activos'" significa que inicialmente la pantalla mostrará los empleados activos.  
   cargando = true; //sirve para la codición de cargar empleados
 
-  constructor(private empleadosService: EmpleadosService) {
+  constructor(private empleadosService: EmpleadosService, private confirmDialog: ConfirmDialogService) {
     super(); //llama al constructor de la clase padre de datatables
   }
 
@@ -58,8 +59,10 @@ export class EmpleadosComponent extends TablaBaseComponent implements OnInit { /
     this.renderizarTabla();
   }
 
-  eliminar(empleado: Empleado): void { //Método para eliminar el objeto empleado
-    const confirmado = confirm(`¿Eliminar a "${empleado.nombre_completo}"? Esta acción no se puede deshacer.`);
+  async eliminar(empleado: Empleado): Promise<void> { //Método para eliminar el objeto empleado
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar a "${empleado.nombre_completo}"? Esta acción no se puede deshacer.`
+    });
     if (!confirmado) return; //Sino confirma se cancela la operación
 
     this.empleadosService.eliminar(empleado.id).subscribe({

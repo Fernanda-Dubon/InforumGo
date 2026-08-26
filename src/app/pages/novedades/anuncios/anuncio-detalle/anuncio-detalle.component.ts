@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AnunciosService } from '../../../../core/anuncios.service';
 import { AuthService } from '../../../../core/auth.service';
+import { ConfirmDialogService } from '../../../../core/confirm-dialog.service';
 import { Anuncio } from '../../../../core/models/anuncio.model';
 
 @Component({
@@ -20,7 +21,8 @@ export class AnuncioDetalleComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private anunciosService: AnunciosService,
-    private auth: AuthService
+    private auth: AuthService,
+    private confirmDialog: ConfirmDialogService
   ) {}
 
   ngOnInit(): void {
@@ -31,8 +33,15 @@ export class AnuncioDetalleComponent implements OnInit {
     });
   }
 
-  get puedeEditar(): boolean { return this.auth.tienePermiso('anuncios.editar'); }
-  get puedeEliminar(): boolean { return this.auth.tienePermiso('anuncios.eliminar'); }
+  get puedeEditar(): boolean {
+    return this.auth.tienePermiso('anuncios.editar') &&
+      !!this.anuncio && (this.auth.esAdmin() || this.anuncio.creado_por_usuario_id === this.auth.getUsuario()?.id);
+  }
+
+  get puedeEliminar(): boolean {
+    return this.auth.tienePermiso('anuncios.eliminar') &&
+      !!this.anuncio && (this.auth.esAdmin() || this.anuncio.creado_por_usuario_id === this.auth.getUsuario()?.id);
+  }
 
   get seccion(): string {
     return this.anuncio?.departamento_nombre || 'Todas las secciones';
@@ -46,8 +55,13 @@ export class AnuncioDetalleComponent implements OnInit {
     return nombre.split(' ').slice(0, 2).map(p => p.charAt(0)).join('').toUpperCase();
   }
 
-  eliminar(): void {
-    if (!this.anuncio || !confirm(`¿Eliminar el anuncio "${this.anuncio.titulo}"?`)) return;
+  async eliminar(): Promise<void> {
+    if (!this.anuncio) return;
+
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar el anuncio "${this.anuncio.titulo}"?`
+    });
+    if (!confirmado) return;
 
     this.anunciosService.eliminar(this.anuncio.id).subscribe({
       next: () => this.router.navigate(['/novedades/anuncios']),

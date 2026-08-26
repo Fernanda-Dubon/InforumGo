@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { PerfilService } from '../../core/perfil.service';
+import { ConfirmDialogService } from '../../core/confirm-dialog.service';
 
 interface NavLink { label: string; path: string; icon: string; permiso: string; }
 interface NavSection { title: string; links: NavLink[]; }
@@ -57,7 +58,11 @@ export class SidebarComponent implements OnInit {
   currentUser = { name: '', email: '' };
   fotoUrl: string | null = null;
 
-  constructor(private auth: AuthService, private perfilService: PerfilService) {}
+  constructor(
+    private auth: AuthService,
+    private perfilService: PerfilService,
+    private confirmDialog: ConfirmDialogService
+  ) {}
 
   ngOnInit(): void {
     this.sections = this.todasLasSecciones
@@ -75,7 +80,13 @@ export class SidebarComponent implements OnInit {
     this.fotoUrl = this.perfilService.urlFoto(usuario?.fotoPerfil || null);
   }
 
-  cerrarSesion(): void {
-    this.auth.logout();
+  async cerrarSesion(): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      titulo: 'Cerrar sesión',
+      mensaje: '¿Estás seguro que deseas cerrar tu sesión?',
+      textoConfirmar: 'Cerrar sesión',
+      variante: 'peligro'
+    });
+    if (confirmado) this.auth.logout();
   }
 }
