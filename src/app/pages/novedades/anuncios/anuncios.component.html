@@ -3,32 +3,50 @@
     <div>
       <span class="page-eyebrow">Novedades</span>
       <h1 class="page-title">Anuncios</h1>
-      <p class="page-subtitle">Comunicados de cada jefatura hacia su equipo.</p>
+      <p class="page-subtitle">Comunicados oficiales para toda la organización o por departamento.</p>
     </div>
-    <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nuevo anuncio</button>
+    <a *ngIf="puedeCrear" routerLink="/novedades/anuncios/nuevo" class="btn-tz-accent">
+      <i class="bi bi-plus-lg me-1"></i> Nuevo anuncio
+    </a>
   </div>
 
-  <div class="tz-card tz-card-body">
-    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
-           class="tz-table table w-100">
-      <thead>
-        <tr>
-          <th *ngFor="let c of columns">{{ c }}</th>
-          <th class="col-actions">Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let row of rows">
-              <td *ngFor="let cell of row">{{ cell }}</td>
-          <td class="col-actions">
-            <div class="row-actions">
-              <button class="icon-btn" title="Ver"><i class="bi bi-eye"></i></button>
-              <button class="icon-btn" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="icon-btn" title="Eliminar"><i class="bi bi-trash"></i></button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <p class="text-muted" *ngIf="!cargando && anuncios.length === 0">
+    No hay anuncios para mostrar todavía.
+  </p>
+
+  <div class="anuncios-lista" *ngIf="!cargando && anuncios.length > 0">
+    <a
+      class="anuncio-item"
+      *ngFor="let a of anuncios"
+      [routerLink]="['/novedades/anuncios', a.id]">
+
+      <div class="anuncio-texto">
+        <div class="anuncio-titulo-row">
+          <h3 class="anuncio-titulo">{{ a.titulo }}</h3>
+          <span class="badge-tz warning" *ngIf="estaProgramado(a)">Programado</span>
+        </div>
+        <p class="anuncio-seccion">{{ seccion(a) }}</p>
+        <p class="anuncio-previa">{{ previa(a.contenido) }}</p>
+      </div>
+
+      <div class="anuncio-derecha">
+        <div class="anuncio-fecha">
+          <span class="anuncio-fecha-label">Publicado el:</span>
+          <span class="anuncio-fecha-valor">{{ a.fecha_publicacion | date:'d MMM y, HH:mm' }}</span>
+        </div>
+        <div class="anuncio-acciones" *ngIf="puedeEditar || puedeEliminar">
+          <a *ngIf="puedeEditar" [routerLink]="['/novedades/anuncios', a.id, 'editar']"
+             class="icon-btn icon-btn-editar" title="Editar" (click)="$event.stopPropagation()">
+            <i class="bi bi-pencil"></i>
+          </a>
+          <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar" title="Eliminar"
+                  (click)="eliminar(a, $event)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </a>
   </div>
 </div>

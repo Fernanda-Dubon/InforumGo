@@ -1,0 +1,57 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AnunciosService } from '../../../../core/anuncios.service';
+import { AuthService } from '../../../../core/auth.service';
+import { Anuncio } from '../../../../core/models/anuncio.model';
+
+@Component({
+  selector: 'app-anuncio-detalle',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './anuncio-detalle.component.html',
+  styleUrl: './anuncio-detalle.component.scss'
+})
+export class AnuncioDetalleComponent implements OnInit {
+  anuncio: Anuncio | null = null;
+  cargando = true;
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private anunciosService: AnunciosService,
+    private auth: AuthService
+  ) {}
+
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.anunciosService.obtener(id).subscribe({
+      next: (data) => { this.anuncio = data; this.cargando = false; },
+      error: () => { this.cargando = false; }
+    });
+  }
+
+  get puedeEditar(): boolean { return this.auth.tienePermiso('anuncios.editar'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('anuncios.eliminar'); }
+
+  get seccion(): string {
+    return this.anuncio?.departamento_nombre || 'Todas las secciones';
+  }
+
+  get estaProgramado(): boolean {
+    return !!this.anuncio && new Date(this.anuncio.fecha_publicacion) > new Date();
+  }
+
+  iniciales(nombre: string): string {
+    return nombre.split(' ').slice(0, 2).map(p => p.charAt(0)).join('').toUpperCase();
+  }
+
+  eliminar(): void {
+    if (!this.anuncio || !confirm(`¿Eliminar el anuncio "${this.anuncio.titulo}"?`)) return;
+
+    this.anunciosService.eliminar(this.anuncio.id).subscribe({
+      next: () => this.router.navigate(['/novedades/anuncios']),
+      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar el anuncio')
+    });
+  }
+}

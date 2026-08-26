@@ -1,0 +1,51 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Novedades</span>
+      <h1 class="page-title">Anuncios</h1>
+    </div>
+    <a routerLink="/novedades/anuncios" class="btn-tz-ghost"><i class="bi bi-arrow-left"></i> Volver</a>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <div class="anuncio-post" *ngIf="!cargando && anuncio">
+    <div class="anuncio-post-header">
+      <div class="anuncio-autor-info">
+        <div class="anuncio-avatar">{{ iniciales(anuncio.autor_nombre) }}</div>
+        <div>
+          <div class="anuncio-autor-linea">
+            <span class="anuncio-autor-nombre">{{ anuncio.autor_nombre }}</span>
+            <span class="badge-autor">AUTOR</span>
+            <span class="badge-rol">{{ anuncio.autor_rol }}</span>
+          </div>
+          <div class="anuncio-fechas">
+            <span *ngIf="!estaProgramado">Publicado {{ anuncio.fecha_publicacion | date:'d \'de\' MMM HH:mm' }}</span>
+            <span *ngIf="estaProgramado" class="text-programado">
+              <i class="bi bi-clock-history"></i> Programado para {{ anuncio.fecha_publicacion | date:'d \'de\' MMM HH:mm' }}
+            </span>
+            <span *ngIf="anuncio.fecha_edicion"> | Última edición {{ anuncio.fecha_edicion | date:'d \'de\' MMM HH:mm' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anuncio-post-acciones" *ngIf="puedeEditar || puedeEliminar">
+        <a *ngIf="puedeEditar" [routerLink]="['/novedades/anuncios', anuncio.id, 'editar']" class="icon-btn icon-btn-editar" title="Editar">
+          <i class="bi bi-pencil"></i>
+        </a>
+        <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar()">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <span class="anuncio-post-seccion">{{ seccion }}</span>
+    <h2 class="anuncio-post-titulo">{{ anuncio.titulo }}</h2>
+
+    <div class="anuncio-post-cuerpo">
+      <p *ngFor="let parrafo of anuncio.contenido.split('\n')">{{ parrafo }}</p>
+    </div>
+
+    <p class="anuncio-post-cerrado">Este tema está cerrado para comentarios.</p>
+  </div>
+</div>

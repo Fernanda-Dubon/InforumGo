@@ -1,17 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DataTablesModule } from 'angular-datatables';
+import { TablaBaseComponent } from '../../../core/tabla-base.component';
+import { crearDtOptions } from '../../../core/datatables-config';
 import { FeriadosService } from '../../../core/feriados.service';
 import { Feriado } from '../../../core/models/feriado.model';
 
 @Component({
   selector: 'app-feriados',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, DataTablesModule],
   templateUrl: './feriados.component.html',
   styleUrl: './feriados.component.scss'
 })
-export class FeriadosComponent implements OnInit {
+export class FeriadosComponent extends TablaBaseComponent implements OnInit {
   feriados: Feriado[] = [];
   cargando = true;
 
@@ -20,16 +23,19 @@ export class FeriadosComponent implements OnInit {
   guardando = false;
   errorMensaje = '';
 
-  constructor(private feriadosService: FeriadosService) {}
+  constructor(private feriadosService: FeriadosService) {
+    super();
+  }
 
   ngOnInit(): void {
+    this.dtOptions = crearDtOptions({ titulo: 'Feriados' });
     this.cargar();
   }
 
   cargar(): void {
     this.cargando = true;
     this.feriadosService.listar().subscribe({
-      next: (data) => { this.feriados = data; this.cargando = false; },
+      next: (data) => { this.feriados = data; this.cargando = false; this.renderizarTabla(); },
       error: () => { this.cargando = false; }
     });
   }

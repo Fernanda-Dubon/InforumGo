@@ -1,0 +1,102 @@
+.anuncio-post {
+  background: #fff;
+  border: 1px solid var(--tz-gray-200);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.anuncio-post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.anuncio-autor-info {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.anuncio-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--tz-blue-100);
+  color: var(--tz-blue-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .9rem;
+  flex-shrink: 0;
+}
+
+.anuncio-autor-linea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.anuncio-autor-nombre {
+  color: var(--tz-blue-600);
+  font-weight: 700;
+  font-size: .88rem;
+}
+
+.badge-autor, .badge-rol {
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--tz-gray-100);
+  color: var(--tz-gray-600);
+}
+
+.anuncio-fechas {
+  font-size: .78rem;
+  color: var(--tz-gray-500);
+  margin-top: 2px;
+}
+
+.text-programado { color: #8A6410; font-weight: 600; }
+
+.anuncio-post-acciones {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.anuncio-post-seccion {
+  display: block;
+  color: var(--tz-blue-600);
+  font-size: .82rem;
+  margin-bottom: 6px;
+}
+
+.anuncio-post-titulo {
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: var(--tz-blue-900);
+  margin: 0 0 18px;
+}
+
+.anuncio-post-cuerpo {
+  font-size: .92rem;
+  line-height: 1.7;
+  color: var(--tz-gray-800);
+
+  p { margin-bottom: 14px; }
+}
+
+.anuncio-post-cerrado {
+  color: var(--tz-blue-600);
+  font-size: .82rem;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tz-gray-200);
+}

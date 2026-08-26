@@ -30,11 +30,8 @@
   <div class="tz-card tz-card-body">
     <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
 
-    <p class="text-muted" *ngIf="!cargando && feriados.length === 0">
-      No hay feriados registrados todavía.
-    </p>
-
-    <table class="tz-table table w-100" *ngIf="!cargando && feriados.length > 0">
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
       <thead>
         <tr>
           <th>Fecha</th>
@@ -44,7 +41,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let f of feriados">
-          <td>{{ f.fecha | date:'dd/MM/yyyy' }}</td>
+          <td [attr.data-order]="f.fecha">{{ f.fecha | date:'dd/MM/yyyy' }}</td>
           <td>{{ f.nombre }}</td>
           <td class="col-actions">
             <button class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar(f)">

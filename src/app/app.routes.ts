@@ -34,6 +34,8 @@ import { PerfilComponent } from './pages/perfil/perfil.component';
 import { VacacionFormComponent } from './pages/rrhh/vacaciones/vacaciones-form/vacaciones-form.component';
 import { VacacionDetalleComponent } from './pages/rrhh/vacaciones/vacaciones-detalle/vacaciones-detalle.component';
 import { FeriadosComponent } from './pages/configuracion/feriados/feriados.component';
+import { AnuncioFormComponent } from './pages/novedades/anuncios/anuncio-form/anuncio-form.component';
+import { AnuncioDetalleComponent } from './pages/novedades/anuncios/anuncio-detalle/anuncio-detalle.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -61,6 +63,9 @@ export const routes: Routes = [
       { path: 'comercial/historial-cliente', component: HistorialClienteComponent, canActivate: [permisoGuard], data: { permiso: 'historial.ver' } },
 
       { path: 'novedades/anuncios', component: AnunciosComponent, canActivate: [permisoGuard], data: { permiso: 'anuncios.ver' } },
+      { path: 'novedades/anuncios/nuevo', component: AnuncioFormComponent, canActivate: [permisoGuard], data: { permiso: 'anuncios.crear' } },
+      { path: 'novedades/anuncios/:id', component: AnuncioDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'anuncios.ver' } },
+      { path: 'novedades/anuncios/:id/editar', component: AnuncioFormComponent, canActivate: [permisoGuard], data: { permiso: 'anuncios.editar' } },
       { path: 'novedades/calendario-ausencias', component: CalendarioAusenciasComponent, canActivate: [permisoGuard], data: { permiso: 'calendario.ver' } },
 
       { path: 'configuracion/usuarios', component: UsuariosComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.ver' } },
