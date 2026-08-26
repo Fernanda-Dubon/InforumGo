@@ -8,9 +8,10 @@
 .cal-legend { display: flex; gap: 16px; }
 .legend-item { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--tz-gray-700); }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.dot.warning { background: var(--tz-warning); }
-.dot.info { background: var(--tz-blue-600); }
-.dot.danger { background: var(--tz-danger); }
+.dot.warning { background: #08bb20 } //vacaciones
+.dot.info { background: var(--tz-blue-600); } //permisos
+.dot.danger { background: var(--tz-danger); } //incapacidades
+.dot.neutral { background: var(--tz-gray-500); } //Sin justificación
 
 .cal-grid {
   display: grid;
@@ -40,7 +41,18 @@
   gap: 6px;
 
   &.empty { background: var(--tz-gray-100); }
+  &.feriado { background: rgba(232,169,58,.08); }
 }
+.cal-feriado-label {
+  font-size: .64rem;
+  font-weight: 700;
+  color: #8A6410;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.legend-star { color: var(--tz-warning); font-size: .7rem; }
 .cal-day-num { font-size: .78rem; font-weight: 700; color: var(--tz-gray-700); }
 .cal-tags { display: flex; flex-direction: column; gap: 4px; }
 .cal-tag {
@@ -50,7 +62,44 @@
   border-radius: 6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 
-  &.warning { background: rgba(232,169,58,.15); color: #8A6410; }
-  &.info { background: var(--tz-blue-100); color: var(--tz-blue-700); }
-  &.danger { background: rgba(225,91,91,.12); color: var(--tz-danger); }
+  &.warning { background: rgba(94, 255, 0, 0.459); color: #043A0B; } //Vacaciones
+  &.info { background: var(--tz-blue-100); color: var(--tz-blue-700); } //Permiso
+  &.danger { background: rgba(225,91,91,.12); color: var(--tz-danger); } //Incapacidad
+  &.neutral { background: (rgb(48, 56, 49,.12)); color: var(--tz-gray-700); } //Sin Justificación
+}
+
+// ---- Modal simple de "Registrar ausencia" ----
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-header-tz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.modal-title-tz {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tz-blue-900);
+  margin: 0;
+}
+
+.icon-btn{
+  background-color:#1e2a3a; ;
 }

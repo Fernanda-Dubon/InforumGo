@@ -3,16 +3,16 @@
     <div>
       <span class="page-eyebrow">Novedades</span>
       <h1 class="page-title">Calendario de Ausencias</h1>
-      <p class="page-subtitle">Vista mensual de vacaciones, permisos e incapacidades por área.</p>
+      <p class="page-subtitle">Vista mensual de vacaciones, permisos, incapacidades y ausencias sin justificación.</p>
     </div>
     <div class="d-flex gap-2">
-      <select class="form-select">
-        <option>Toda la organización</option>
-        <option>Tecnología</option>
-        <option>Comercial</option>
-        <option>Operaciones</option>
+      <select class="form-select" [(ngModel)]="departamentoSeleccionado" (ngModelChange)="onCambiarDepartamento()">
+        <option [ngValue]="null">Toda la organización</option>
+        <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
       </select>
-      <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Registrar ausencia</button>
+      <button *ngIf="puedeRegistrar" class="btn-tz-accent" (click)="abrirModal()">
+        <i class="bi bi-plus-lg me-1"></i> Registrar ausencia
+      </button>
     </div>
   </div>
 
@@ -20,28 +20,37 @@
     <div class="tz-card-body">
       <div class="cal-toolbar">
         <div class="cal-nav">
-          <button class="icon-btn"><i class="bi bi-chevron-left"></i></button>
+          <button class="icon-btn" (click)="mesAnterior()"><i class="bi bi-chevron-left"></i></button>
           <span class="cal-month">{{ mesActual }}</span>
-          <button class="icon-btn"><i class="bi bi-chevron-right"></i></button>
+          <button class="icon-btn" (click)="mesSiguiente()"><i class="bi bi-chevron-right"></i></button>
         </div>
         <div class="cal-legend">
           <span class="legend-item" *ngFor="let l of leyenda">
             <span class="dot" [ngClass]="l.clase"></span> {{ l.tipo }}
           </span>
+          <span class="legend-item">
+            <i class="bi bi-star-fill legend-star"></i> Feriado
+          </span>
         </div>
       </div>
 
-      <div class="cal-grid">
+      <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+      <div class="cal-grid" *ngIf="!cargando">
         <div class="cal-head" *ngFor="let d of diasSemana">{{ d }}</div>
 
         <ng-container *ngFor="let semana of semanas">
-          <div class="cal-cell" *ngFor="let dia of semana" [class.empty]="dia.numero === null">
+          <div class="cal-cell" *ngFor="let dia of semana" [class.empty]="dia.numero === null" [class.feriado]="dia.feriado">
             <span class="cal-day-num" *ngIf="dia.numero">{{ dia.numero }}</span>
+            <span class="cal-feriado-label" *ngIf="dia.feriado" [title]="dia.feriado">
+              <i class="bi bi-star-fill"></i> {{ dia.feriado }}
+            </span>
             <div class="cal-tags">
               <span
                 class="cal-tag"
                 *ngFor="let a of dia.ausencias"
-                [ngClass]="claseTipo(a.tipo)">
+                [ngClass]="claseTipo(a.tipo)"
+                [title]="a.tipo">
                 {{ a.nombre }}
               </span>
             </div>
@@ -49,5 +58,50 @@
         </ng-container>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Modal: Registrar ausencia (solo Sin Justificación) -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz">Registrar Ausencia sin Justificación</h2>
+      <button class="icon-btn" (click)="cerrarModal()"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <form (ngSubmit)="guardarAusencia()">
+      <div class="mb-3">
+        <label class="form-label">Empleado</label>
+        <select class="form-select" [(ngModel)]="empleadoIdSeleccionado" name="empleadoId" required>
+          <option [ngValue]="null" disabled>Selecciona un empleado</option>
+          <option *ngFor="let e of empleados" [ngValue]="e.id">{{ e.nombre_completo }} — {{ e.departamento_nombre }}</option>
+        </select>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6">
+          <label class="form-label">Fecha Inicio</label>
+          <input type="date" class="form-control" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label">Fecha Fin</label>
+          <input type="date" class="form-control" [(ngModel)]="fechaFin" name="fechaFin" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nota (opcional)</label>
+        <input type="text" class="form-control" placeholder="Ej: No se presentó ni avisó" [(ngModel)]="nota" name="nota">
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorModal">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Registrar' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </form>
   </div>
 </div>
