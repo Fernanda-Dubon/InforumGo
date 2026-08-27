@@ -36,6 +36,8 @@ import { VacacionDetalleComponent } from './pages/rrhh/vacaciones/vacaciones-det
 import { FeriadosComponent } from './pages/configuracion/feriados/feriados.component';
 import { AnuncioFormComponent } from './pages/novedades/anuncios/anuncio-form/anuncio-form.component';
 import { AnuncioDetalleComponent } from './pages/novedades/anuncios/anuncio-detalle/anuncio-detalle.component';
+import { ClienteFormComponent } from './pages/comercial/clientes/cliente-form/cliente-form.component';
+import { ClienteDetalleComponent } from './pages/comercial/clientes/cliente-detalle/cliente-detalle.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -58,6 +60,9 @@ export const routes: Routes = [
       { path: 'rrhh/vacaciones/:id/editar', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.editar' } },
 
       { path: 'comercial/clientes', component: ClientesComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.ver' } },
+      { path: 'comercial/clientes/nuevo', component: ClienteFormComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.crear' } },
+      { path: 'comercial/clientes/:id', component: ClienteDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.ver' } },
+      { path: 'comercial/clientes/:id/editar', component: ClienteFormComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.editar' } },
       { path: 'comercial/origen-canal', component: OrigenCanalComponent, canActivate: [permisoGuard], data: { permiso: 'canal_msj.ver' } },
       { path: 'comercial/mensajeria', component: MensajeriaComponent, canActivate: [permisoGuard], data: { permiso: 'mensajes.ver' } },
       { path: 'comercial/historial-cliente', component: HistorialClienteComponent, canActivate: [permisoGuard], data: { permiso: 'historial.ver' } },

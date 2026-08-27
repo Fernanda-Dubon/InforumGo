@@ -1,28 +1,71 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { DataTablesModule } from 'angular-datatables';
+import { ClientesService } from '../../../core/clientes.service';
+import { Cliente } from '../../../core/models/cliente.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
+import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 
 @Component({
   selector: 'app-clientes',
   standalone: true,
-  imports: [CommonModule, DataTablesModule],
+  imports: [CommonModule, RouterLink, DataTablesModule],
   templateUrl: './clientes.component.html',
   styleUrls: ['./clientes.component.scss']
 })
 export class ClientesComponent extends TablaBaseComponent implements OnInit {
-  columns = ["Empresa", "Rubro", "Contacto", "Teléfono", "Estado"];
-  rows = [["Grupo Alta Vista", "Retail", "Sandra López", "+504 9988-1122", "Activo"], ["Distribuidora Norte", "Logística", "Pedro Cruz", "+504 3344-5566", "Activo"], ["Comercial San Rafael", "Alimentos", "Diana Reyes", "+504 9911-2233", "Inactivo"]];
+  clientesActivos: Cliente[] = [];
+  clientesInactivos: Cliente[] = [];
+  vistaActual: 'activos' | 'inactivos' = 'activos';
+  cargando = true;
+
+  constructor(private clientesService: ClientesService, private confirmDialog: ConfirmDialogService) {
+    super();
+  }
 
   ngOnInit(): void {
-    this.dtOptions = crearDtOptions({ titulo: 'Listado de Clientes' });
+    this.dtOptions = crearDtOptions({
+      titulo: 'Listado de Clientes',
+      columnDefs: [
+        { targets: 0, width: '35%' },
+        { targets: 1, width: '25%' },
+        { targets: 2, width: '20%' }
+      ]
+    });
+
+    this.cargar();
+  }
+
+  cargar(): void {
+    this.cargando = true;
+    this.clientesService.listar().subscribe({
+      next: (data) => {
+        this.clientesActivos = data.filter(c => c.activo === 1);
+        this.clientesInactivos = data.filter(c => c.activo === 0);
+        this.cargando = false;
+        this.renderizarTabla();
+      },
+      error: () => { this.cargando = false; }
+    });
+  }
+
+  cambiarVista(vista: 'activos' | 'inactivos'): void {
+    if (this.vistaActual === vista) return;
+    this.vistaActual = vista;
     this.renderizarTabla();
   }
 
-  badgeClass(valor: string): string {
-    const map: Record<string, string> = {"Activo": "success", "Aprobado": "success", "Interesado": "info", "Reunión agendada": "info", "Pendiente": "warning", "Rechazado": "danger", "Inactivo": "neutral", "Incapacidad": "danger", "Vacaciones": "warning", "Nuevo": "neutral", "—": "neutral"};
-    return map[valor] ?? 'neutral';
-  }
+  async eliminar(cliente: Cliente): Promise<void> {
+    const confirmado = await this.confirmDialog.confirmar({
+      mensaje: `¿Está seguro que desea eliminar al cliente "${cliente.nombre_empresa}"? Esta acción no se puede deshacer.`
+    });
+    if (!confirmado) return;
 
+    this.clientesService.eliminar(cliente.id).subscribe({
+      next: () => this.cargar(),
+      error: () => alert('No se pudo eliminar el cliente')
+    });
+  }
 }

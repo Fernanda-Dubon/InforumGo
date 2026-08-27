@@ -2,32 +2,73 @@
   <div class="page-header">
     <div>
       <span class="page-eyebrow">Comercial</span>
-      <h1 class="page-title">Clientes / Empresas</h1>
-      <p class="page-subtitle">Base de datos centralizada de clientes con identificador único.</p>
+      <h1 class="page-title">Clientes</h1>
+      <p class="page-subtitle">Administra la cartera de clientes activos e inactivos.</p>
     </div>
-    <button class="btn-tz-accent"><i class="bi bi-plus-lg me-1"></i> Nuevo cliente</button>
+    <a routerLink="/comercial/clientes/nuevo" class="btn-tz-accent">
+      <i class="bi bi-plus-lg"></i> Agregar Cliente
+    </a>
   </div>
 
   <div class="tz-card tz-card-body">
+    <div class="tabs-empleados mb-3">
+      <button class="tab-btn" [class.active]="vistaActual === 'activos'" (click)="cambiarVista('activos')">
+        <i class="bi bi-building-check"></i> Activos ({{ clientesActivos.length }})
+      </button>
+      <button class="tab-btn" [class.active]="vistaActual === 'inactivos'" (click)="cambiarVista('inactivos')">
+        <i class="bi bi-building-x"></i> Inactivos ({{ clientesInactivos.length }})
+      </button>
+    </div>
+
+    <div *ngIf="cargando || !mostrarTabla" class="text-center text-muted py-4">Cargando clientes...</div>
+
     <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
            class="tz-table table w-100">
       <thead>
         <tr>
-          <th *ngFor="let c of columns">{{ c }}</th>
+          <th>Empresa</th>
+          <th>Contacto</th>
+          <th>Producto Ofrecido</th>
           <th class="col-actions">Acciones</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let row of rows">
-          <ng-container *ngFor="let cell of row; let last = last">
-            <td *ngIf="last"><span class="badge-tz" [ngClass]="badgeClass(cell)">{{ cell }}</span></td>
-            <td *ngIf="!last">{{ cell }}</td>
-          </ng-container>
+        <tr *ngFor="let c of (vistaActual === 'activos' ? clientesActivos : clientesInactivos)">
+          <td [attr.data-order]="c.nombre_empresa">
+            <div class="empleado-cell">
+              <div class="empleado-nombre">{{ c.nombre_empresa }}</div>
+              <div class="empleado-meta">
+                <span>Rubro: <strong>{{ c.rubro || '—' }}</strong></span>
+              </div>
+              <div class="empleado-meta">
+                <span>Dirección: <strong>{{ c.direccion || '—' }}</strong></span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="empleado-cell">
+              <div class="empleado-nombre">{{ c.nombre_contacto }}</div>
+              <div class="empleado-meta">
+                <span>{{ c.cargo_contacto || '—' }}</span>
+              </div>
+              <div class="empleado-meta">
+                <span>{{ c.telefono || '—' }}</span>
+                <span>{{ c.correo || '—' }}</span>
+              </div>
+            </div>
+          </td>
+          <td>{{ c.producto_ofrecido || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <button class="icon-btn" title="Ver"><i class="bi bi-eye"></i></button>
-              <button class="icon-btn" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="icon-btn" title="Eliminar"><i class="bi bi-trash"></i></button>
+              <a [routerLink]="['/comercial/clientes', c.id]" class="icon-btn icon-btn-ver" title="Ver">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a [routerLink]="['/comercial/clientes', c.id, 'editar']" class="icon-btn icon-btn-editar" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar(c)">
+                <i class="bi bi-trash"></i>
+              </button>
             </div>
           </td>
         </tr>
