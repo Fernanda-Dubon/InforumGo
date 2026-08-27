@@ -1,9 +1,17 @@
-// El host solo reserva el hueco en el flex del shell; la barra en si va fija,
-// asi no se mueve al hacer scroll de la pagina.
+@use 'breakpoints' as bp;
+
+// Por debajo de 1024px el sidebar no reserva espacio en el layout (queda
+// flotando encima como un cajón). Desde 1024px en adelante, reserva su
+// ancho fijo de siempre.
 :host {
   display: block;
-  width: 272px;
-  flex: 0 0 272px;
+  width: 0;
+  flex: 0 0 0;
+
+  @include bp.lg {
+    width: 272px;
+    flex: 0 0 272px;
+  }
 }
 
 .tz-sidebar {
@@ -19,6 +27,20 @@
   padding: 22px 16px 18px;
   overflow-y: auto;
   scrollbar-width: thin;
+
+  // Móvil/tablet: oculto fuera de pantalla por defecto, se desliza al abrirse.
+  transform: translateX(-100%);
+  transition: transform .2s ease;
+
+  &.abierto {
+    transform: translateX(0);
+  }
+
+  // Escritorio: siempre visible, sin animación de entrada/salida.
+  @include bp.lg {
+    transform: none;
+    transition: none;
+  }
 }
 
 .brand-accent {
@@ -145,6 +167,7 @@
   &:hover, &.active { background: rgba(255,255,255,.06); }
 
   .avatar-circle { background: rgba(255,255,255,.1); color: var(--tz-yellow-500); }
+  .avatar-foto { object-fit: cover; }
 }
 .tz-user-info { display: flex; flex-direction: column; overflow: hidden; }
 .tz-user-name { color: var(--tz-white); font-size: .85rem; font-weight: 600; }
@@ -156,6 +179,7 @@
 
 .tz-logout {
   display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
   color: rgba(255,255,255,.8);
   background: rgba(255,255,255,.06);
   border: 1px solid rgba(255,255,255,.12);
@@ -163,10 +187,10 @@
   padding: 9px;
   margin-top: 10px;
   font-size: .84rem;
+  font-family: inherit;
   font-weight: 600;
+  cursor: pointer;
   transition: background .15s ease;
 
   &:hover { background: #F5B92E; color: var(--tz-white); }
 }
-
-  .avatar-foto { object-fit: cover; }

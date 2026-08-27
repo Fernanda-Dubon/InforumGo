@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .tz-shell {
   display: flex;
   min-height: 100vh;
@@ -6,4 +8,40 @@
 .tz-content {
   flex: 1;
   min-width: 0;
+}
+
+// Botón hamburguesa: solo aparece por debajo de 1024px (lg).
+// En escritorio el sidebar siempre está visible, así que se oculta.
+.tz-mobile-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1040;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: var(--tz-blue-900);
+  color: #fff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  @include bp.lg {
+    display: none;
+  }
+}
+
+// Fondo oscuro detrás del sidebar cuando está abierto en móvil/tablet.
+.tz-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .5);
+  z-index: 1020;
+
+  @include bp.lg {
+    display: none;
+  }
 }

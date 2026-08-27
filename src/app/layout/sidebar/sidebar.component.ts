@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { PerfilService } from '../../core/perfil.service';
 import { ConfirmDialogService } from '../../core/confirm-dialog.service';
+import { LayoutService } from '../../core/layout.service';
 
 interface NavLink { label: string; path: string; icon: string; permiso: string; }
 interface NavSection { title: string; links: NavLink[]; }
@@ -61,7 +62,8 @@ export class SidebarComponent implements OnInit {
   constructor(
     private auth: AuthService,
     private perfilService: PerfilService,
-    private confirmDialog: ConfirmDialogService
+    private confirmDialog: ConfirmDialogService,
+    public layout: LayoutService
   ) {}
 
   ngOnInit(): void {
@@ -78,6 +80,17 @@ export class SidebarComponent implements OnInit {
       email: usuario?.email || ''
     };
     this.fotoUrl = this.perfilService.urlFoto(usuario?.fotoPerfil || null);
+  }
+
+  // Cierra el menú móvil al navegar a cualquier link (para no dejarlo
+  // tapando la pantalla después de elegir una opción).
+  onLinkClick(): void {
+    this.layout.cerrarSidebar();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.layout.cerrarSidebar();
   }
 
   async cerrarSesion(): Promise<void> {

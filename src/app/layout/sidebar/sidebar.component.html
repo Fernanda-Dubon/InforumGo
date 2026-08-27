@@ -1,5 +1,5 @@
-<aside class="tz-sidebar">
-  <a routerLink="/dashboard" class="tz-brand">
+<aside id="menu-principal" class="tz-sidebar" [class.abierto]="layout.sidebarAbierto()" aria-label="Menú principal">
+  <a routerLink="/dashboard" class="tz-brand" (click)="onLinkClick()">
     <img src="assets/img/final.png" alt="InforumGo" class="tz-brand-mark">
     <div class="tz-brand-text">
       <span class="tz-brand-name">Inforum<span class="brand-accent">Go</span></span>
@@ -7,18 +7,19 @@
     </div>
   </a>
 
-  <nav class="tz-nav">
+  <nav class="tz-nav" aria-label="Navegación de módulos">
     <a
       class="tz-main-link"
       routerLink="/dashboard"
-      routerLinkActive="active">
-      <i class="bi bi-speedometer2"></i>
+      routerLinkActive="active"
+      (click)="onLinkClick()">
+      <i class="bi bi-speedometer2" aria-hidden="true"></i>
       <span>Panel Principal</span>
     </a>
 
     <div class="tz-section" *ngFor="let section of sections">
       <div class="tz-section-title">
-        <span class="tz-dot"></span>
+        <span class="tz-dot" aria-hidden="true"></span>
         {{ section.title }}
       </div>
 
@@ -26,22 +27,24 @@
         *ngFor="let link of section.links"
         class="tz-link"
         [routerLink]="link.path"
-        routerLinkActive="active">
-        <i class="bi" [ngClass]="link.icon"></i>
+        routerLinkActive="active"
+        (click)="onLinkClick()">
+        <i class="bi" [ngClass]="link.icon" aria-hidden="true"></i>
         <span>{{ link.label }}</span>
       </a>
     </div>
   </nav>
 
-  <a routerLink="/perfil" class="tz-user" routerLinkActive="active">
+  <a routerLink="/perfil" class="tz-user" routerLinkActive="active" (click)="onLinkClick()">
     <img *ngIf="fotoUrl" [src]="fotoUrl" alt="" class="avatar-circle avatar-foto">
-    <div *ngIf="!fotoUrl" class="avatar-circle">{{ currentUser.name.charAt(0) }}</div>
+    <div *ngIf="!fotoUrl" class="avatar-circle" aria-hidden="true">{{ currentUser.name.charAt(0) }}</div>
     <div class="tz-user-info">
       <span class="tz-user-name">{{ currentUser.name }}</span>
       <span class="tz-user-email">{{ currentUser.email }}</span>
     </div>
+    <span class="sr-only">Ir a Mi Perfil</span>
   </a>
-  <a class="tz-logout" style="cursor:pointer;" (click)="cerrarSesion()">
-    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
-  </a>
+  <button type="button" class="tz-logout" (click)="cerrarSesion()" aria-label="Cerrar sesión">
+    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión
+  </button>
 </aside>
