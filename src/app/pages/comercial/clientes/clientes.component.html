@@ -60,14 +60,14 @@
           <td>{{ c.producto_ofrecido || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a [routerLink]="['/comercial/clientes', c.id]" class="icon-btn icon-btn-ver" title="Ver">
-                <i class="bi bi-eye"></i>
+              <a [routerLink]="['/comercial/clientes', c.id]" class="icon-btn icon-btn-ver" title="Ver" aria-label="Ver">
+                <i class="bi bi-eye" aria-hidden="true"></i>
               </a>
-              <a [routerLink]="['/comercial/clientes', c.id, 'editar']" class="icon-btn icon-btn-editar" title="Editar">
-                <i class="bi bi-pencil"></i>
+              <a [routerLink]="['/comercial/clientes', c.id, 'editar']" class="icon-btn icon-btn-editar" title="Editar" aria-label="Editar">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
               </a>
-              <button class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar(c)">
-                <i class="bi bi-trash"></i>
+              <button class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(c)">
+                <i class="bi bi-trash" aria-hidden="true"></i>
               </button>
             </div>
           </td>

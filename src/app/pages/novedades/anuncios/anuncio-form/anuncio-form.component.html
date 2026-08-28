@@ -10,29 +10,29 @@
 
   <form *ngIf="!cargando" (ngSubmit)="guardar()" class="tz-card tz-card-body">
     <div class="mb-3">
-      <label class="form-label">Título</label>
-      <input type="text" class="form-control" placeholder="Ej: Actualización de horario" [(ngModel)]="titulo" name="titulo" required>
+      <label class="form-label" for="anuncio-titulo">Título</label>
+      <input id="anuncio-titulo" type="text" class="form-control" placeholder="Ej: Actualización de horario" [(ngModel)]="titulo" name="titulo" required>
     </div>
 
     <div class="row g-3 mb-3">
       <div class="col-md-6">
-        <label class="form-label">Enviar a</label>
-        <select class="form-select" [(ngModel)]="departamentoId" name="departamentoId">
+        <label class="form-label" for="anuncio-departamentoId">Enviar a</label>
+        <select id="anuncio-departamentoId" class="form-select" [(ngModel)]="departamentoId" name="departamentoId">
           <option *ngIf="esAdminORRHH" [ngValue]="null">Todas las secciones</option>
           <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
         </select>
         <small class="text-muted" *ngIf="!esAdminORRHH">Solo puedes enviar anuncios a tu propio departamento</small>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Fecha y hora de publicación</label>
-        <input type="datetime-local" class="form-control" [(ngModel)]="fechaPublicacion" name="fechaPublicacion" required>
+        <label class="form-label" for="anuncio-fechaPublicacion">Fecha y hora de publicación</label>
+        <input id="anuncio-fechaPublicacion" type="datetime-local" class="form-control" [(ngModel)]="fechaPublicacion" name="fechaPublicacion" required>
         <small class="text-muted">Si eliges una fecha futura, el anuncio queda programado</small>
       </div>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Contenido</label>
-      <textarea class="form-control" rows="8" placeholder="Escribe el mensaje del anuncio..." [(ngModel)]="contenido" name="contenido" required></textarea>
+      <label class="form-label" for="anuncio-contenido">Contenido</label>
+      <textarea id="anuncio-contenido" class="form-control" rows="8" placeholder="Escribe el mensaje del anuncio..." [(ngModel)]="contenido" name="contenido" required></textarea>
     </div>
 
     <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>

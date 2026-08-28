@@ -11,55 +11,55 @@
   <form *ngIf="!cargando" (ngSubmit)="guardar()" class="tz-card tz-card-body">
     <div class="row g-3 mb-3">
       <div class="col-md-6">
-        <label class="form-label">Nombre de la Empresa</label>
-        <input type="text" class="form-control" placeholder="Ej: Grupo Alta Vista" [(ngModel)]="nombreEmpresa" name="nombreEmpresa" required>
+        <label class="form-label" for="Cliente-NombreEmpresa">Nombre de la Empresa</label>
+        <input id="Cliente-NombreEmpresa" type="text" class="form-control" placeholder="Ej: Grupo Alta Vista" [(ngModel)]="nombreEmpresa" name="nombreEmpresa" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Rubro o Sector</label>
-        <input type="text" class="form-control" placeholder="Ej: Retail, Logística, Alimentos" [(ngModel)]="rubro" name="rubro">
+        <label class="form-label" for="cliente-rubro">Rubro o Sector</label>
+        <input id="cliente-rubro" type="text" class="form-control" placeholder="Ej: Retail, Logística, Alimentos" [(ngModel)]="rubro" name="rubro">
       </div>
     </div>
 
     <div class="row g-3 mb-3">
       <div class="col-12">
-        <label class="form-label">Dirección</label>
-        <input type="text" class="form-control" placeholder="Dirección de la empresa" [(ngModel)]="direccion" name="direccion">
+        <label class="form-label" for="cliente-direccion">Dirección</label>
+        <input id="cliente-direccion" type="text" class="form-control" placeholder="Dirección de la empresa" [(ngModel)]="direccion" name="direccion">
       </div>
     </div>
 
     <div class="row g-3 mb-3">
       <div class="col-md-6">
-        <label class="form-label">Nombre del Contacto</label>
-        <input type="text" class="form-control" placeholder="Persona de contacto" [(ngModel)]="nombreContacto" name="nombreContacto" required>
+        <label class="form-label" for="cliente-nombreContacto">Nombre del Contacto</label>
+        <input id="cliente-nombreContacto" type="text" class="form-control" placeholder="Persona de contacto" [(ngModel)]="nombreContacto" name="nombreContacto" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Cargo del Contacto</label>
-        <input type="text" class="form-control" placeholder="Ej: Gerente de Compras" [(ngModel)]="cargoContacto" name="cargoContacto">
+        <label class="form-label" for="Cliente-CargoContacto">Cargo del Contacto</label>
+        <input id="Cliente-CargoContacto" type="text" class="form-control" placeholder="Ej: Gerente de Compras" [(ngModel)]="cargoContacto" name="cargoContacto">
       </div>
     </div>
 
     <div class="row g-3 mb-3">
       <div class="col-md-6">
-        <label class="form-label">Teléfono</label>
-        <input type="text" class="form-control" placeholder="Ej: +504 9988-1122" [(ngModel)]="telefono" name="telefono">
+        <label class="form-label" for="cliente-telefono">Teléfono</label>
+        <input id="cliente-telefono" type="text" class="form-control" placeholder="Ej: +504 9988-1122" [(ngModel)]="telefono" name="telefono">
       </div>
       <div class="col-md-6">
-        <label class="form-label">Correo</label>
-        <input type="email" class="form-control" placeholder="correo@empresa.com" [(ngModel)]="correo" name="correo">
+        <label class="form-label" for="cliente-correo">Correo</label>
+        <input id="cliente-correo" type="email" class="form-control" placeholder="correo@empresa.com" [(ngModel)]="correo" name="correo">
       </div>
     </div>
 
     <div class="row g-3 mb-3">
       <div class="col-12">
-        <label class="form-label">Producto o Solución Ofrecida</label>
-        <input type="text" class="form-control" placeholder="Ej: Sistema de gestión, Consultoría, etc." [(ngModel)]="productoOfrecido" name="productoOfrecido">
+        <label class="form-label" for="cliente-productoOfrecido">Producto o Solución Ofrecida</label>
+        <input id="cliente-productoOfrecido" type="text" class="form-control" placeholder="Ej: Sistema de gestión, Consultoría, etc." [(ngModel)]="productoOfrecido" name="productoOfrecido">
       </div>
     </div>
 
     <div class="row g-3 mb-3" *ngIf="esEdicion">
       <div class="col-md-4">
-        <label class="form-label">Estado</label>
-        <select class="form-select" [(ngModel)]="activo" name="activo">
+        <label class="form-label" for="cliente-activo">Estado</label>
+        <select id="cliente-activo" class="form-select" [(ngModel)]="activo" name="activo">
           <option [ngValue]="true">Activo</option>
           <option [ngValue]="false">Inactivo</option>
         </select>

@@ -49,8 +49,8 @@
       <span class="page-eyebrow d-block mb-3 mt-2">Editar nombre</span>
       <form (ngSubmit)="guardarNombre()" class="row g-3 align-items-end">
         <div class="col-md-8">
-          <label class="form-label">Nombre completo</label>
-          <input type="text" class="form-control" [(ngModel)]="nombreEditado" name="nombreEditado" required>
+          <label class="form-label" for="perfil-nombreEditado">Nombre completo</label>
+          <input id="perfil-nombreEditado" type="text" class="form-control" [(ngModel)]="nombreEditado" name="nombreEditado" required>
         </div>
         <div class="col-md-4">
           <button type="submit" class="btn-tz-primary w-100" [disabled]="guardandoNombre">
@@ -67,16 +67,16 @@
       <span class="page-eyebrow d-block mb-3 mt-2">Cambiar contraseña</span>
       <form (ngSubmit)="cambiarPassword()" class="row g-3">
         <div class="col-md-4">
-          <label class="form-label">Contraseña actual</label>
-          <input type="password" class="form-control" [(ngModel)]="passwordActual" name="passwordActual" required>
+          <label class="form-label" for="perfil-passwordActual">Contraseña actual</label>
+          <input id="perfil-passwordActual" type="password" class="form-control" [(ngModel)]="passwordActual" name="passwordActual" required>
         </div>
         <div class="col-md-4">
-          <label class="form-label">Nueva contraseña</label>
-          <input type="password" class="form-control" [(ngModel)]="passwordNuevo" name="passwordNuevo" required>
+          <label class="form-label" for="perfil-passwordNuevo">Nueva contraseña</label>
+          <input id="perfil-passwordNuevo" type="password" class="form-control" [(ngModel)]="passwordNuevo" name="passwordNuevo" required>
         </div>
         <div class="col-md-4">
-          <label class="form-label">Confirmar nueva contraseña</label>
-          <input type="password" class="form-control" [(ngModel)]="passwordConfirmar" name="passwordConfirmar" required>
+          <label class="form-label" for="perfil-passwordConfirmado">Confirmar nueva contraseña</label>
+          <input id="perfil-passwordConfirmado" type="password" class="form-control" [(ngModel)]="passwordConfirmar" name="passwordConfirmar" required>
         </div>
         <div class="col-12">
           <button type="submit" class="btn-tz-primary" [disabled]="guardandoPassword">

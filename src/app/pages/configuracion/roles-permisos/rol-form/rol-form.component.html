@@ -10,10 +10,10 @@
 
   <form *ngIf="!cargando" (ngSubmit)="guardar()">
     <div class="tz-card tz-card-body mb-3">
-      <label class="form-label">Nombre del Rol</label>
-      <input type="text" class="form-control" placeholder="Ej: administrador" [(ngModel)]="nombre" name="nombre" required>
-      <label class="labelformrol">Descripción</label>
-      <input type="text" class="form-control" placeholder="Ej: Acceso Total" [(ngModel)]="descripcion" name="descripcion" required>
+      <label class="form-label" for="rol-nombre">Nombre del Rol</label>
+      <input id="rol-nombre" type="text" class="form-control" placeholder="Ej: administrador" [(ngModel)]="nombre" name="nombre" required>
+      <label class="labelformrol" for="rol-descripcion">Descripción</label>
+      <input id="rol-descripcion" type="text" class="form-control" placeholder="Ej: Acceso Total" [(ngModel)]="descripcion" name="descripcion" required>
     </div>
 
     <div class="tz-card tz-card-body mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">

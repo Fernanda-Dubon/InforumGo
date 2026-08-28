@@ -30,14 +30,14 @@
           <td>{{ rol.descripcion || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a [routerLink]="['/configuracion/roles-permisos', rol.id]" class="icon-btn" title="Ver">
-                <i class="bi bi-eye"></i>
+              <a [routerLink]="['/configuracion/roles-permisos', rol.id]" class="icon-btn" title="Ver" aria-label="Ver">
+                <i class="bi bi-eye" aria-hidden="true"></i>
               </a>
-              <a [routerLink]="['/configuracion/roles-permisos', rol.id, 'editar']" class="icon-btn" title="Editar">
-                <i class="bi bi-pencil"></i>
+              <a [routerLink]="['/configuracion/roles-permisos', rol.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
               </a>
-              <button class="icon-btn" (click)="eliminar(rol)" title="Eliminar">
-                <i class="bi bi-trash"></i>
+              <button class="icon-btn" (click)="eliminar(rol)" title="Eliminar" aria-label="Eliminar">
+                <i class="bi bi-trash" aria-hidden="true"></i>
               </button>
             </div>
           </td>

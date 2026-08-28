@@ -11,12 +11,12 @@
   <form *ngIf="!cargando" (ngSubmit)="guardar()" class="tz-card tz-card-body">
     <div class="row g-3 mb-3">
       <div class="col-md-6">
-        <label class="form-label">Nombre del Puesto</label>
-        <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" placeholder="Ej: Analista de Personal" required>
+        <label class="form-label" for="puesto-nombre">Nombre del Puesto</label>
+        <input id="puesto-nombre" type="text" class="form-control" [(ngModel)]="nombre" name="nombre" placeholder="Ej: Analista de Personal" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Departamento</label>
-        <select class="form-select" [(ngModel)]="departamentoId" name="departamentoId" required>
+        <label class="form-label" for="puesto-departamentoId">Departamento</label>
+        <select id="puesto-departamentoId" class="form-select" [(ngModel)]="departamentoId" name="departamentoId" required>
           <option [ngValue]="null" disabled>Seleccione un departamento</option>
           <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
         </select>
@@ -24,8 +24,8 @@
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Descripción</label>
-      <textarea class="form-control" [(ngModel)]="descripcion" name="descripcion" rows="3"
+      <label class="form-label" for="puesto-descripcion">Descripción</label>
+      <textarea id="puesto-descripcion" class="form-control" [(ngModel)]="descripcion" name="descripcion" rows="3"
                 placeholder="Describa las responsabilidades del puesto"></textarea>
     </div>
 

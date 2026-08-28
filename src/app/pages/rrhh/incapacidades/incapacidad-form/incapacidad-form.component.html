@@ -14,62 +14,62 @@
     <!-- Datos autocompletados, solo lectura -->
     <div class="row g-3 mb-3">
       <div class="col-md-3">
-        <label class="form-label">Empleado</label>
-        <input type="text" class="form-control" [value]="perfil.nombre_completo" disabled>
+        <label class="form-label" for="incapacidad-empleado">Empleado</label>
+        <input id="incapacidad-empleado" type="text" class="form-control" [value]="perfil.nombre_completo" disabled>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Departamento</label>
-        <input type="text" class="form-control" [value]="perfil.departamento_nombre" disabled>
+        <label class="form-label" for="incapacidad-departamento">Departamento</label>
+        <input id="incapacidad-departamento" type="text" class="form-control" [value]="perfil.departamento_nombre" disabled>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Puesto</label>
-        <input type="text" class="form-control" [value]="perfil.puesto_nombre" disabled>
+        <label class="form-label" for="incapacidad-puesto">Puesto</label>
+        <input id="incapacidad-puesto" type="text" class="form-control" [value]="perfil.puesto_nombre" disabled>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Código</label>
-        <input type="text" class="form-control" [value]="perfil.codigo" disabled>
+        <label class="form-label" for="incapacidad-codigo">Código</label>
+        <input id="incapacidad-codigo" type="text" class="form-control" [value]="perfil.codigo" disabled>
       </div>
     </div>
 
     <!-- Datos que sí llena el empleado -->
     <div class="row g-3 mb-3">
       <div class="col-md-6">
-        <label class="form-label">Tipo de incapacidad</label>
-        <select class="form-select" [(ngModel)]="tipoIncapacidad" name="tipoIncapacidad" required>
+        <label class="form-label" for="incapacidad-tipoIncapacidad">Tipo de incapacidad</label>
+        <select id="incapacidad-tipoIncapacidad" class="form-select" [(ngModel)]="tipoIncapacidad" name="tipoIncapacidad" required>
           <option value="" disabled>Selecciona un tipo</option>
           <option *ngFor="let t of tiposIncapacidad" [value]="t">{{ t }}</option>
         </select>
       </div>
       <div class="col-md-6">
-        <label class="form-label">N.º de incapacidad</label>
-        <input type="text" class="form-control" placeholder="Ej: INC-2026-00123"
+        <label class="form-label" for="incapacidad-numeroIncapacidad">N.º de incapacidad</label>
+        <input id="incapacidad-numeroIncapacidad" type="text" class="form-control" placeholder="Ej: INC-2026-00123"
                [(ngModel)]="numeroIncapacidad" name="numeroIncapacidad" required>
       </div>
     </div>
 
     <div class="row g-3 mb-3">
       <div class="col-md-3">
-        <label class="form-label">Fecha Inicio</label>
-        <input type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+        <label class="form-label" for="incapacidad-fechaInicio">Fecha Inicio</label>
+        <input id="incapacidad-fechaInicio" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio" required>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Fecha Fin</label>
-        <input type="date" class="form-control" [min]="hoy"  [(ngModel)]="fechaFin" name="fechaFin" required>
+        <label class="form-label" for="incapacidad-fechaFin">Fecha Fin</label>
+        <input id="incapacidad-fechaFin" type="date" class="form-control" [min]="hoy"  [(ngModel)]="fechaFin" name="fechaFin" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Diagnóstico</label>
-        <input type="text" class="form-control" placeholder="Ej: Gripe estacional"
+        <label class="form-label" for="incapacidad-diagnostico">Diagnóstico</label>
+        <input id="incapacidad-diagnostico" type="text" class="form-control" placeholder="Ej: Gripe estacional"
                [(ngModel)]="diagnostico" name="diagnostico" required>
       </div>
     </div>
 
     <div class="row g-3 mb-3">
       <div class="col-12">
-        <label class="form-label">
+        <label class="form-label" for="incapacidad-evidencia">
           Evidencia (PDF, JPG o PNG, máx. 5 MB)
           <span *ngIf="esEdicion" class="text-muted"> — deja vacío para conservar el archivo actual</span>
         </label>
-        <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png"
+        <input id="incapacidad-evidencia" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png"
                (change)="onArchivoSeleccionado($event)">
         <small *ngIf="esEdicion && archivoNombreActual && !archivoSeleccionado" class="text-muted d-block mt-1">
           Archivo actual: {{ archivoNombreActual }}

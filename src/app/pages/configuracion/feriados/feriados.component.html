@@ -11,12 +11,12 @@
     <span class="page-eyebrow d-block mb-3">Agregar feriado</span>
     <form (ngSubmit)="agregar()" class="row g-3 align-items-end">
       <div class="col-md-3">
-        <label class="form-label">Fecha</label>
-        <input type="date" class="form-control" [(ngModel)]="nuevaFecha" name="nuevaFecha" required>
+        <label class="form-label" for="feriado-nuevaFecha">Fecha</label>
+        <input id="feriado-nuevaFecha" type="date" class="form-control" [(ngModel)]="nuevaFecha" name="nuevaFecha" required>
       </div>
       <div class="col-md-5">
-        <label class="form-label">Nombre</label>
-        <input type="text" class="form-control" placeholder="Ej: Día de la Independencia" [(ngModel)]="nuevoNombre" name="nuevoNombre" required>
+        <label class="form-label" for="feriado-nuevoNombre">Nombre</label>
+        <input id="feriado-nuevoNombre" type="text" class="form-control" placeholder="Ej: Día de la Independencia" [(ngModel)]="nuevoNombre" name="nuevoNombre" required>
       </div>
       <div class="col-md-3">
         <button type="submit" class="btn-tz-primary w-100" [disabled]="guardando">
@@ -44,8 +44,8 @@
           <td [attr.data-order]="f.fecha">{{ f.fecha | date:'dd/MM/yyyy' }}</td>
           <td>{{ f.nombre }}</td>
           <td class="col-actions">
-            <button class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar(f)">
-              <i class="bi bi-trash"></i>
+            <button class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(f)">
+              <i class="bi bi-trash" aria-hidden="true"></i>
             </button>
           </td>
         </tr>

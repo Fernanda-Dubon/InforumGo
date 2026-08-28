@@ -69,24 +69,24 @@
           <td>{{ s.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a *ngIf="puedeVer" [routerLink]="['/rrhh/vacaciones', s.id]" class="icon-btn icon-btn-ver" title="Ver">
-                <i class="bi bi-eye"></i>
+              <a *ngIf="puedeVer" [routerLink]="['/rrhh/vacaciones', s.id]" class="icon-btn icon-btn-ver" title="Ver" aria-label="Ver">
+                <i class="bi bi-eye" aria-hidden="true"></i>
               </a>
               <a *ngIf="puedeEditar && s.estado === 'Pendiente'"
-                 [routerLink]="['/rrhh/vacaciones', s.id, 'editar']" class="icon-btn icon-btn-editar" title="Editar">
-                <i class="bi bi-pencil"></i>
+                 [routerLink]="['/rrhh/vacaciones', s.id, 'editar']" class="icon-btn icon-btn-editar" title="Editar" aria-label="Editar">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
               </a>
               <button *ngIf="puedeEliminar && s.estado === 'Pendiente'"
-                      class="icon-btn icon-btn-eliminar" title="Eliminar" (click)="eliminar(s)">
-                <i class="bi bi-trash"></i>
+                      class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(s)">
+                <i class="bi bi-trash" aria-hidden="true"></i>
               </button>
               <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
-                      class="icon-btn icon-btn-aprobar" title="Aprobar" (click)="aprobar(s)">
-                <i class="bi bi-check-lg"></i>
+                      class="icon-btn icon-btn-aprobar" title="Aprobar" aria-label="Aprobar" (click)="aprobar(s)">
+                <i class="bi bi-check-lg" aria-hidden="true"></i>
               </button>
               <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
-                      class="icon-btn icon-btn-rechazar" title="Rechazar" (click)="rechazar(s)">
-                <i class="bi bi-x-lg"></i>
+                      class="icon-btn icon-btn-rechazar" title="Rechazar" aria-label="Rechazar" (click)="rechazar(s)">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>
             </div>
           </td>

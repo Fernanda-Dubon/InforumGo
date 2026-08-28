@@ -38,12 +38,12 @@
         </div>
         <div class="anuncio-acciones" *ngIf="puedeEditarEste(a) || puedeEliminarEste(a)">
           <a *ngIf="puedeEditarEste(a)" [routerLink]="['/novedades/anuncios', a.id, 'editar']"
-             class="icon-btn icon-btn-editar" title="Editar" (click)="$event.stopPropagation()">
-            <i class="bi bi-pencil"></i>
+             class="icon-btn icon-btn-editar" title="Editar" aria-label="Editar" (click)="$event.stopPropagation()">
+            <i class="bi bi-pencil" aria-hidden="true"></i>
           </a>
-          <button *ngIf="puedeEliminarEste(a)" class="icon-btn icon-btn-eliminar" title="Eliminar"
+          <button *ngIf="puedeEliminarEste(a)" class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar"
                   (click)="eliminar(a, $event)">
-            <i class="bi bi-trash"></i>
+            <i class="bi bi-trash" aria-hidden="true"></i>
           </button>
         </div>
       </div>

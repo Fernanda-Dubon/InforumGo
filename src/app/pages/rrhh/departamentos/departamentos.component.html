@@ -30,11 +30,11 @@
           <td>{{ d.descripcion || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a [routerLink]="['/rrhh/departamentos', d.id, 'editar']" class="icon-btn" title="Editar">
-                <i class="bi bi-pencil"></i>
+              <a [routerLink]="['/rrhh/departamentos', d.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
               </a>
-              <button class="icon-btn" (click)="eliminar(d)" title="Eliminar">
-                <i class="bi bi-trash"></i>
+              <button class="icon-btn" (click)="eliminar(d)" title="Eliminar" aria-label="Eliminar">
+                <i class="bi bi-trash" aria-hidden="true"></i>
               </button>
             </div>
           </td>
