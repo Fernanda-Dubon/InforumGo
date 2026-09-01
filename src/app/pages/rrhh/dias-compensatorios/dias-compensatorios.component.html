@@ -1,0 +1,127 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">Días Compensatorios</h1>
+      <p class="page-subtitle">Registro de feriados trabajados y canje de días de descanso.</p>
+    </div>
+    <button *ngIf="puedeCrear" class="btn-tz-accent" (click)="abrirModalRegistrar()">
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Registrar feriado trabajado
+    </button>
+  </div>
+
+  <div class="tz-card tz-card-body">
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
+      <thead>
+        <tr>
+          <th>Empleado</th>
+          <th>Feriado trabajado</th>
+          <th>Estado</th>
+          <th>Fecha de descanso</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of registros">
+          <td>{{ r.nombre_completo }} <br><small class="text-muted">{{ r.departamento_nombre }}</small></td>
+          <td [attr.data-order]="r.fecha_feriado_trabajado">{{ r.fecha_feriado_trabajado | date:'dd/MM/yyyy' }}</td>
+          <td><span class="badge-tz" [ngClass]="badgeClass(r.estado)">{{ r.estado }}</span></td>
+          <td>{{ r.fecha_uso ? (r.fecha_uso | date:'dd/MM/yyyy') : '—' }}</td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <button *ngIf="puedeCanjear && r.estado === 'Disponible'" class="icon-btn icon-btn-aprobar"
+                      title="Canjear" aria-label="Canjear" (click)="abrirModalCanjear(r)">
+                <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+              </button>
+              <button *ngIf="puedeEliminar && r.estado === 'Disponible'" class="icon-btn icon-btn-eliminar"
+                      title="Eliminar" aria-label="Eliminar" (click)="eliminar(r)">
+                <i class="bi bi-trash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal: Registrar feriado trabajado -->
+<div class="modal-overlay" *ngIf="modalRegistrarAbierto" (click)="cerrarModalRegistrar()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-compensatorio">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-modal-compensatorio">Registrar Feriado Trabajado</h2>
+      <button class="icon-btn" (click)="cerrarModalRegistrar()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <form (ngSubmit)="guardarRegistro()">
+      <div class="mb-3">
+        <label class="form-label" for="comp-empleado">Empleado</label>
+        <select class="form-select" id="comp-empleado" [(ngModel)]="empleadoIdSeleccionado" name="empleadoId" required>
+          <option [ngValue]="null" disabled>Selecciona un empleado</option>
+          <option *ngFor="let e of empleados" [ngValue]="e.id">{{ e.nombre_completo }} — {{ e.departamento_nombre }}</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="comp-feriado">Feriado trabajado</label>
+        <select class="form-select" id="comp-feriado" [(ngModel)]="feriadoSeleccionado" name="feriado" required>
+          <option value="" disabled>Selecciona el feriado</option>
+          <option *ngFor="let f of feriados" [value]="f.fecha.substring(0,10)">{{ f.nombre }} ({{ f.fecha | date:'dd/MM/yyyy' }})</option>
+        </select>
+        <small class="text-muted">Solo se pueden elegir fechas ya registradas en Feriados</small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="comp-nota">Nota (opcional)</label>
+        <input type="text" class="form-control" id="comp-nota" [(ngModel)]="nota" name="nota">
+      </div>
+
+      <div class="alert alert-danger" role="alert" *ngIf="errorModal">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Registrar' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModalRegistrar()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Canjear -->
+<div class="modal-overlay" *ngIf="modalCanjearAbierto" (click)="cerrarModalCanjear()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-canje">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-modal-canje">Canjear Día Compensatorio</h2>
+      <button class="icon-btn" (click)="cerrarModalCanjear()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="text-muted" *ngIf="registroACanjear">
+      {{ registroACanjear.nombre_completo }} trabajó el feriado del {{ registroACanjear.fecha_feriado_trabajado | date:'dd/MM/yyyy' }}.
+      Elige el día en que descansará a cambio.
+    </p>
+
+    <form (ngSubmit)="confirmarCanje()">
+      <div class="mb-3">
+        <label class="form-label" for="canje-fecha">Fecha de descanso</label>
+        <input type="date" class="form-control" id="canje-fecha" [(ngModel)]="fechaUso" name="fechaUso" required>
+      </div>
+
+      <div class="alert alert-danger" role="alert" *ngIf="errorCanje">{{ errorCanje }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="canjeando">
+          {{ canjeando ? 'Guardando...' : 'Confirmar Canje' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModalCanjear()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

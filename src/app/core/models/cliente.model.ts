@@ -1,3 +1,4 @@
+//Define la estructura del objeto 
 export interface Cliente {
   id: number;
   nombre_empresa: string;
@@ -8,6 +9,6 @@ export interface Cliente {
   telefono: string | null;
   correo: string | null;
   producto_ofrecido: string | null;
-  activo: number; // 1 o 0
+  activo: number; // 1 = Activo o 0 = Inactivo
   creado_en: string;
 }

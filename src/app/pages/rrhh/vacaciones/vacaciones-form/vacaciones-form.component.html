@@ -43,8 +43,12 @@
             <label class="form-label" for="vacaciones-dias-calculados">Días laborables solicitados</label>
             <input id="vacaciones-dias-calculados" type="text" class="form-control" [value]="diasCalculados" disabled
                    [class.is-invalid]="excedeSaldo">
-            <small class="text-muted">No cuenta sábados, domingos ni feriados nacionales</small>
+            <small class="text-muted">No cuenta sábados, domingos y feriados nacionales.</small>
           </div>
+        </div>
+
+        <div class="alert alert-info py-2 mb-3" *ngIf="cumpleanosEnRango">
+          Tu cumpleaños cae dentro de este período; no se otorgan días adicionales por ese motivo.
         </div>
 
         <div class="row g-3 mb-3">

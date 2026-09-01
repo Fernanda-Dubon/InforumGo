@@ -1,3 +1,4 @@
+//Define la estructura del objeto 
 export interface PerfilEmpleado {
   id: number;
   nombre_completo: string;
@@ -6,6 +7,7 @@ export interface PerfilEmpleado {
   departamento_nombre: string;
   puesto_id: number;
   puesto_nombre: string;
+  fecha_nacimiento?: string;
 }
 
 export interface SolicitudPermiso {

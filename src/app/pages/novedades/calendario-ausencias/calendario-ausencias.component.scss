@@ -2,6 +2,7 @@
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   margin-bottom: 18px;
 }
+
 .cal-nav { display: flex; align-items: center; gap: 12px; }
 .cal-month { font-family: var(--tz-font-display); font-weight: 700; color: var(--tz-blue-900); font-size: 1.05rem; }
 
@@ -19,6 +20,7 @@
   border-top: 1px solid var(--tz-gray-300);
   border-left: 1px solid var(--tz-gray-300);
 }
+
 .cal-head {
   text-align: center;
   padding: 8px 0;
@@ -31,6 +33,7 @@
   border-bottom: 1px solid var(--tz-gray-300);
   background: var(--tz-gray-100);
 }
+
 .cal-cell {
   min-height: 92px;
   border-right: 1px solid var(--tz-gray-300);
@@ -43,6 +46,7 @@
   &.empty { background: var(--tz-gray-100); }
   &.feriado { background: rgba(232,169,58,.08); }
 }
+
 .cal-feriado-label {
   font-size: .64rem;
   font-weight: 700;
@@ -53,6 +57,17 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .legend-star { color: var(--tz-warning); font-size: .7rem; }
+.legend-cumple { color: #d6417a; font-size: .7rem; }
+
+.cal-cumple-label {
+  font-size: .64rem;
+  font-weight: 700;
+  color: #d6417a;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .cal-day-num { font-size: .78rem; font-weight: 700; color: var(--tz-gray-700); }
 .cal-tags { display: flex; flex-direction: column; gap: 4px; }
 .cal-tag {
@@ -87,6 +102,7 @@
   max-height: 90vh;
   overflow-y: auto;
 }
+
 .modal-header-tz {
   display: flex;
   align-items: center;

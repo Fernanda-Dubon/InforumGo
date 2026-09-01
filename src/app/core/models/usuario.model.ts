@@ -1,8 +1,9 @@
+//Define la estructura del objeto 
 export interface Usuario {
   id: number;
   nombre: string;
   email: string;
-  activo: number; // 1 o 0, igual como lo devuelve MySQL
+  activo: number; // 1 = Activo o 0 = Inactivo
   creado_en: string;
   rol_id: number | null;
   rol_nombre: string | null;

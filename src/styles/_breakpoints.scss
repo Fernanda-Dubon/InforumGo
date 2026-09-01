@@ -1,17 +1,9 @@
-// Breakpoints estándar de todo el sitio (mismos valores que Tailwind sm/md/lg/xl).
-// Enfoque "mobile-first": el CSS base es para móvil, y estos mixins agregan
-// estilos cuando la pantalla es AL MENOS de ese ancho.
-//
-// Uso en cualquier componente:
-//   @use 'breakpoints' as bp;
-//
-//   .mi-clase {
-//     display: block;           // por defecto (móvil)
-//     @include bp.md { display: flex; }   // desde 768px en adelante
-//   }
+//@mixin → crea una plantilla reutilizable.
+//@include → usa esa plantilla.
+//@content → representa el código que se va a meter dentro de la plantilla.
 
-@mixin sm {
-  @media (min-width: 640px) { @content; }
+@mixin sm { 
+  @media (min-width: 640px) { @content; } //minimo 640px ancho
 }
 
 @mixin md {
@@ -26,8 +18,7 @@
   @media (min-width: 1280px) { @content; }
 }
 
-// Variante "hasta" (max-width), útil para ocultar algo SOLO en móvil/tablet,
-// por ejemplo el sidebar de escritorio.
+//Cuando exceda estos pixeles, ocultar el sidebar
 @mixin hasta-md {
   @media (max-width: 767px) { @content; }
 }

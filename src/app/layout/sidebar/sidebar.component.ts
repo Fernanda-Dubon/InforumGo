@@ -27,6 +27,7 @@ export class SidebarComponent implements OnInit {
         { label: 'Permisos', path: '/rrhh/permisos', icon: 'bi-file-earmark-text', permiso: 'permisos.ver' },
         { label: 'Incapacidades', path: '/rrhh/incapacidades', icon: 'bi-file-medical', permiso: 'incapacidades.ver' },
         { label: 'Vacaciones', path: '/rrhh/vacaciones', icon: 'bi-sun', permiso: 'vacaciones.ver' },
+        { label: 'Días Compensatorios', path: '/rrhh/dias-compensatorios', icon: 'bi-calendar2-check', permiso: 'compensatorios.ver' },
       ]
     },
     {

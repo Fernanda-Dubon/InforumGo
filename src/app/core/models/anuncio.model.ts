@@ -1,4 +1,6 @@
-export interface Anuncio {
+//Define la estructura del objeto Anuncio
+//Export permite usarlo en otros archivos
+export interface Anuncio { 
   id: number;
   titulo: string;
   contenido: string;

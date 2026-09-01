@@ -12,9 +12,11 @@ export interface Puesto {
   departamento_nombre?: string;
 }
 
+//Definir valores
 export type Genero = 'Masculino' | 'Femenino';
 export type EstadoCivil = 'Soltero' | 'Casado' | 'Divorciado' | 'Viudo' | 'Unión libre';
 
+//Define la estructura del objeto
 export interface Empleado {
   id: number;
   codigo: string;
@@ -35,6 +37,7 @@ export interface Empleado {
   puesto_nombre: string;
 }
 
+//? = Opcional
 export interface EmpleadoPayload {
   codigo: string;
   nombreCompleto: string;

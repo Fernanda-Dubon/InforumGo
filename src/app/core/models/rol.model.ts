@@ -1,3 +1,4 @@
+//Define la estructura del objeto 
 export interface Permiso {
   id: number;
   codigo: string;
@@ -5,8 +6,8 @@ export interface Permiso {
   descripcion: string;
 }
 
-export interface PermisosAgrupados {
-  [modulo: string]: Permiso[];
+export interface PermisosAgrupados { //Objeto con arreglo 
+  [modulo: string]: Permiso[]; //[nombre: tipo]: Arreglo de Permisos[];
 }
 
 export interface Rol {

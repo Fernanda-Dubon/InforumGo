@@ -1,5 +1,7 @@
+//Define los tipos
 export type TipoIncapacidad = 'Enfermedad' | 'Accidente laboral' | 'Accidente externo' | 'Maternidad';
 
+//Define la estructura del objeto 
 export interface Incapacidad {
   id: number;
   empleado_id: number;

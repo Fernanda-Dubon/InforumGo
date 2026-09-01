@@ -1,3 +1,4 @@
+//Define la estructura del objeto 
 export interface MiPerfil {
   id: number;
   nombre: string;

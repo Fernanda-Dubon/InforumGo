@@ -26,4 +26,10 @@ export class CalendarioAusenciasService {
   registrarAusencia(payload: { empleadoId: number; fechaInicio: string; fechaFin: string; nota?: string }): Observable<{ id: number; mensaje: string }> {
     return this.http.post<{ id: number; mensaje: string }>(this.apiUrl, payload);
   }
+
+  cumpleanos(desde: string, departamentoId: number | null): Observable<{ id: number; nombre_completo: string; fecha_nacimiento: string; departamento_id: number; departamento_nombre: string }[]> {
+    let url = `${this.apiUrl}/cumpleanos?desde=${desde}`;
+    if (departamentoId) url += `&departamentoId=${departamentoId}`;
+    return this.http.get<any[]>(url);
+  }
 }

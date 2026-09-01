@@ -51,7 +51,8 @@ export class VacacionFormComponent implements OnInit {
           this.perfil = {
             id: s.empleado_id, nombre_completo: s.nombre_completo, codigo: s.codigo,
             departamento_id: 0, departamento_nombre: s.departamento_nombre,
-            puesto_id: 0, puesto_nombre: s.puesto_nombre
+            puesto_id: 0, puesto_nombre: s.puesto_nombre,
+            fecha_nacimiento: (s as any).fecha_nacimiento
           };
           this.fechaInicio = s.fecha_inicio.substring(0, 10);
           this.fechaFin = s.fecha_fin.substring(0, 10);
@@ -106,6 +107,23 @@ export class VacacionFormComponent implements OnInit {
 
   get excedeSaldo(): boolean {
     return !!this.saldo && this.diasCalculados > this.saldo.diasDisponibles;
+  }
+
+    // Detecta si el cumpleaños del empleado cae dentro del rango de fechas
+  // elegido, para mostrarle el aviso de que ese día no se descuenta aparte.
+  get cumpleanosEnRango(): boolean {
+    const nacimiento = this.perfil?.fecha_nacimiento;
+    if (!nacimiento || !this.fechaInicio || !this.fechaFin || this.fechaFin < this.fechaInicio) return false;
+
+    const cumple = new Date(`${nacimiento.substring(0, 10)}T00:00:00`);
+    const cursor = new Date(`${this.fechaInicio}T00:00:00`);
+    const fin = new Date(`${this.fechaFin}T00:00:00`);
+
+    while (cursor <= fin) {
+      if (cursor.getMonth() === cumple.getMonth() && cursor.getDate() === cumple.getDate()) return true;
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    return false;
   }
 
   guardar(): void {

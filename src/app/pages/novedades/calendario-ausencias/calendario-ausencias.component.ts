@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CalendarioAusenciasService } from '../../../core/calendario-ausencias.service';
@@ -11,6 +11,7 @@ interface DiaCalendario {
   fechaISO: string | null;
   ausencias: { nombre: string; tipo: string }[];
   feriado: string | null;
+  cumpleanos: string[];
 }
 
 const MESES = [
@@ -115,6 +116,11 @@ export class CalendarioAusenciasComponent implements OnInit {
       next: (feriados) => this.aplicarFeriados(feriados, this.aISO(primerDia), this.aISO(ultimoDia)),
       error: () => {}
     });
+
+    this.calendarioService.cumpleanos(this.aISO(primerDia), this.departamentoSeleccionado).subscribe({
+      next: (empleados) => this.aplicarCumpleanos(empleados),
+      error: () => {}
+    });
   }
 
   private generarCuadricula(year: number, month: number): DiaCalendario[][] {
@@ -125,14 +131,14 @@ export class CalendarioAusenciasComponent implements OnInit {
 
     const celdas: DiaCalendario[] = [];
     for (let i = 0; i < primerDiaSemana; i++) {
-      celdas.push({ numero: null, fechaISO: null, ausencias: [], feriado: null });
+      celdas.push({ numero: null, fechaISO: null, ausencias: [], feriado: null, cumpleanos: [] });
     }
     for (let d = 1; d <= diasEnMes; d++) {
       const fecha = new Date(year, month, d);
-      celdas.push({ numero: d, fechaISO: this.aISO(fecha), ausencias: [], feriado: null });
+      celdas.push({ numero: d, fechaISO: this.aISO(fecha), ausencias: [], feriado: null, cumpleanos: [] });
     }
     while (celdas.length % 7 !== 0) {
-      celdas.push({ numero: null, fechaISO: null, ausencias: [], feriado: null });
+      celdas.push({ numero: null, fechaISO: null, ausencias: [], feriado: null, cumpleanos: [] });
     }
 
     const semanas: DiaCalendario[][] = [];
@@ -174,6 +180,19 @@ export class CalendarioAusenciasComponent implements OnInit {
     }
   }
 
+  // El backend ya filtró por mes de nacimiento; aquí solo se ubica cada
+  // empleado en el día exacto del mes visible que le corresponde.
+  private aplicarCumpleanos(empleados: { nombre_completo: string; fecha_nacimiento: string }[]): void {
+    for (const semana of this.semanas) {
+      for (const dia of semana) {
+        if (!dia.numero) continue;
+        dia.cumpleanos = empleados
+          .filter(e => new Date(e.fecha_nacimiento).getUTCDate() === dia.numero)
+          .map(e => this.nombreCorto(e.nombre_completo));
+      }
+    }
+  }
+
   claseTipo(tipo: string): string {
     if (tipo === 'Vacaciones') return 'warning';
     if (tipo === 'Permiso') return 'info';
@@ -201,6 +220,11 @@ export class CalendarioAusenciasComponent implements OnInit {
 
   cerrarModal(): void {
     this.modalAbierto = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.modalAbierto) this.cerrarModal();
   }
 
   guardarAusencia(): void {

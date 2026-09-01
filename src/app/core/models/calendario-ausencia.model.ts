@@ -1,5 +1,7 @@
+//Definir los tipos de Ausencias
 export type TipoAusencia = 'Permiso' | 'Incapacidad' | 'Vacaciones' | 'Sin Justificación';
 
+//Define la estructura del objeto 
 export interface AusenciaCalendario {
   empleado_id: number;
   nombre_completo: string;

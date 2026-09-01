@@ -38,6 +38,7 @@ import { AnuncioFormComponent } from './pages/novedades/anuncios/anuncio-form/an
 import { AnuncioDetalleComponent } from './pages/novedades/anuncios/anuncio-detalle/anuncio-detalle.component';
 import { ClienteFormComponent } from './pages/comercial/clientes/cliente-form/cliente-form.component';
 import { ClienteDetalleComponent } from './pages/comercial/clientes/cliente-detalle/cliente-detalle.component';
+import { DiasCompensatoriosComponent } from './pages/rrhh/dias-compensatorios/dias-compensatorios.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -55,6 +56,7 @@ export const routes: Routes = [
       { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
       { path: 'rrhh/incapacidades', component: IncapacidadesComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/vacaciones', component: VacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
+      { path: 'rrhh/dias-compensatorios', component: DiasCompensatoriosComponent, canActivate: [permisoGuard], data: { permiso: 'compensatorios.ver' } },
       { path: 'rrhh/vacaciones/nuevo', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.crear' } },
       { path: 'rrhh/vacaciones/:id', component: VacacionDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
       { path: 'rrhh/vacaciones/:id/editar', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.editar' } },

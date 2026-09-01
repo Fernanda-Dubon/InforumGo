@@ -1,3 +1,4 @@
+//Define la estructura del objeto 
 export interface SolicitudVacacion {
   id: number;
   empleado_id: number;
