@@ -40,6 +40,6 @@ export class UsuariosService {
 
   listarEmpleadosDisponibles(usuarioId?: number): Observable<{ id: number; nombre_completo: string; codigo: string }[]> {
   const params: any = usuarioId ? { usuarioId } : {};
-  return this.http.get<any[]>('http://localhost:3000/api/empleados/disponibles', { params });
+  return this.http.get<any[]>(`${environment.apiUrl}/empleados/disponibles`, { params });
 }
 }
