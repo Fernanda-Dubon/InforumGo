@@ -6,7 +6,6 @@ import { MiPerfil } from './models/perfil.model';
 @Injectable({ providedIn: 'root' })
 export class PerfilService {
   private apiUrl = 'http://localhost:3000/api/perfil';
-  readonly avataresUrl = 'http://localhost:3000/uploads/avatares';
 
   constructor(private http: HttpClient) {}
 
@@ -28,7 +27,8 @@ export class PerfilService {
     return this.http.post<{ mensaje: string; fotoPerfil: string }>(`${this.apiUrl}/foto`, formData);
   }
 
+  // Ahora foto_perfil YA es la URL completa de Cloudinary, no hace falta armarla.
   urlFoto(fotoPerfil: string | null): string | null {
-    return fotoPerfil ? `${this.avataresUrl}/${fotoPerfil}` : null;
+    return fotoPerfil || null;
   }
 }
