@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DiaCompensatorio } from './models/dia-compensatorio.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class DiasCompensatoriosService {
-  private apiUrl = 'http://localhost:3000/api/dias-compensatorios';
+  private apiUrl = `${environment.apiUrl}/dias-compensatorios`;
 
   constructor(private http: HttpClient) {}
 

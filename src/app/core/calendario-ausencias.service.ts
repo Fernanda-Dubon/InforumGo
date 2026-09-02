@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AusenciaCalendario, EmpleadoDisponible, DepartamentoVisible } from './models/calendario-ausencia.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class CalendarioAusenciasService {
-  private apiUrl = 'http://localhost:3000/api/calendario-ausencias';
+  private apiUrl = `${environment.apiUrl}/calendario-ausencias`;
 
   constructor(private http: HttpClient) {}
 

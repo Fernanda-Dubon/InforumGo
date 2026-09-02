@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MiPerfil } from './models/perfil.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class PerfilService {
-  private apiUrl = 'http://localhost:3000/api/perfil';
+  private apiUrl = `${environment.apiUrl}/perfil`;
 
   constructor(private http: HttpClient) {}
 

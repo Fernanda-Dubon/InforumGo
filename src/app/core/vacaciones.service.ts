@@ -3,10 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PerfilEmpleado } from './models/solicitud-permiso.model';
 import { SolicitudVacacion, SaldoVacaciones } from './models/vacaciones.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class VacacionesService {
-  private apiUrl = 'http://localhost:3000/api/vacaciones';
+  private apiUrl = `${environment.apiUrl}/vacaciones`;
 
   constructor(private http: HttpClient) {}
 

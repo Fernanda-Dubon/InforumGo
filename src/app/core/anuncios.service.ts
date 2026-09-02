@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http'; //Peticiones HTTP: Get, post, put, delete
 import { Observable } from 'rxjs';
 import { Anuncio } from './models/anuncio.model';
+import { environment } from '../../environments/environment';
 
 export interface AnuncioPayload {
   titulo: string;
@@ -12,7 +13,7 @@ export interface AnuncioPayload {
 
 @Injectable({ providedIn: 'root' })
 export class AnunciosService {
-  private apiUrl = 'http://localhost:3000/api/anuncios';
+  private apiUrl = `${environment.apiUrl}/anuncios`;
 
   constructor(private http: HttpClient) {}
 

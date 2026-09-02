@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PerfilEmpleado, SolicitudPermiso, SolicitudPermisoPayload } from './models/solicitud-permiso.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class SolicitudesPermisoService {
-  private apiUrl = 'http://localhost:3000/api/solicitudes-permiso';
+  private apiUrl = `${environment.apiUrl}/solicitudes-permiso`;
 
   constructor(private http: HttpClient) {}
 

@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Feriado } from './models/feriado.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class FeriadosService {
-  private apiUrl = 'http://localhost:3000/api/feriados';
+  private apiUrl = `${environment.apiUrl}/feriados`;
 
   constructor(private http: HttpClient) {}
 
