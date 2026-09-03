@@ -66,7 +66,7 @@ export class AnuncioFormComponent implements OnInit {
           this.departamentoId = a.departamento_id;
           this.fechaPublicacion = this.aDatetimeLocal(a.fecha_publicacion);
           if (new Date(a.fecha_publicacion) < new Date()) {
-            this.hoy = '';
+            this.hoy = this.fechaPublicacion;
           }
           this.cargando = false;
         },
