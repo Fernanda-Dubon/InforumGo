@@ -34,7 +34,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let c of (vistaActual === 'activos' ? clientesActivos : clientesInactivos)">
-          <td [attr.data-order]="c.nombre_empresa">
+          <td class="card-titulo" [attr.data-order]="c.nombre_empresa">
             <div class="empleado-cell">
               <div class="empleado-nombre">{{ c.nombre_empresa }}</div>
               <div class="empleado-meta">
@@ -45,7 +45,7 @@
               </div>
             </div>
           </td>
-          <td>
+          <td data-label="Contacto">
             <div class="empleado-cell">
               <div class="empleado-nombre">{{ c.nombre_contacto }}</div>
               <div class="empleado-meta">
@@ -57,7 +57,7 @@
               </div>
             </div>
           </td>
-          <td>{{ c.producto_ofrecido || '—' }}</td>
+          <td data-label="Producto Ofrecido">{{ c.producto_ofrecido || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/comercial/clientes', c.id]" class="icon-btn icon-btn-ver" title="Ver" aria-label="Ver">

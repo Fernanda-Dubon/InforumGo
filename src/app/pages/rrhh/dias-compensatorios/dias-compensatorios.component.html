@@ -26,10 +26,10 @@
       </thead>
       <tbody>
         <tr *ngFor="let r of registros">
-          <td>{{ r.nombre_completo }} <br><small class="text-muted">{{ r.departamento_nombre }}</small></td>
-          <td [attr.data-order]="r.fecha_feriado_trabajado">{{ r.fecha_feriado_trabajado | date:'dd/MM/yyyy' }}</td>
-          <td><span class="badge-tz" [ngClass]="badgeClass(r.estado)">{{ r.estado }}</span></td>
-          <td>{{ r.fecha_uso ? (r.fecha_uso | date:'dd/MM/yyyy') : '—' }}</td>
+          <td class="card-titulo">{{ r.nombre_completo }} <br><small class="text-muted">{{ r.departamento_nombre }}</small></td>
+          <td data-label="Feriado trabajado" [attr.data-order]="r.fecha_feriado_trabajado">{{ r.fecha_feriado_trabajado | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(r.estado)">{{ r.estado }}</span></td>
+          <td data-label="Fecha de descanso">{{ r.fecha_uso ? (r.fecha_uso | date:'dd/MM/yyyy') : '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <button *ngIf="puedeCanjear && r.estado === 'Disponible'" class="icon-btn icon-btn-aprobar"

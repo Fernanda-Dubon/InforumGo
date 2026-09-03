@@ -47,8 +47,8 @@
               </div>
             </div>
           </td>
-          <td data-lable="Correo">{{ emp.correo || '—' }}</td>
-          <td data-lable="Fecha de ingreso" [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
+          <td data-label ="Correo">{{ emp.correo || '—' }}</td>
+          <td data-label ="Fecha de ingreso" [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/rrhh/empleados', emp.id]" class="icon-btn"><i class="bi bi-eye"></i></a>

@@ -29,13 +29,13 @@
       </thead>
       <tbody>
         <tr *ngFor="let s of solicitudes">
-          <td>{{ s.nombre_completo }}</td>
-          <td>{{ s.departamento_nombre }}</td>
-          <td [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy' }}</td>
-          <td [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy' }}</td>
-          <td>{{ s.motivo }}</td>
-          <td><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
-          <td>{{ s.revisado_por_nombre || '—' }}</td>
+          <td class="card-titulo">{{ s.nombre_completo }}</td>
+          <td data-label="Departamento">{{ s.departamento_nombre }}</td>
+          <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Motivo">{{ s.motivo }}</td>
+          <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
+          <td data-label="Revisado Por">{{ s.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <a *ngIf="puedeVer" [routerLink]="['/rrhh/permisos', s.id]" class="icon-btn" title="Ver" aria-label="Ver">

@@ -26,8 +26,8 @@
       </thead>
       <tbody>
         <tr *ngFor="let p of puestos">
-          <td>{{ p.nombre }}</td>
-          <td>{{ p.departamento_nombre }}</td>
+          <td class="card-titulo">{{ p.nombre }}</td>
+          <td data-label="Departamento">{{ p.departamento_nombre }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/rrhh/puestos', p.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">

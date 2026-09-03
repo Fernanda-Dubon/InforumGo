@@ -25,9 +25,9 @@
       </thead>
       <tbody>
         <tr *ngFor="let rol of roles">
-          <td>{{ rol.nombre }}</td>
-          <td [attr.data-order]="rol.creado_en">{{ rol.creado_en | date:'yyyy-MM-dd HH:mm' }}</td>
-          <td>{{ rol.descripcion || '—' }}</td>
+          <td class="card-titulo">{{ rol.nombre }}</td>
+          <td data-label="Creado el" [attr.data-order]="rol.creado_en">{{ rol.creado_en | date:'yyyy-MM-dd HH:mm' }}</td>
+          <td data-label="Descripción">{{ rol.descripcion || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/configuracion/roles-permisos', rol.id]" class="icon-btn" title="Ver" aria-label="Ver">

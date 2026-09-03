@@ -27,11 +27,11 @@
       </thead>
       <tbody>
         <tr *ngFor="let usuario of usuarios">
-          <td>{{ usuario.nombre }}</td>
-          <td>{{ usuario.email }}</td>
-          <td>{{ usuario.rol_nombre || '—' }}</td>
-          <td [attr.data-order]="usuario.creado_en">{{ usuario.creado_en | date:'yyyy-MM-dd HH:mm' }}</td>
-          <td [attr.data-order]="usuario.activo">
+          <td class="card-titulo">{{ usuario.nombre }}</td>
+          <td data-label="Correo">{{ usuario.email }}</td>
+          <td data-label="Rol">{{ usuario.rol_nombre || '—' }}</td>
+          <td data-label="Creado" [attr.data-order]="usuario.creado_en">{{ usuario.creado_en | date:'yyyy-MM-dd HH:mm' }}</td>
+          <td data-label="Estado" [attr.data-order]="usuario.activo">
             <span class="badge-tz" [ngClass]="usuario.activo ? 'success' : 'neutral'">
               {{ usuario.activo ? 'Activo' : 'Inactivo' }}
             </span>
