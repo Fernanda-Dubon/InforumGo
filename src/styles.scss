@@ -401,3 +401,77 @@ textarea:focus-visible,
   outline: 2px solid var(--tz-blue-600, #2563eb);
   outline-offset: 2px;
 }
+
+//Vista de targeta
+@media (max-width: 767px) {
+  table.tz-table {
+    border: none;
+
+    thead {
+      display: none; // los encabezados de columna ya no hacen falta
+    }
+
+    tbody, tr, td {
+      display: block;
+      width: 100% !important;
+    }
+
+    tr {
+      margin-bottom: 14px;
+      border: 1px solid var(--tz-gray-300);
+      border-radius: var(--tz-radius-sm, 10px);
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    td {
+      border: none !important;
+      padding: 6px 0;
+      text-align: left;
+    }
+
+    // El nombre/identificador de la fila: se ve como título de tarjeta.
+    td.card-titulo {
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--tz-gray-200) !important;
+    }
+
+    // El resto de las celdas: etiqueta a la izquierda, valor a la derecha.
+    td[data-label] {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+
+      &::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--tz-gray-500);
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+    }
+
+    // La celda de acciones: botones centrados, sin etiqueta.
+    td.col-actions {
+      text-align: center;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1px solid var(--tz-gray-200) !important;
+
+      .row-actions {
+        justify-content: center;
+      }
+    }
+  }
+
+  // Cuando la tabla pasa a verse como tarjetas, ya no hace falta que la
+  // tarjeta contenedora (.tz-card-body) mantenga scroll horizontal.
+  .tz-card-body {
+    overflow-x: visible;
+  }
+}

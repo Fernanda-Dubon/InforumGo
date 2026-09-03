@@ -29,12 +29,12 @@
           <th>Empleado</th>
           <th>Correo</th>
           <th>Fecha de Ingreso</th>
-          <th>Acciones</th>
+          <th class="col-actions">Acciones</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let emp of (vistaActual === 'activos' ? empleadosActivos : empleadosInactivos)">
-          <td [attr.data-order]="emp.nombre_completo">
+          <td class="card-titulo" [attr.data-order]="emp.nombre_completo">
             <div class="empleado-cell">
               <div class="empleado-nombre">{{ emp.nombre_completo }}</div>
               <div class="empleado-meta">
@@ -47,9 +47,9 @@
               </div>
             </div>
           </td>
-          <td>{{ emp.correo || '—' }}</td>
-          <td [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
-          <td>
+          <td data-lable="Correo">{{ emp.correo || '—' }}</td>
+          <td data-lable="Fecha de ingreso" [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
+          <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/rrhh/empleados', emp.id]" class="icon-btn"><i class="bi bi-eye"></i></a>
               <a [routerLink]="['/rrhh/empleados', emp.id, 'editar']" class="icon-btn"><i class="bi bi-pencil"></i></a>
