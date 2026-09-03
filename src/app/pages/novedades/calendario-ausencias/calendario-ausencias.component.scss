@@ -119,3 +119,54 @@
 .icon-btn{
   background-color:#1e2a3a; ;
 }
+
+.cal-cell-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+// Solo se muestra en móvil (ver breakpoint abajo) — en escritorio no hace
+// falta, porque ya está la fila de encabezados LUN/MAR/MIÉ/etc.
+.cal-dia-semana-movil {
+  display: none;
+  text-transform: capitalize;
+}
+
+// Calendario → Lista vertical en pantallas angostas (menos de 768px).
+@media (max-width: 767px) {
+  .cal-grid {
+    display: block;
+    border-left: none;
+  }
+
+  .cal-head {
+    display: none; // ya no hace falta la fila de LUN/MAR/MIÉ/etc.
+  }
+
+  .cal-cell.empty {
+    display: none; // los días de relleno antes/después del mes no aportan nada en la lista
+  }
+
+  .cal-cell {
+    border-left: 1px solid var(--tz-gray-300);
+    border-right: 1px solid var(--tz-gray-300);
+    min-height: auto;
+    padding: 12px 14px;
+  }
+
+  .cal-cell-header {
+    margin-bottom: 4px;
+  }
+
+  .cal-day-num {
+    font-size: .95rem;
+  }
+
+  .cal-dia-semana-movil {
+    display: inline;
+    color: var(--tz-gray-500);
+    font-weight: 600;
+    font-size: .8rem;
+  }
+}

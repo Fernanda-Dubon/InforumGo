@@ -44,7 +44,10 @@
 
         <ng-container *ngFor="let semana of semanas">
           <div class="cal-cell" *ngFor="let dia of semana" [class.empty]="dia.numero === null" [class.feriado]="dia.feriado">
-            <span class="cal-day-num" *ngIf="dia.numero">{{ dia.numero }}</span>
+            <div class="cal-cell-header" *ngIf="dia.numero">
+              <span class="cal-day-num">{{ dia.numero }}</span>
+              <span class="cal-dia-semana-movil">{{ dia.fechaISO | date:'EEEE' }}</span>
+            </div>
             <span class="cal-feriado-label" *ngIf="dia.feriado" [title]="dia.feriado">
               <i class="bi bi-star-fill"></i> {{ dia.feriado }}
             </span>
