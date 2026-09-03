@@ -25,7 +25,7 @@
       </div>
       <div class="col-md-6">
         <label class="form-label" for="anuncio-fechaPublicacion">Fecha y hora de publicación</label>
-        <input id="anuncio-fechaPublicacion" type="datetime-local" class="form-control" [(ngModel)]="fechaPublicacion" name="fechaPublicacion" required>
+        <input id="anuncio-fechaPublicacion" type="datetime-local" class="form-control" [min]="hoy" [(ngModel)]="fechaPublicacion" name="fechaPublicacion" required>
         <small class="text-muted">Si eliges una fecha futura, el anuncio queda programado</small>
       </div>
     </div>

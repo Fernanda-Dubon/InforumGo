@@ -21,7 +21,7 @@ export class AnuncioFormComponent implements OnInit {
   fechaPublicacion = ''; // datetime-local
 
   departamentos: DepartamentoVisible[] = [];
-
+  hoy = '';
   cargando = true;
   guardando = false;
   errorMensaje = '';
@@ -45,6 +45,7 @@ export class AnuncioFormComponent implements OnInit {
     const idParam = this.route.snapshot.paramMap.get('id');
     this.esEdicion = !!idParam;
     this.anuncioId = idParam ? Number(idParam) : null;
+    this.hoy = this.aDatetimeLocal(new Date().toISOString());
 
     this.calendarioService.departamentosVisibles().subscribe({
       next: (data) => {
@@ -64,6 +65,9 @@ export class AnuncioFormComponent implements OnInit {
           this.contenido = a.contenido;
           this.departamentoId = a.departamento_id;
           this.fechaPublicacion = this.aDatetimeLocal(a.fecha_publicacion);
+          if (new Date(a.fecha_publicacion) < new Date()) {
+            this.hoy = '';
+          }
           this.cargando = false;
         },
         error: () => { this.cargando = false; this.errorMensaje = 'No se pudo cargar el anuncio'; }
@@ -93,6 +97,10 @@ export class AnuncioFormComponent implements OnInit {
     }
     if (!this.fechaPublicacion) {
       this.errorMensaje = 'Debes indicar la fecha de publicación';
+      return;
+    }
+    if (this.hoy && this.fechaPublicacion < this.hoy) {
+      this.errorMensaje = 'La fecha de publicación no puede ser anterior a hoy';
       return;
     }
 

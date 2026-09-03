@@ -34,8 +34,8 @@
         <hr>
         <span class="form-label d-block">Proyección a futuro</span>
         <span class="detalle-valor">
-          El {{ miSaldo.fechaProximoAniversario | date:'dd/MM/yyyy' }} ganarás {{ miSaldo.diasQueGanaraProximoAniversario }} días más.
-          Si no tomas nada antes, tendrías <strong>{{ miSaldo.proyeccionDisponiblesProximoAniversario }} días</strong> disponibles ese día.
+          El <strong>{{ miSaldo.fechaProximoAniversario | date:'dd/MM/yyyy' }}</strong> se generan <strong>{{ miSaldo.diasQueGanaraProximoAniversario }} días</strong> de vacaciones correspondientes al nuevo período.
+          Los días generados anteriormente deben utilizarse dentro de su período correspondiente y no se acumulan con estos <strong>{{ miSaldo.proyeccionDisponiblesProximoAniversario }} días</strong> nuevos.
         </span>
       </div>
     </div>
