@@ -6,8 +6,18 @@
 .cal-nav { display: flex; align-items: center; gap: 12px; }
 .cal-month { font-family: var(--tz-font-display); font-weight: 700; color: var(--tz-blue-900); font-size: 1.05rem; }
 
-.cal-legend { display: flex; gap: 16px; }
-.legend-item { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--tz-gray-700); }
+.cal-legend { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 10px 16px;
+}
+.legend-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  font-size: .8rem; 
+  color: var(--tz-gray-700); 
+}
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .dot.warning { background: #08bb20 } //vacaciones
 .dot.info { background: var(--tz-blue-600); } //permisos
