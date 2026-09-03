@@ -406,6 +406,7 @@ textarea:focus-visible,
 @media (max-width: 767px) {
   table.tz-table {
     border: none;
+    width: 100% !important;
 
     thead {
       display: none; // los encabezados de columna ya no hacen falta
