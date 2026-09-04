@@ -29,6 +29,7 @@
           <th>Empresa</th>
           <th>Contacto</th>
           <th>Producto Ofrecido</th>
+          <th>Estado</th>
           <th class="col-actions">Acciones</th>
         </tr>
       </thead>
@@ -38,7 +39,7 @@
             <div class="empleado-cell">
               <div class="empleado-nombre">{{ c.nombre_empresa }}</div>
               <div class="empleado-meta">
-                <span>Rubro: <strong>{{ c.rubro || '—' }}</strong></span>
+                <span>Rubro: <strong>{{ c.rubro_nombre || '—' }}</strong></span>
               </div>
               <div class="empleado-meta">
                 <span>Dirección: <strong>{{ c.direccion || '—' }}</strong></span>
@@ -58,6 +59,9 @@
             </div>
           </td>
           <td data-label="Producto Ofrecido">{{ c.producto_ofrecido || '—' }}</td>
+          <td data-label="Estado">
+            <span class="badge-tz" [ngClass]="badgeClaseEstado(c.estado)">{{ c.estado }}</span>
+          </td>
           <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/comercial/clientes', c.id]" class="icon-btn icon-btn-ver" title="Ver" aria-label="Ver">

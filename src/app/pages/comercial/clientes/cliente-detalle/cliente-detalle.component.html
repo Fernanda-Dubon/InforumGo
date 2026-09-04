@@ -6,6 +6,9 @@
     </div>
     <div class="d-flex gap-2">
       <a routerLink="/comercial/clientes" class="btn-tz-ghost"><i class="bi bi-arrow-left"></i> Volver</a>
+      <button *ngIf="cliente && puedeRegistrar" class="btn-tz-accent" (click)="abrirModal()">
+        <i class="bi bi-plus-lg"></i> Registrar Interacción
+      </button>
       <a *ngIf="cliente" [routerLink]="['/comercial/clientes', cliente.id, 'editar']" class="btn-tz-primary">
         <i class="bi bi-pencil"></i> Editar
       </a>
@@ -15,44 +18,73 @@
   <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
 
   <div class="detalle-grid" *ngIf="!cargando && cliente">
-    <!-- Columna izquierda: información -->
-    <div class="tz-card tz-card-body">
-      <span class="page-eyebrow d-block mb-3">Información del Cliente</span>
+    <div>
+      <!-- Información -->
+      <div class="tz-card tz-card-body mb-4">
+        <span class="page-eyebrow d-block mb-3">Información del Cliente</span>
 
-      <div class="row g-4">
-        <div class="col-md-6">
-          <span class="form-label d-block">Rubro o Sector</span>
-          <span class="detalle-valor">{{ cliente.rubro || '—' }}</span>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <span class="form-label d-block">Rubro o Sector</span>
+            <span class="detalle-valor">{{ cliente.rubro_nombre || '—' }}</span>
+          </div>
+          <div class="col-md-6">
+            <span class="form-label d-block">Vigencia</span>
+            <span class="badge-tz" [ngClass]="cliente.activo ? 'success' : 'neutral'">
+              {{ cliente.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+          <div class="col-12">
+            <span class="form-label d-block">Dirección</span>
+            <span class="detalle-valor">{{ cliente.direccion || '—' }}</span>
+          </div>
+          <div class="col-md-6">
+            <span class="form-label d-block">Nombre del Contacto</span>
+            <span class="detalle-valor">{{ cliente.nombre_contacto }}</span>
+          </div>
+          <div class="col-md-6">
+            <span class="form-label d-block">Cargo del Contacto</span>
+            <span class="detalle-valor">{{ cliente.cargo_contacto || '—' }}</span>
+          </div>
+          <div class="col-md-6">
+            <span class="form-label d-block">Teléfono</span>
+            <span class="detalle-valor">{{ cliente.telefono || '—' }}</span>
+          </div>
+          <div class="col-md-6">
+            <span class="form-label d-block">Correo</span>
+            <span class="detalle-valor">{{ cliente.correo || '—' }}</span>
+          </div>
+          <div class="col-12">
+            <span class="form-label d-block">Producto o Solución Ofrecida</span>
+            <span class="detalle-valor">{{ cliente.producto_ofrecido || '—' }}</span>
+          </div>
         </div>
-        <div class="col-md-6">
-          <span class="form-label d-block">Estado</span>
-          <span class="badge-tz" [ngClass]="cliente.activo ? 'success' : 'neutral'">
-            {{ cliente.activo ? 'Activo' : 'Inactivo' }}
-          </span>
+      </div>
+
+      <!-- Historial -->
+      <div class="tz-card tz-card-body">
+        <span class="page-eyebrow d-block mb-3">Historial de Interacciones</span>
+
+        <div *ngIf="cargandoHistorial" class="text-center text-muted py-3">Cargando historial...</div>
+        <div *ngIf="!cargandoHistorial && historial.length === 0" class="text-center text-muted py-3">
+          Todavía no hay interacciones registradas con este cliente.
         </div>
-        <div class="col-12">
-          <span class="form-label d-block">Dirección</span>
-          <span class="detalle-valor">{{ cliente.direccion || '—' }}</span>
-        </div>
-        <div class="col-md-6">
-          <span class="form-label d-block">Nombre del Contacto</span>
-          <span class="detalle-valor">{{ cliente.nombre_contacto }}</span>
-        </div>
-        <div class="col-md-6">
-          <span class="form-label d-block">Cargo del Contacto</span>
-          <span class="detalle-valor">{{ cliente.cargo_contacto || '—' }}</span>
-        </div>
-        <div class="col-md-6">
-          <span class="form-label d-block">Teléfono</span>
-          <span class="detalle-valor">{{ cliente.telefono || '—' }}</span>
-        </div>
-        <div class="col-md-6">
-          <span class="form-label d-block">Correo</span>
-          <span class="detalle-valor">{{ cliente.correo || '—' }}</span>
-        </div>
-        <div class="col-12">
-          <span class="form-label d-block">Producto o Solución Ofrecida</span>
-          <span class="detalle-valor">{{ cliente.producto_ofrecido || '—' }}</span>
+
+        <div class="historial-item" *ngFor="let h of historial">
+          <div class="historial-icono">
+            <i class="bi" [ngClass]="iconoTipo(h.tipo)" aria-hidden="true"></i>
+          </div>
+          <div class="historial-cuerpo">
+            <div class="historial-encabezado">
+              <strong>{{ h.tipo }}</strong>
+              <span class="badge-tz" *ngIf="h.estado_resultante" [ngClass]="badgeClaseEstado(h.estado_resultante)">
+                {{ h.estado_resultante }}
+              </span>
+              <span class="historial-fecha">{{ h.fecha | date:'dd/MM/yyyy, HH:mm' }}</span>
+            </div>
+            <p class="historial-nota" *ngIf="h.nota">{{ h.nota }}</p>
+            <span class="historial-autor">Registrado por {{ h.registrado_por_nombre || '—' }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -62,11 +94,54 @@
       <div class="tz-card tz-card-body text-center perfil-card">
         <div class="perfil-avatar">{{ iniciales(cliente.nombre_empresa) }}</div>
         <h2 class="perfil-nombre">{{ cliente.nombre_empresa }}</h2>
-        <p class="perfil-puesto">{{ cliente.rubro || 'Sin rubro asignado' }}</p>
-        <span class="badge-tz" [ngClass]="cliente.activo ? 'success' : 'neutral'">
-          {{ cliente.activo ? 'Activo' : 'Inactivo' }}
-        </span>
+        <p class="perfil-puesto">{{ cliente.rubro_nombre || 'Sin rubro asignado' }}</p>
+        <span class="badge-tz" [ngClass]="badgeClaseEstado(cliente.estado)">{{ cliente.estado }}</span>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Modal: Registrar interacción -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-interaccion">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-modal-interaccion">Registrar Interacción</h2>
+      <button class="icon-btn" (click)="cerrarModal()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <form (ngSubmit)="guardarInteraccion()">
+      <div class="mb-3">
+        <label class="form-label" for="interaccion-tipo">Tipo de contacto</label>
+        <select class="form-select" id="interaccion-tipo" [(ngModel)]="tipoInteraccion" name="tipo" required>
+          <option value="Llamada">Llamada</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Correo">Correo</option>
+          <option value="Reunión">Reunión</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="interaccion-nota">Nota</label>
+        <textarea class="form-control" id="interaccion-nota" rows="4" placeholder="¿Qué se habló? ¿Qué sigue?" [(ngModel)]="notaInteraccion" name="nota"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="interaccion-estado">Nuevo estado del cliente</label>
+        <select class="form-select" id="interaccion-estado" [(ngModel)]="nuevoEstado" name="estado">
+          <option *ngFor="let e of ESTADOS" [value]="e">{{ e }}</option>
+        </select>
+      </div>
+
+      <div class="alert alert-danger" role="alert" *ngIf="errorModal">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardandoInteraccion">
+          {{ guardandoInteraccion ? 'Guardando...' : 'Registrar' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </form>
   </div>
 </div>

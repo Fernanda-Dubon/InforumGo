@@ -34,9 +34,9 @@ export class SidebarComponent implements OnInit {
       title: 'Comercial',
       links: [
         { label: 'Clientes', path: '/comercial/clientes', icon: 'bi-building', permiso: 'clientes.ver' },
+        { label: 'Sectores', path: '/comercial/sectores', icon: 'bi-tags', permiso: 'sectores.ver' },
         { label: 'Origen', path: '/comercial/origen-canal', icon: 'bi-signpost-split', permiso: 'canal_msj.ver' },
         { label: 'Mensajería', path: '/comercial/mensajeria', icon: 'bi-chat-dots', permiso: 'mensajes.ver' },
-        { label: 'Historial Cliente', path: '/comercial/historial-cliente', icon: 'bi-clock-history', permiso: 'historial.ver' },
       ]
     },
     {

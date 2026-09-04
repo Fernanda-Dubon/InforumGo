@@ -50,6 +50,17 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
       error: () => { this.cargando = false; }
     });
   }
+  badgeClaseEstado(estado: string): string {
+    switch (estado) {
+      case 'Nuevo': return 'neutral';
+      case 'Contactado': return 'info';
+      case 'Interesado': return 'success';
+      case 'Reunión Agendada': return 'info';
+      case 'Seguimiento Pendiente': return 'warning';
+      case 'No Interesado': return 'danger';
+      default: return 'neutral';
+    }
+  }
 
   cambiarVista(vista: 'activos' | 'inactivos'): void {
     if (this.vistaActual === vista) return;

@@ -6,7 +6,7 @@ import { environment } from '../../environments/environment';
 
 export interface ClientePayload {
   nombreEmpresa: string;
-  rubro?: string;
+  rubroId?: number;
   direccion?: string;
   nombreContacto: string;
   cargoContacto?: string;

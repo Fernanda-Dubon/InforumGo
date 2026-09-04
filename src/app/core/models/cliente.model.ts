@@ -2,7 +2,8 @@
 export interface Cliente {
   id: number;
   nombre_empresa: string;
-  rubro: string | null;
+  rubro_id: number | null;
+  rubro_nombre: string | null;
   direccion: string | null;
   nombre_contacto: string;
   cargo_contacto: string | null;
@@ -10,5 +11,6 @@ export interface Cliente {
   correo: string | null;
   producto_ofrecido: string | null;
   activo: number; // 1 = Activo o 0 = Inactivo
+  estado: 'Nuevo' | 'Contactado' | 'Interesado' | 'Reunión Agendada' | 'Seguimiento Pendiente' | 'No Interesado';
   creado_en: string;
 }

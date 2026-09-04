@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ClientesService } from '../../../../core/clientes.service';
+import { SectoresService } from '../../../../core/sectores.service';
+import { Sector } from '../../../../core/models/sector.model';
 
 @Component({
   selector: 'app-cliente-form',
@@ -17,7 +19,7 @@ export class ClienteFormComponent implements OnInit {
 
   // ---- Campos del formulario ----
   nombreEmpresa = '';
-  rubro = '';
+  rubroId: number | null = null;
   direccion = '';
   nombreContacto = '';
   cargoContacto = '';
@@ -26,6 +28,8 @@ export class ClienteFormComponent implements OnInit {
   productoOfrecido = '';
   activo = true;
 
+  sectores: Sector[] = [];
+
   cargando = true;
   guardando = false;
   errorMensaje = '';
@@ -33,10 +37,16 @@ export class ClienteFormComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private clientesService: ClientesService
+    private clientesService: ClientesService,
+    private sectoresService: SectoresService
   ) {}
 
   ngOnInit(): void {
+    this.sectoresService.listar().subscribe({
+      next: (data) => { this.sectores = data; },
+      error: () => {}
+    });
+
     const idParam = this.route.snapshot.paramMap.get('id');
     this.esEdicion = !!idParam;
     this.clienteId = idParam ? Number(idParam) : null;
@@ -45,7 +55,7 @@ export class ClienteFormComponent implements OnInit {
       this.clientesService.obtener(this.clienteId).subscribe({
         next: (c) => {
           this.nombreEmpresa = c.nombre_empresa;
-          this.rubro = c.rubro || '';
+          this.rubroId = c.rubro_id;
           this.direccion = c.direccion || '';
           this.nombreContacto = c.nombre_contacto;
           this.cargoContacto = c.cargo_contacto || '';
@@ -74,7 +84,7 @@ export class ClienteFormComponent implements OnInit {
 
     const payload = {
       nombreEmpresa: this.nombreEmpresa.trim(),
-      rubro: this.rubro.trim() || undefined,
+      rubroId: this.rubroId || undefined,
       direccion: this.direccion.trim() || undefined,
       nombreContacto: this.nombreContacto.trim(),
       cargoContacto: this.cargoContacto.trim() || undefined,

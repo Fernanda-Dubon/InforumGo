@@ -15,8 +15,11 @@
         <input id="Cliente-NombreEmpresa" type="text" class="form-control" placeholder="Ej: Grupo Alta Vista" [(ngModel)]="nombreEmpresa" name="nombreEmpresa" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label" for="cliente-rubro">Rubro o Sector</label>
-        <input id="cliente-rubro" type="text" class="form-control" placeholder="Ej: Retail, Logística, Alimentos" [(ngModel)]="rubro" name="rubro">
+        <label class="form-label" for="cliente-rubroId">Rubro o Sector</label>
+        <select id="cliente-rubroId" class="form-select" [(ngModel)]="rubroId" name="rubroId">
+          <option [ngValue]="null">Sin especificar</option>
+          <option *ngFor="let s of sectores" [ngValue]="s.id">{{ s.nombre }}</option>
+        </select>
       </div>
     </div>
 

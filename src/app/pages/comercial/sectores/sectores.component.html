@@ -1,0 +1,49 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Sectores</h1>
+      <p class="page-subtitle">Rubros disponibles para clasificar a tus clientes.</p>
+    </div>
+  </div>
+
+  <div class="tz-card tz-card-body mb-4">
+    <span class="page-eyebrow d-block mb-3">Agregar sector</span>
+    <form (ngSubmit)="agregar()" class="row g-3 align-items-end">
+      <div class="col-md-6">
+        <label class="form-label" for="sector-nuevoNombre">Nombre</label>
+        <input id="sector-nuevoNombre" type="text" class="form-control" placeholder="Ej: Alimentos" [(ngModel)]="nuevoNombre" name="nuevoNombre" required>
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn-tz-primary w-100" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+    <div class="alert alert-danger mt-2" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+  </div>
+
+  <div class="tz-card tz-card-body">
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of sectores">
+          <td class="card-titulo">{{ s.nombre }}</td>
+          <td class="col-actions">
+            <button class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(s)">
+              <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
