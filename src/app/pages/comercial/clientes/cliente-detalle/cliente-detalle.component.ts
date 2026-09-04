@@ -4,9 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ClientesService } from '../../../../core/clientes.service';
 import { InteraccionesService } from '../../../../core/interacciones.service';
+import { SeguimientosService } from '../../../../core/seguimientos.service';
 import { AuthService } from '../../../../core/auth.service';
 import { Cliente } from '../../../../core/models/cliente.model';
 import { Interaccion } from '../../../../core/models/interaccion.model';
+import { Seguimiento } from '../../../../core/models/seguimiento.model';
 
 @Component({
   selector: 'app-cliente-detalle',
@@ -22,13 +24,25 @@ export class ClienteDetalleComponent implements OnInit {
   historial: Interaccion[] = [];
   cargandoHistorial = true;
 
+  seguimientos: Seguimiento[] = [];
+  cargandoSeguimientos = true;
+
   // ---- Modal: Registrar interacción ----
-  modalAbierto = false;
+  modalInteraccionAbierto = false;
   tipoInteraccion: 'Llamada' | 'WhatsApp' | 'Correo' | 'Reunión' = 'Llamada';
   notaInteraccion = '';
   nuevoEstado = '';
   guardandoInteraccion = false;
-  errorModal = '';
+  errorModalInteraccion = '';
+
+  // ---- Modal: Programar seguimiento ----
+  modalSeguimientoAbierto = false;
+  tipoSeguimiento: 'Llamada' | 'WhatsApp' | 'Correo' | 'Reunión' = 'Llamada';
+  fechaSeguimiento = '';
+  hoy = '';
+  notaSeguimiento = '';
+  guardandoSeguimiento = false;
+  errorModalSeguimiento = '';
 
   readonly ESTADOS = ['Nuevo', 'Contactado', 'Interesado', 'Reunión Agendada', 'Seguimiento Pendiente', 'No Interesado'];
 
@@ -36,11 +50,16 @@ export class ClienteDetalleComponent implements OnInit {
     private route: ActivatedRoute,
     private clientesService: ClientesService,
     private interaccionesService: InteraccionesService,
+    private seguimientosService: SeguimientosService,
     private auth: AuthService
   ) {}
 
-  get puedeRegistrar(): boolean {
+  get puedeRegistrarInteraccion(): boolean {
     return this.auth.tienePermiso('interacciones.crear');
+  }
+
+  get puedeProgramarSeguimiento(): boolean {
+    return this.auth.tienePermiso('seguimientos.crear');
   }
 
   ngOnInit(): void {
@@ -50,6 +69,7 @@ export class ClienteDetalleComponent implements OnInit {
         this.cliente = data;
         this.cargando = false;
         this.cargarHistorial();
+        this.cargarSeguimientos();
       },
       error: () => { this.cargando = false; }
     });
@@ -61,6 +81,15 @@ export class ClienteDetalleComponent implements OnInit {
     this.interaccionesService.listarPorCliente(this.cliente.id).subscribe({
       next: (data) => { this.historial = data; this.cargandoHistorial = false; },
       error: () => { this.cargandoHistorial = false; }
+    });
+  }
+
+  cargarSeguimientos(): void {
+    if (!this.cliente) return;
+    this.cargandoSeguimientos = true;
+    this.seguimientosService.listarPorCliente(this.cliente.id).subscribe({
+      next: (data) => { this.seguimientos = data; this.cargandoSeguimientos = false; },
+      error: () => { this.cargandoSeguimientos = false; }
     });
   }
 
@@ -90,28 +119,23 @@ export class ClienteDetalleComponent implements OnInit {
     }
   }
 
-  // ---- Modal ----
+  // ---- Modal: Registrar interacción ----
 
-  abrirModal(): void {
-    this.errorModal = '';
+  abrirModalInteraccion(): void {
+    this.errorModalInteraccion = '';
     this.tipoInteraccion = 'Llamada';
     this.notaInteraccion = '';
     this.nuevoEstado = this.cliente?.estado || 'Nuevo';
-    this.modalAbierto = true;
+    this.modalInteraccionAbierto = true;
   }
 
-  cerrarModal(): void {
-    this.modalAbierto = false;
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.modalAbierto) this.cerrarModal();
+  cerrarModalInteraccion(): void {
+    this.modalInteraccionAbierto = false;
   }
 
   guardarInteraccion(): void {
     if (!this.cliente) return;
-    this.errorModal = '';
+    this.errorModalInteraccion = '';
     this.guardandoInteraccion = true;
 
     this.interaccionesService.crear({
@@ -122,7 +146,7 @@ export class ClienteDetalleComponent implements OnInit {
     }).subscribe({
       next: () => {
         this.guardandoInteraccion = false;
-        this.modalAbierto = false;
+        this.modalInteraccionAbierto = false;
         if (this.cliente && this.nuevoEstado) {
           this.cliente.estado = this.nuevoEstado as Cliente['estado'];
         }
@@ -130,8 +154,67 @@ export class ClienteDetalleComponent implements OnInit {
       },
       error: (err) => {
         this.guardandoInteraccion = false;
-        this.errorModal = err?.error?.mensaje || 'No se pudo registrar la interacción';
+        this.errorModalInteraccion = err?.error?.mensaje || 'No se pudo registrar la interacción';
       }
     });
+  }
+
+  // ---- Modal: Programar seguimiento ----
+
+  abrirModalSeguimiento(): void {
+    this.errorModalSeguimiento = '';
+    this.tipoSeguimiento = 'Llamada';
+    this.fechaSeguimiento = '';
+    this.notaSeguimiento = '';
+    this.hoy = this.aDatetimeLocal(new Date().toISOString());
+    this.modalSeguimientoAbierto = true;
+  }
+    private aDatetimeLocal(iso: string): string {
+    const d = new Date(iso);
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  cerrarModalSeguimiento(): void {
+    this.modalSeguimientoAbierto = false;
+  }
+
+  guardarSeguimiento(): void {
+    if (!this.cliente) return;
+    this.errorModalSeguimiento = '';
+
+    if (!this.fechaSeguimiento) {
+      this.errorModalSeguimiento = 'Debes indicar la fecha y hora del seguimiento';
+      return;
+    }
+    if (this.fechaSeguimiento < this.hoy) {
+      this.errorModalSeguimiento = 'No puedes programar un seguimiento en una fecha que ya pasó';
+      return;
+    }
+
+    this.guardandoSeguimiento = true;
+
+    this.seguimientosService.crear({
+      clienteId: this.cliente.id,
+      tipo: this.tipoSeguimiento,
+      fechaProgramada: new Date(this.fechaSeguimiento).toISOString(),
+      nota: this.notaSeguimiento.trim() || undefined
+    }).subscribe({
+      next: () => {
+        this.guardandoSeguimiento = false;
+        this.modalSeguimientoAbierto = false;
+        this.cargarSeguimientos();
+      },
+      error: (err) => {
+        this.guardandoSeguimiento = false;
+        this.errorModalSeguimiento = err?.error?.mensaje || 'No se pudo programar el seguimiento';
+      }
+    });
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.modalInteraccionAbierto) this.cerrarModalInteraccion();
+    if (this.modalSeguimientoAbierto) this.cerrarModalSeguimiento();
   }
 }

@@ -4,9 +4,12 @@
       <span class="page-eyebrow">Comercial</span>
       <h1 class="page-title">Ficha de Cliente</h1>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2 flex-wrap">
       <a routerLink="/comercial/clientes" class="btn-tz-ghost"><i class="bi bi-arrow-left"></i> Volver</a>
-      <button *ngIf="cliente && puedeRegistrar" class="btn-tz-accent" (click)="abrirModal()">
+      <button *ngIf="cliente && puedeProgramarSeguimiento" class="btn-tz-ghost" (click)="abrirModalSeguimiento()">
+        <i class="bi bi-calendar-plus"></i> Programar Seguimiento
+      </button>
+      <button *ngIf="cliente && puedeRegistrarInteraccion" class="btn-tz-accent" (click)="abrirModalInteraccion()">
         <i class="bi bi-plus-lg"></i> Registrar Interacción
       </button>
       <a *ngIf="cliente" [routerLink]="['/comercial/clientes', cliente.id, 'editar']" class="btn-tz-primary">
@@ -61,6 +64,18 @@
         </div>
       </div>
 
+      <!-- Seguimientos programados -->
+      <div class="tz-card tz-card-body mb-4" *ngIf="!cargandoSeguimientos && seguimientos.length > 0">
+        <span class="page-eyebrow d-block mb-3">Seguimientos Programados</span>
+        <div class="seguimiento-mini" *ngFor="let s of seguimientos">
+          <i class="bi" [ngClass]="iconoTipo(s.tipo)" aria-hidden="true"></i>
+          <span>{{ s.tipo }} — {{ s.fecha_programada | date:'dd/MM/yyyy, HH:mm' }}</span>
+          <span class="badge-tz" [ngClass]="s.estado === 'Pendiente' ? 'warning' : (s.estado === 'Completado' ? 'success' : 'neutral')">
+            {{ s.estado }}
+          </span>
+        </div>
+      </div>
+
       <!-- Historial -->
       <div class="tz-card tz-card-body">
         <span class="page-eyebrow d-block mb-3">Historial de Interacciones</span>
@@ -102,11 +117,11 @@
 </div>
 
 <!-- Modal: Registrar interacción -->
-<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+<div class="modal-overlay" *ngIf="modalInteraccionAbierto" (click)="cerrarModalInteraccion()">
   <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-interaccion">
     <div class="modal-header-tz">
       <h2 class="modal-title-tz" id="titulo-modal-interaccion">Registrar Interacción</h2>
-      <button class="icon-btn" (click)="cerrarModal()" aria-label="Cerrar">
+      <button class="icon-btn" (click)="cerrarModalInteraccion()" aria-label="Cerrar">
         <i class="bi bi-x-lg" aria-hidden="true"></i>
       </button>
     </div>
@@ -134,13 +149,56 @@
         </select>
       </div>
 
-      <div class="alert alert-danger" role="alert" *ngIf="errorModal">{{ errorModal }}</div>
+      <div class="alert alert-danger" role="alert" *ngIf="errorModalInteraccion">{{ errorModalInteraccion }}</div>
 
       <div class="d-flex gap-2">
         <button type="submit" class="btn-tz-primary" [disabled]="guardandoInteraccion">
           {{ guardandoInteraccion ? 'Guardando...' : 'Registrar' }}
         </button>
-        <button type="button" class="btn-tz-ghost" (click)="cerrarModal()">Cancelar</button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModalInteraccion()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Programar seguimiento -->
+<div class="modal-overlay" *ngIf="modalSeguimientoAbierto" (click)="cerrarModalSeguimiento()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-seguimiento">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-modal-seguimiento">Programar Seguimiento</h2>
+      <button class="icon-btn" (click)="cerrarModalSeguimiento()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <form (ngSubmit)="guardarSeguimiento()">
+      <div class="mb-3">
+        <label class="form-label" for="seguimiento-tipo">Tipo</label>
+        <select class="form-select" id="seguimiento-tipo" [(ngModel)]="tipoSeguimiento" name="tipo" required>
+          <option value="Llamada">Llamada</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Correo">Correo</option>
+          <option value="Reunión">Reunión</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="seguimiento-fecha">Fecha y hora</label>
+        <input type="datetime-local" class="form-control" id="seguimiento-fecha" [min]="hoy" [(ngModel)]="fechaSeguimiento" name="fecha" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="seguimiento-nota">Nota (opcional)</label>
+        <input type="text" class="form-control" id="seguimiento-nota" placeholder="Ej: Confirmar cotización" [(ngModel)]="notaSeguimiento" name="nota">
+      </div>
+
+      <div class="alert alert-danger" role="alert" *ngIf="errorModalSeguimiento">{{ errorModalSeguimiento }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardandoSeguimiento">
+          {{ guardandoSeguimiento ? 'Guardando...' : 'Programar' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModalSeguimiento()">Cancelar</button>
       </div>
     </form>
   </div>

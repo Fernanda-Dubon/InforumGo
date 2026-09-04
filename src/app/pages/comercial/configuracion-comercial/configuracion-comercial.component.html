@@ -1,0 +1,26 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Configuración de Alertas</h1>
+      <p class="page-subtitle">Define cuándo se considera que un cliente lleva demasiado tiempo sin seguimiento.</p>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <form *ngIf="!cargando" (ngSubmit)="guardar()" class="tz-card tz-card-body" style="max-width: 480px;">
+    <div class="mb-3">
+      <label class="form-label" for="config-dias">Días sin contacto para generar la alerta</label>
+      <input type="number" min="1" class="form-control" id="config-dias" [(ngModel)]="dias" name="dias" required>
+      <small class="text-muted">Los clientes que lleven este número de días o más sin ninguna interacción, y sin un seguimiento ya agendado, aparecerán en la Agenda de Seguimientos como alerta.</small>
+    </div>
+
+    <div class="alert alert-success" *ngIf="mensajeExito">{{ mensajeExito }}</div>
+    <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+    <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+      {{ guardando ? 'Guardando...' : 'Guardar Configuración' }}
+    </button>
+  </form>
+</div>

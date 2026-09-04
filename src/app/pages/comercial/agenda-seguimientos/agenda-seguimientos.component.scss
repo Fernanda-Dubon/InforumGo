@@ -1,0 +1,114 @@
+// ---- Alertas ----
+.alertas-card {
+  border-left: 4px solid var(--tz-danger);
+}
+
+.alerta-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--tz-gray-100);
+
+  &:last-child { border-bottom: none; }
+}
+
+.alerta-dias {
+  color: var(--tz-danger);
+  font-weight: 600;
+  font-size: .82rem;
+}
+
+// ---- Agenda ----
+.seguimiento-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--tz-gray-100);
+  align-items: flex-start;
+
+  &:last-child { border-bottom: none; }
+
+  &.vencido {
+    background: rgba(225,91,91,.04);
+  }
+}
+
+.seguimiento-icono {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tz-blue-100);
+  color: var(--tz-blue-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.seguimiento-cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.seguimiento-encabezado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.seguimiento-vencido-label {
+  color: var(--tz-danger);
+  font-weight: 700;
+  font-size: .72rem;
+  text-transform: uppercase;
+}
+
+.seguimiento-nota {
+  color: var(--tz-gray-700);
+  font-size: .88rem;
+  margin: 4px 0 0;
+}
+
+.seguimiento-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+// ---- Modal ----
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-header-tz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.modal-title-tz {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tz-blue-900);
+  margin: 0;
+}

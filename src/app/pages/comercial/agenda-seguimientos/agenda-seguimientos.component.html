@@ -1,0 +1,100 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Agenda de Seguimientos</h1>
+      <p class="page-subtitle">Tareas pendientes de contacto con tus clientes.</p>
+    </div>
+  </div>
+
+  <!-- Alertas -->
+  <div class="tz-card tz-card-body mb-4 alertas-card" *ngIf="!cargandoAlertas && alertas.length > 0">
+    <span class="page-eyebrow d-block mb-3">
+      <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+      Empresas sin seguimiento hace {{ diasUmbral }} días o más
+    </span>
+    <div class="alerta-item" *ngFor="let a of alertas">
+      <div>
+        <strong>{{ a.nombre_empresa }}</strong>
+        <span class="badge-tz neutral ms-2">{{ a.estado }}</span>
+      </div>
+      <span class="alerta-dias">{{ a.dias_sin_seguimiento }} días sin contacto</span>
+      <a [routerLink]="['/comercial/clientes', a.id]" class="btn-tz-ghost btn-sm">Ver cliente</a>
+    </div>
+  </div>
+
+  <!-- Agenda -->
+  <div class="tz-card tz-card-body">
+    <span class="page-eyebrow d-block mb-3">Próximos Seguimientos</span>
+
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+    <div *ngIf="!cargando && seguimientos.length === 0" class="text-center text-muted py-4">
+      No tienes seguimientos pendientes.
+    </div>
+
+    <div class="seguimiento-item" *ngFor="let s of seguimientos" [class.vencido]="estaVencido(s)">
+      <div class="seguimiento-icono">
+        <i class="bi" [ngClass]="iconoTipo(s.tipo)" aria-hidden="true"></i>
+      </div>
+      <div class="seguimiento-cuerpo">
+        <div class="seguimiento-encabezado">
+          <strong>{{ s.nombre_empresa }}</strong>
+          <span class="badge-tz" [ngClass]="estaVencido(s) ? 'danger' : 'info'">
+            {{ s.tipo }} — {{ s.fecha_programada | date:'dd/MM/yyyy, HH:mm' }}
+          </span>
+          <span class="seguimiento-vencido-label" *ngIf="estaVencido(s)">Vencido</span>
+        </div>
+        <p class="seguimiento-nota" *ngIf="s.nota">{{ s.nota }}</p>
+      </div>
+      <div class="seguimiento-acciones">
+        <button *ngIf="puedeCompletar" class="btn-tz-primary btn-sm" (click)="abrirModalCompletar(s)">
+          Completar
+        </button>
+        <button *ngIf="puedeCancelar" class="btn-tz-ghost btn-sm" (click)="cancelar(s)">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Completar seguimiento -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-completar">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-modal-completar">Completar Seguimiento</h2>
+      <button class="icon-btn" (click)="cerrarModal()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="text-muted" *ngIf="seguimientoSeleccionado">
+      {{ seguimientoSeleccionado.tipo }} programado con <strong>{{ seguimientoSeleccionado.nombre_empresa }}</strong>.
+      Cuéntanos qué pasó.
+    </p>
+
+    <form (ngSubmit)="confirmarCompletar()">
+      <div class="mb-3">
+        <label class="form-label" for="completar-nota">Nota</label>
+        <textarea class="form-control" id="completar-nota" rows="4" placeholder="¿Qué se habló? ¿Qué sigue?" [(ngModel)]="notaCompletar" name="nota"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="completar-estado">Nuevo estado del cliente</label>
+        <select class="form-select" id="completar-estado" [(ngModel)]="estadoCompletar" name="estado">
+          <option value="">Sin cambiar</option>
+          <option *ngFor="let e of ESTADOS" [value]="e">{{ e }}</option>
+        </select>
+      </div>
+
+      <div class="alert alert-danger" role="alert" *ngIf="errorModal">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Completar' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

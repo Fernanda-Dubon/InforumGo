@@ -39,6 +39,8 @@ import { ClienteFormComponent } from './pages/comercial/clientes/cliente-form/cl
 import { ClienteDetalleComponent } from './pages/comercial/clientes/cliente-detalle/cliente-detalle.component';
 import { DiasCompensatoriosComponent } from './pages/rrhh/dias-compensatorios/dias-compensatorios.component';
 import { SectoresComponent } from './pages/comercial/sectores/sectores.component';
+import { AgendaSeguimientosComponent } from './pages/comercial/agenda-seguimientos/agenda-seguimientos.component';
+import { ConfiguracionComercialComponent } from './pages/comercial/configuracion-comercial/configuracion-comercial.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -68,6 +70,8 @@ export const routes: Routes = [
       { path: 'comercial/origen-canal', component: OrigenCanalComponent, canActivate: [permisoGuard], data: { permiso: 'canal_msj.ver' } },
       { path: 'comercial/mensajeria', component: MensajeriaComponent, canActivate: [permisoGuard], data: { permiso: 'mensajes.ver' } },
       { path: 'comercial/sectores', component: SectoresComponent, canActivate: [permisoGuard], data: { permiso: 'sectores.ver' } },
+      { path: 'comercial/agenda', component: AgendaSeguimientosComponent, canActivate: [permisoGuard], data: { permiso: 'seguimientos.ver' } },
+      { path: 'comercial/configuracion', component: ConfiguracionComercialComponent, canActivate: [permisoGuard], data: { permiso: 'configuracion_comercial.editar' } },
 
       { path: 'novedades/anuncios', component: AnunciosComponent, canActivate: [permisoGuard], data: { permiso: 'anuncios.ver' } },
       { path: 'novedades/anuncios/nuevo', component: AnuncioFormComponent, canActivate: [permisoGuard], data: { permiso: 'anuncios.crear' } },
@@ -114,6 +118,7 @@ export const routes: Routes = [
       { path: 'configuracion/feriados', component: FeriadosComponent, canActivate: [permisoGuard], data: { permiso: 'roles.ver' } },
       
       { path: 'perfil', component: PerfilComponent },
+      
     ]
   },
   { path: '**', redirectTo: 'dashboard' }
