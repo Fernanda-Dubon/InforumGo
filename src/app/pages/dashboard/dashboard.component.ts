@@ -9,8 +9,10 @@ import { EmpleadosService } from '../../core/empleados.service';
 import { DepartamentosService } from '../../core/departamentos.service';
 import { PuestosService } from '../../core/puestos.service';
 import { UsuariosService } from '../../core/usuarios.service';
+import { DashboardComercialService } from '../../core/dashboard-comercial.service';
 import { Empleado, Departamento, Puesto } from '../../core/models/empleado.model';
 import { Usuario } from '../../core/models/usuario.model';
+import { DashboardComercial } from '../../core/models/dashboard-comercial.model';
 
 interface Kpi {
   label: string;
@@ -45,12 +47,36 @@ interface PuntoAnio {
   y: number;
 }
 
+/** Punto del area de clientes contactados por mes (Comercial). */
+interface PuntoMes {
+  mes: string;
+  total: number;
+  x: number;
+  y: number;
+}
+
 const COLORES_DONA = ['#1B4E85', '#F5B92E', '#2FAE6E', '#E15B5B', '#8A94A6'];
+
+const COLORES_ESTADO_CLIENTE: Record<string, string> = {
+  'Nuevo': '#8A94A6',
+  'Contactado': '#2563EB',
+  'Interesado': '#2FAE6E',
+  'Reunión Agendada': '#1B4E85',
+  'Seguimiento Pendiente': '#F5B92E',
+  'No Interesado': '#E15B5B'
+};
+
+const NOMBRES_MES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
 // Lienzo del grafico de area: coordenadas del viewBox del SVG.
 const AREA_W = 560;
 const AREA_H = 180;
 const AREA_PAD = 26;
+
+const DASHBOARD_COMERCIAL_VACIO: DashboardComercial = {
+  tarjetas: { empresasContactadas: 0, llamadasRealizadas: 0, reunionesAgendadas: 0, clientesInteresados: 0 },
+  graficos: { porMes: [], porEstado: [], porSector: [] }
+};
 
 @Component({
   selector: 'app-dashboard',
@@ -65,6 +91,7 @@ export class DashboardComponent implements OnInit {
 
   nombreUsuario = '';
 
+  // ---- RRHH ----
   kpis: Kpi[] = [];
   porDepartamento: Barra[] = [];
   porPuesto: Barra[] = [];
@@ -73,11 +100,19 @@ export class DashboardComponent implements OnInit {
   contrataciones: PuntoAnio[] = [];
   ultimasContrataciones: Empleado[] = [];
 
-  // Trazos precalculados del grafico de area.
   areaLinea = '';
   areaRelleno = '';
   areaAlto = AREA_H;
   areaAncho = AREA_W;
+
+  // ---- Comercial ----
+  kpisComercial: Kpi[] = [];
+  clientesPorMes: PuntoMes[] = [];
+  clientesPorEstado: Segmento[] = [];
+  clientesPorSector: Barra[] = [];
+
+  areaLineaComercial = '';
+  areaRellenoComercial = '';
 
   /** Los bloques de plantilla solo se muestran a quien puede ver empleados. */
   get puedeVerPlantilla(): boolean {
@@ -88,12 +123,18 @@ export class DashboardComponent implements OnInit {
     return this.auth.tienePermiso('usuarios.ver');
   }
 
+  /** El bloque de Comercial solo se muestra a quien tiene ese permiso. */
+  get puedeVerComercial(): boolean {
+    return this.auth.tienePermiso('dashboard.ver_comercial');
+  }
+
   constructor(
     private auth: AuthService,
     private empleadosService: EmpleadosService,
     private departamentosService: DepartamentosService,
     private puestosService: PuestosService,
-    private usuariosService: UsuariosService
+    private usuariosService: UsuariosService,
+    private dashboardComercialService: DashboardComercialService
   ) {}
 
   ngOnInit(): void {
@@ -105,10 +146,12 @@ export class DashboardComponent implements OnInit {
       empleados: this.empleadosService.listar().pipe(catchError(() => of([] as Empleado[]))),
       departamentos: this.departamentosService.listar().pipe(catchError(() => of([] as Departamento[]))),
       puestos: this.puestosService.listar().pipe(catchError(() => of([] as Puesto[]))),
-      usuarios: this.usuariosService.listar().pipe(catchError(() => of([] as Usuario[])))
+      usuarios: this.usuariosService.listar().pipe(catchError(() => of([] as Usuario[]))),
+      comercial: this.dashboardComercialService.obtener().pipe(catchError(() => of(DASHBOARD_COMERCIAL_VACIO)))
     }).subscribe({
-      next: ({ empleados, departamentos, puestos, usuarios }) => {
+      next: ({ empleados, departamentos, puestos, usuarios, comercial }) => {
         this.construir(empleados, departamentos, puestos, usuarios);
+        if (this.puedeVerComercial) this.construirComercial(comercial);
         this.cargando = false;
       },
       error: () => {
@@ -169,6 +212,29 @@ export class DashboardComponent implements OnInit {
       .filter(e => !!e.fecha_ingreso)
       .sort((a, b) => b.fecha_ingreso.localeCompare(a.fecha_ingreso))
       .slice(0, 5);
+  }
+
+  private construirComercial(data: DashboardComercial): void {
+    const t = data.tarjetas;
+
+    this.kpisComercial = [
+      { label: 'Empresas contactadas', value: String(t.empresasContactadas), icon: 'bi-building' },
+      { label: 'Llamadas realizadas', value: String(t.llamadasRealizadas), icon: 'bi-telephone' },
+      { label: 'Reuniones agendadas', value: String(t.reunionesAgendadas), icon: 'bi-calendar-check' },
+      { label: 'Clientes interesados', value: String(t.clientesInteresados), icon: 'bi-star', acento: true }
+    ];
+
+    this.clientesPorEstado = this.aSegmentos(
+      data.graficos.porEstado.map(e => ({ etiqueta: e.estado, valor: e.total })),
+      data.graficos.porEstado.map(e => COLORES_ESTADO_CLIENTE[e.estado] ?? '#8A94A6')
+    );
+
+    const maximoSector = Math.max(1, ...data.graficos.porSector.map(s => s.total));
+    this.clientesPorSector = data.graficos.porSector
+      .map(s => ({ etiqueta: s.sector, valor: s.total, pct: Math.round((s.total / maximoSector) * 100) }))
+      .sort((a, b) => b.valor - a.valor);
+
+    this.calcularClientesPorMes(data.graficos.porMes);
   }
 
   /** Cuenta cuantos empleados hay por clave y los ordena de mayor a menor. */
@@ -249,6 +315,45 @@ export class DashboardComponent implements OnInit {
     const ultimo = this.contrataciones[this.contrataciones.length - 1];
     const base = AREA_H - AREA_PAD;
     this.areaRelleno = `${this.areaLinea} L ${ultimo.x.toFixed(1)},${base} L ${primero.x.toFixed(1)},${base} Z`;
+  }
+
+  /** Misma técnica que calcularContrataciones, pero con los últimos 6 meses
+   *  calendario (rellenando con 0 los meses sin ninguna interacción). */
+  private calcularClientesPorMes(datos: { mes: string; total: number }[]): void {
+    const mapa = new Map(datos.map(d => [d.mes, d.total]));
+
+    const serie: { mes: string; total: number }[] = [];
+    const cursor = new Date();
+    cursor.setDate(1);
+    cursor.setMonth(cursor.getMonth() - 5);
+    for (let i = 0; i < 6; i++) {
+      const clave = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}`;
+      serie.push({ mes: clave, total: mapa.get(clave) ?? 0 });
+      cursor.setMonth(cursor.getMonth() + 1);
+    }
+
+    const maximo = Math.max(1, ...serie.map(s => s.total));
+    const paso = serie.length > 1 ? (AREA_W - AREA_PAD * 2) / (serie.length - 1) : 0;
+
+    this.clientesPorMes = serie.map((s, i) => ({
+      mes: s.mes,
+      total: s.total,
+      x: AREA_PAD + paso * i,
+      y: AREA_H - AREA_PAD - ((s.total / maximo) * (AREA_H - AREA_PAD * 2))
+    }));
+
+    const puntos = this.clientesPorMes.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+    this.areaLineaComercial = `M ${puntos.join(' L ')}`;
+
+    const primero = this.clientesPorMes[0];
+    const ultimo = this.clientesPorMes[this.clientesPorMes.length - 1];
+    const base = AREA_H - AREA_PAD;
+    this.areaRellenoComercial = `${this.areaLineaComercial} L ${ultimo.x.toFixed(1)},${base} L ${primero.x.toFixed(1)},${base} Z`;
+  }
+
+  etiquetaMes(mesISO: string): string {
+    const [anio, mes] = mesISO.split('-');
+    return `${NOMBRES_MES[Number(mes) - 1]} ${anio.slice(2)}`;
   }
 
   private antiguedadPromedio(empleados: Empleado[]): string {

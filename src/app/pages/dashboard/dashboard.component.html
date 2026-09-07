@@ -173,5 +173,105 @@
       </div>
     </div>
 
+        <!-- ============ COMERCIAL ============ -->
+    <ng-container *ngIf="puedeVerComercial">
+      <div class="page-header" style="margin-top: 12px;">
+        <div>
+          <span class="page-eyebrow">Comercial</span>
+          <h2 class="card-block-title" style="font-size: 1.15rem; margin: 0;">Resumen de Ventas y Clientes</h2>
+        </div>
+      </div>
+
+      <!-- Indicadores de Comercial -->
+      <div class="kpi-grid">
+        <div class="tz-card kpi-card" *ngFor="let k of kpisComercial">
+          <div class="kpi-icon" [class.accent]="k.acento"><i class="bi" [ngClass]="k.icon"></i></div>
+          <div>
+            <div class="kpi-value">{{ k.value }}</div>
+            <div class="kpi-label">{{ k.label }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clientes contactados por mes + Clientes por estado -->
+      <div class="chart-grid">
+        <div class="tz-card tz-card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="card-block-title">Clientes contactados por mes</h3>
+            <a routerLink="/comercial/clientes" class="see-all">Ver clientes</a>
+          </div>
+
+          <div *ngIf="clientesPorMes.length === 0" class="chart-empty">Sin interacciones registradas.</div>
+
+          <svg *ngIf="clientesPorMes.length > 0" class="chart-svg"
+               [attr.viewBox]="'0 0 ' + areaAncho + ' ' + areaAlto" preserveAspectRatio="none"
+               role="img" aria-label="Clientes contactados por mes">
+            <defs>
+              <linearGradient id="gradAreaComercial" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2FAE6E" stop-opacity=".28"></stop>
+                <stop offset="100%" stop-color="#2FAE6E" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+
+            <path [attr.d]="areaRellenoComercial" fill="url(#gradAreaComercial)"></path>
+            <path [attr.d]="areaLineaComercial" fill="none" stroke="#2FAE6E" stroke-width="2.5"
+                  stroke-linejoin="round" stroke-linecap="round"></path>
+
+            <g *ngFor="let p of clientesPorMes">
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" fill="#fff" stroke="#2FAE6E" stroke-width="2.5"></circle>
+              <title>{{ etiquetaMes(p.mes) }}: {{ p.total }} cliente(s) contactado(s)</title>
+            </g>
+          </svg>
+
+          <div *ngIf="clientesPorMes.length > 0" class="chart-axis">
+            <span *ngFor="let p of clientesPorMes">{{ etiquetaMes(p.mes) }}</span>
+          </div>
+        </div>
+
+        <div class="tz-card tz-card-body">
+          <h3 class="card-block-title mb-3">Clientes por Estado</h3>
+
+          <div *ngIf="clientesPorEstado.length === 0" class="chart-empty">Sin clientes registrados.</div>
+
+          <div class="donut-wrap" *ngIf="clientesPorEstado.length > 0">
+            <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Clientes por estado">
+              <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="none" stroke="var(--tz-gray-200, #E5E9F0)" stroke-width="6"></circle>
+              <circle *ngFor="let s of clientesPorEstado"
+                      cx="21" cy="21" r="15.915" fill="none"
+                      [attr.stroke]="s.color" stroke-width="6"
+                      [attr.stroke-dasharray]="s.dash" [attr.stroke-dashoffset]="s.offset">
+                <title>{{ s.etiqueta }}: {{ s.valor }}</title>
+              </circle>
+            </svg>
+
+            <ul class="chart-legend">
+              <li *ngFor="let s of clientesPorEstado">
+                <span class="dot" [style.background]="s.color"></span>
+                {{ s.etiqueta }} <strong>{{ s.valor }}</strong> <em>({{ s.pct }}%)</em>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clientes por sector -->
+      <div class="tz-card tz-card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="card-block-title">Clientes por Sector</h3>
+          <a routerLink="/comercial/sectores" class="see-all">Ver sectores</a>
+        </div>
+
+        <div *ngIf="clientesPorSector.length === 0" class="chart-empty">Sin datos por sector.</div>
+
+        <ul class="bar-list">
+          <li *ngFor="let b of clientesPorSector">
+            <span class="bar-label" [title]="b.etiqueta">{{ b.etiqueta }}</span>
+            <span class="bar-track"><span class="bar-fill accent" [style.width.%]="b.pct"></span></span>
+            <span class="bar-value">{{ b.valor }}</span>
+          </li>
+        </ul>
+      </div>
+    </ng-container>
+
   </ng-container>
 </div>
