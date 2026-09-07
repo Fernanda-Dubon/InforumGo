@@ -11,10 +11,12 @@ import { PuestosService } from '../../core/puestos.service';
 import { UsuariosService } from '../../core/usuarios.service';
 import { DashboardComercialService } from '../../core/dashboard-comercial.service';
 import { DashboardRrhhExtraService } from '../../core/dashboard-jefe.service';
+import { DashboardEmpleadoService } from '../../core/dashboard-empleado.service';
 import { Empleado, Departamento, Puesto } from '../../core/models/empleado.model';
 import { Usuario } from '../../core/models/usuario.model';
 import { DashboardComercial } from '../../core/models/dashboard-comercial.model';
 import { DashboardRrhhExtra, AusenteHoy, ProximoRegreso } from '../../core/models/dashboard-jefe.model';
+import { DashboardEmpleado, AnuncioResumen, CumpleanosSemana } from '../../core/models/dashboard-empleado.model';
 
 interface Kpi {
   label: string;
@@ -101,6 +103,14 @@ const DASHBOARD_RRHH_EXTRA_VACIO: DashboardRrhhExtra = {
   permisosPorMes: []
 };
 
+const DASHBOARD_EMPLEADO_VACIO: DashboardEmpleado = {
+  saldoVacaciones: null,
+  totalPendientes: 0,
+  ultimosAnuncios: [],
+  cumpleanosSemana: [],
+  proximoFeriado: null
+};
+
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -138,6 +148,14 @@ export class DashboardComponent implements OnInit {
   areaLineaPermisos = '';
   areaRellenoPermisos = '';
 
+  // ---- Mi Espacio (cualquier usuario logueado) ----
+  saldoVacaciones: number | null = null;
+  misPendientes = 0;
+  ultimosAnuncios: AnuncioResumen[] = [];
+  cumpleanosSemana: CumpleanosSemana[] = [];
+  proximoFeriadoNombre = '';
+  proximoFeriadoDias = 0;
+
   // ---- Comercial ----
   kpisComercial: Kpi[] = [];
   clientesPorMes: PuntoMes[] = [];
@@ -149,7 +167,7 @@ export class DashboardComponent implements OnInit {
 
   /** Los bloques de plantilla (los "viejos") solo se muestran a Admin/RRHH. */
   get puedeVerPlantilla(): boolean {
-    return this.auth.tienePermiso('empleados.ver') && this.auth.esAdminORRHH();
+    return this.auth.tienePermiso('empleados.ver') && this.auth.tienePermiso('dashboard.ver_rrhh');
   }
 
   get puedeVerUsuarios(): boolean {
@@ -174,7 +192,8 @@ export class DashboardComponent implements OnInit {
     private puestosService: PuestosService,
     private usuariosService: UsuariosService,
     private dashboardComercialService: DashboardComercialService,
-    private dashboardRrhhExtraService: DashboardRrhhExtraService
+    private dashboardRrhhExtraService: DashboardRrhhExtraService,
+    private dashboardEmpleadoService: DashboardEmpleadoService
   ) {}
 
   ngOnInit(): void {
@@ -188,10 +207,12 @@ export class DashboardComponent implements OnInit {
       puestos: this.puestosService.listar().pipe(catchError(() => of([] as Puesto[]))),
       usuarios: this.usuariosService.listar().pipe(catchError(() => of([] as Usuario[]))),
       comercial: this.dashboardComercialService.obtener().pipe(catchError(() => of(DASHBOARD_COMERCIAL_VACIO))),
-      rrhhExtra: this.dashboardRrhhExtraService.obtener().pipe(catchError(() => of(DASHBOARD_RRHH_EXTRA_VACIO)))
+      rrhhExtra: this.dashboardRrhhExtraService.obtener().pipe(catchError(() => of(DASHBOARD_RRHH_EXTRA_VACIO))),
+      miEspacio: this.dashboardEmpleadoService.obtener().pipe(catchError(() => of(DASHBOARD_EMPLEADO_VACIO)))
     }).subscribe({
-      next: ({ empleados, departamentos, puestos, usuarios, comercial, rrhhExtra }) => {
+      next: ({ empleados, departamentos, puestos, usuarios, comercial, rrhhExtra, miEspacio }) => {
         this.construir(empleados, departamentos, puestos, usuarios);
+        this.construirMiEspacio(miEspacio);
         if (this.puedeVerComercial) this.construirComercial(comercial);
         if (this.puedeVerRrhhExtra) this.construirRrhhExtra(rrhhExtra);
         this.cargando = false;
@@ -254,6 +275,15 @@ export class DashboardComponent implements OnInit {
       .filter(e => !!e.fecha_ingreso)
       .sort((a, b) => b.fecha_ingreso.localeCompare(a.fecha_ingreso))
       .slice(0, 5);
+  }
+
+  private construirMiEspacio(data: DashboardEmpleado): void {
+    this.saldoVacaciones = data.saldoVacaciones;
+    this.misPendientes = data.totalPendientes;
+    this.ultimosAnuncios = data.ultimosAnuncios;
+    this.cumpleanosSemana = data.cumpleanosSemana;
+    this.proximoFeriadoNombre = data.proximoFeriado?.nombre ?? '';
+    this.proximoFeriadoDias = data.proximoFeriado?.dias_faltan ?? 0;
   }
 
   private construirComercial(data: DashboardComercial): void {

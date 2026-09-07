@@ -3,7 +3,6 @@
     <div>
       <span class="page-eyebrow">Panel Principal</span>
       <h1 class="page-title">Hola{{ nombreUsuario ? ', ' + nombreUsuario : '' }}</h1>
-      <p class="page-subtitle">Resumen del estado actual de RRHH y Comercial.</p>
     </div>
   </div>
 
@@ -12,168 +11,235 @@
 
   <ng-container *ngIf="!cargando && !error">
 
-    <!-- Indicadores -->
+    <!-- ============ MI ESPACIO (cualquier usuario logueado) ============ -->
     <div class="kpi-grid">
-      <div class="tz-card kpi-card" *ngFor="let k of kpis">
-        <div class="kpi-icon" [class.accent]="k.acento"><i class="bi" [ngClass]="k.icon"></i></div>
+      <div class="tz-card kpi-card">
+        <div class="kpi-icon accent"><i class="bi bi-airplane"></i></div>
         <div>
-          <div class="kpi-value">{{ k.value }}</div>
-          <div class="kpi-label">{{ k.label }}</div>
-          <div class="kpi-trend" *ngIf="k.detalle">{{ k.detalle }}</div>
+          <div class="kpi-value">{{ saldoVacaciones !== null ? saldoVacaciones : '—' }}</div>
+          <div class="kpi-label">Días de vacaciones disponibles</div>
+        </div>
+      </div>
+      <div class="tz-card kpi-card">
+        <div class="kpi-icon"><i class="bi bi-hourglass-split"></i></div>
+        <div>
+          <div class="kpi-value">{{ misPendientes }}</div>
+          <div class="kpi-label">Mis solicitudes pendientes</div>
+        </div>
+      </div>
+      <div class="tz-card kpi-card" *ngIf="proximoFeriadoNombre">
+        <div class="kpi-icon"><i class="bi bi-flag"></i></div>
+        <div>
+          <div class="kpi-value">{{ proximoFeriadoDias }}</div>
+          <div class="kpi-label">Días para {{ proximoFeriadoNombre }}</div>
         </div>
       </div>
     </div>
 
-    <!-- Contrataciones por año + estado de la plantilla -->
-    <div class="chart-grid" *ngIf="puedeVerPlantilla">
+    <div class="chart-grid">
       <div class="tz-card tz-card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h3 class="card-block-title">Contrataciones por año</h3>
-          <a routerLink="/rrhh/empleados" class="see-all">Ver empleados</a>
+          <h3 class="card-block-title">Últimos Anuncios</h3>
+          <a routerLink="/novedades/anuncios" class="see-all">Ver todos</a>
         </div>
 
-        <div *ngIf="contrataciones.length === 0" class="chart-empty">Sin datos de ingreso registrados.</div>
+        <div *ngIf="ultimosAnuncios.length === 0" class="chart-empty">No hay anuncios recientes.</div>
 
-        <svg *ngIf="contrataciones.length > 0" class="chart-svg"
-             [attr.viewBox]="'0 0 ' + areaAncho + ' ' + areaAlto" preserveAspectRatio="none"
-             role="img" aria-label="Contrataciones por año">
-          <defs>
-            <linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2563EB" stop-opacity=".28"></stop>
-              <stop offset="100%" stop-color="#2563EB" stop-opacity="0"></stop>
-            </linearGradient>
-          </defs>
-
-          <path [attr.d]="areaRelleno" fill="url(#gradArea)"></path>
-          <path [attr.d]="areaLinea" fill="none" stroke="#2563EB" stroke-width="2.5"
-                stroke-linejoin="round" stroke-linecap="round"></path>
-
-          <g *ngFor="let p of contrataciones">
-            <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" fill="#fff" stroke="#2563EB" stroke-width="2.5"></circle>
-            <title>{{ p.anio }}: {{ p.total }} contratación(es)</title>
-          </g>
-        </svg>
-
-        <div *ngIf="contrataciones.length > 0" class="chart-axis">
-          <span *ngFor="let p of contrataciones">{{ p.anio }}</span>
+        <div class="mini-list-item" *ngFor="let a of ultimosAnuncios">
+          <div class="mini-list-titulo">{{ a.titulo }}</div>
+          <p class="mini-list-snippet">{{ a.contenido }}</p>
+          <span class="mini-list-fecha">{{ a.fecha_publicacion | date:'dd/MM/yyyy' }}</span>
         </div>
       </div>
 
       <div class="tz-card tz-card-body">
-        <h3 class="card-block-title mb-3">Estado de los empleados</h3>
+        <h3 class="card-block-title mb-3">Cumpleaños de la Semana</h3>
 
-        <div *ngIf="estadoPlantilla.length === 0" class="chart-empty">Sin empleados registrados.</div>
+        <div *ngIf="cumpleanosSemana.length === 0" class="chart-empty">No hay cumpleaños esta semana.</div>
 
-        <div class="donut-wrap" *ngIf="estadoPlantilla.length > 0">
-          <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Empleados activos e inactivos">
-            <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="none" stroke="var(--tz-gray-200, #E5E9F0)" stroke-width="6"></circle>
-            <circle *ngFor="let s of estadoPlantilla"
-                    cx="21" cy="21" r="15.915" fill="none"
-                    [attr.stroke]="s.color" stroke-width="6"
-                    [attr.stroke-dasharray]="s.dash" [attr.stroke-dashoffset]="s.offset">
-              <title>{{ s.etiqueta }}: {{ s.valor }}</title>
-            </circle>
+        <div class="mini-list-item" *ngFor="let c of cumpleanosSemana">
+          <span class="cumple-item">
+            <i class="bi bi-balloon-fill" aria-hidden="true"></i>
+            {{ c.nombre_completo }}
+            <em>({{ c.fecha_nacimiento | date:'dd/MM' }})</em>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RECURSOS HUMANOS (solo con dashboard.ver_rrhh) ============ -->
+    <ng-container *ngIf="puedeVerPlantilla">
+      <div class="page-header" style="margin-top: 12px;">
+        <div>
+          <span class="page-eyebrow">Recursos Humanos</span>
+          <h2 class="card-block-title" style="font-size: 1.15rem; margin: 0;">Resumen actual de RRHH</h2>
+        </div>
+      </div>
+
+      <!-- Indicadores -->
+      <div class="kpi-grid">
+        <div class="tz-card kpi-card" *ngFor="let k of kpis">
+          <div class="kpi-icon" [class.accent]="k.acento"><i class="bi" [ngClass]="k.icon"></i></div>
+          <div>
+            <div class="kpi-value">{{ k.value }}</div>
+            <div class="kpi-label">{{ k.label }}</div>
+            <div class="kpi-trend" *ngIf="k.detalle">{{ k.detalle }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contrataciones por año + estado de la plantilla -->
+      <div class="chart-grid">
+        <div class="tz-card tz-card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="card-block-title">Contrataciones por año</h3>
+            <a routerLink="/rrhh/empleados" class="see-all">Ver empleados</a>
+          </div>
+
+          <div *ngIf="contrataciones.length === 0" class="chart-empty">Sin datos de ingreso registrados.</div>
+
+          <svg *ngIf="contrataciones.length > 0" class="chart-svg"
+               [attr.viewBox]="'0 0 ' + areaAncho + ' ' + areaAlto" preserveAspectRatio="none"
+               role="img" aria-label="Contrataciones por año">
+            <defs>
+              <linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563EB" stop-opacity=".28"></stop>
+                <stop offset="100%" stop-color="#2563EB" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+
+            <path [attr.d]="areaRelleno" fill="url(#gradArea)"></path>
+            <path [attr.d]="areaLinea" fill="none" stroke="#2563EB" stroke-width="2.5"
+                  stroke-linejoin="round" stroke-linecap="round"></path>
+
+            <g *ngFor="let p of contrataciones">
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" fill="#fff" stroke="#2563EB" stroke-width="2.5"></circle>
+              <title>{{ p.anio }}: {{ p.total }} contratación(es)</title>
+            </g>
           </svg>
 
-          <ul class="chart-legend">
-            <li *ngFor="let s of estadoPlantilla">
-              <span class="dot" [style.background]="s.color"></span>
-              {{ s.etiqueta }} <strong>{{ s.valor }}</strong> <em>({{ s.pct }}%)</em>
+          <div *ngIf="contrataciones.length > 0" class="chart-axis">
+            <span *ngFor="let p of contrataciones">{{ p.anio }}</span>
+          </div>
+        </div>
+
+        <div class="tz-card tz-card-body">
+          <h3 class="card-block-title mb-3">Estado de los empleados</h3>
+
+          <div *ngIf="estadoPlantilla.length === 0" class="chart-empty">Sin empleados registrados.</div>
+
+          <div class="donut-wrap" *ngIf="estadoPlantilla.length > 0">
+            <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Empleados activos e inactivos">
+              <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="none" stroke="var(--tz-gray-200, #E5E9F0)" stroke-width="6"></circle>
+              <circle *ngFor="let s of estadoPlantilla"
+                      cx="21" cy="21" r="15.915" fill="none"
+                      [attr.stroke]="s.color" stroke-width="6"
+                      [attr.stroke-dasharray]="s.dash" [attr.stroke-dashoffset]="s.offset">
+                <title>{{ s.etiqueta }}: {{ s.valor }}</title>
+              </circle>
+            </svg>
+
+            <ul class="chart-legend">
+              <li *ngFor="let s of estadoPlantilla">
+                <span class="dot" [style.background]="s.color"></span>
+                {{ s.etiqueta }} <strong>{{ s.valor }}</strong> <em>({{ s.pct }}%)</em>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distribución por departamento y por puesto -->
+      <div class="chart-grid">
+        <div class="tz-card tz-card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="card-block-title">Colaboradores por departamento</h3>
+            <a routerLink="/rrhh/departamentos" class="see-all">Ver departamentos</a>
+          </div>
+
+          <div *ngIf="porDepartamento.length === 0" class="chart-empty">Sin datos por departamento.</div>
+
+          <ul class="bar-list">
+            <li *ngFor="let b of porDepartamento">
+              <span class="bar-label" [title]="b.etiqueta">{{ b.etiqueta }}</span>
+              <span class="bar-track"><span class="bar-fill" [style.width.%]="b.pct"></span></span>
+              <span class="bar-value">{{ b.valor }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tz-card tz-card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="card-block-title">Puestos con más personal</h3>
+            <a routerLink="/rrhh/puestos" class="see-all">Ver puestos</a>
+          </div>
+
+          <div *ngIf="porPuesto.length === 0" class="chart-empty">Sin datos por puesto.</div>
+
+          <ul class="bar-list">
+            <li *ngFor="let b of porPuesto">
+              <span class="bar-label" [title]="b.etiqueta">{{ b.etiqueta }}</span>
+              <span class="bar-track"><span class="bar-fill accent" [style.width.%]="b.pct"></span></span>
+              <span class="bar-value">{{ b.valor }}</span>
             </li>
           </ul>
         </div>
       </div>
-    </div>
 
-    <!-- Distribución por departamento y por puesto -->
-    <div class="chart-grid" *ngIf="puedeVerPlantilla">
-      <div class="tz-card tz-card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h3 class="card-block-title">Colaboradores por departamento</h3>
-          <a routerLink="/rrhh/departamentos" class="see-all">Ver departamentos</a>
+      <!-- Últimas contrataciones y composición por género -->
+      <div class="chart-grid">
+        <div class="tz-card tz-card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="card-block-title">Últimas contrataciones</h3>
+            <a routerLink="/rrhh/empleados" class="see-all">Ver todo</a>
+          </div>
+
+          <div *ngIf="ultimasContrataciones.length === 0" class="chart-empty">Sin contrataciones registradas.</div>
+
+          <table class="tz-table w-100" *ngIf="ultimasContrataciones.length > 0">
+            <thead>
+              <tr><th>Colaborador</th><th>Puesto</th><th>Departamento</th><th>Ingreso</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of ultimasContrataciones">
+                <td>{{ e.nombre_completo }}</td>
+                <td>{{ e.puesto_nombre }}</td>
+                <td>{{ e.departamento_nombre }}</td>
+                <td>{{ e.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div *ngIf="porDepartamento.length === 0" class="chart-empty">Sin datos por departamento.</div>
+        <div class="tz-card tz-card-body">
+          <h3 class="card-block-title mb-3">Composición por género</h3>
 
-        <ul class="bar-list">
-          <li *ngFor="let b of porDepartamento">
-            <span class="bar-label" [title]="b.etiqueta">{{ b.etiqueta }}</span>
-            <span class="bar-track"><span class="bar-fill" [style.width.%]="b.pct"></span></span>
-            <span class="bar-value">{{ b.valor }}</span>
-          </li>
-        </ul>
-      </div>
+          <div *ngIf="generoPlantilla.length === 0" class="chart-empty">Sin datos de género.</div>
 
-      <div class="tz-card tz-card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h3 class="card-block-title">Puestos con más personal</h3>
-          <a routerLink="/rrhh/puestos" class="see-all">Ver puestos</a>
-        </div>
+          <div class="donut-wrap" *ngIf="generoPlantilla.length > 0">
+            <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Composición por género">
+              <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--tz-gray-200, #E5E9F0)" stroke-width="6"></circle>
+              <circle *ngFor="let s of generoPlantilla"
+                      cx="21" cy="21" r="15.915" fill="none"
+                      [attr.stroke]="s.color" stroke-width="6"
+                      [attr.stroke-dasharray]="s.dash" [attr.stroke-dashoffset]="s.offset">
+                <title>{{ s.etiqueta }}: {{ s.valor }}</title>
+              </circle>
+            </svg>
 
-        <div *ngIf="porPuesto.length === 0" class="chart-empty">Sin datos por puesto.</div>
-
-        <ul class="bar-list">
-          <li *ngFor="let b of porPuesto">
-            <span class="bar-label" [title]="b.etiqueta">{{ b.etiqueta }}</span>
-            <span class="bar-track"><span class="bar-fill accent" [style.width.%]="b.pct"></span></span>
-            <span class="bar-value">{{ b.valor }}</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Últimas contrataciones y composición por género -->
-    <div class="chart-grid" *ngIf="puedeVerPlantilla">
-      <div class="tz-card tz-card-body">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h3 class="card-block-title">Últimas contrataciones</h3>
-          <a routerLink="/rrhh/empleados" class="see-all">Ver todo</a>
-        </div>
-
-        <div *ngIf="ultimasContrataciones.length === 0" class="chart-empty">Sin contrataciones registradas.</div>
-
-        <table class="tz-table w-100" *ngIf="ultimasContrataciones.length > 0">
-          <thead>
-            <tr><th>Colaborador</th><th>Puesto</th><th>Departamento</th><th>Ingreso</th></tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let e of ultimasContrataciones">
-              <td>{{ e.nombre_completo }}</td>
-              <td>{{ e.puesto_nombre }}</td>
-              <td>{{ e.departamento_nombre }}</td>
-              <td>{{ e.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="tz-card tz-card-body">
-        <h3 class="card-block-title mb-3">Composición por género</h3>
-
-        <div *ngIf="generoPlantilla.length === 0" class="chart-empty">Sin datos de género.</div>
-
-        <div class="donut-wrap" *ngIf="generoPlantilla.length > 0">
-          <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Composición por género">
-            <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--tz-gray-200, #E5E9F0)" stroke-width="6"></circle>
-            <circle *ngFor="let s of generoPlantilla"
-                    cx="21" cy="21" r="15.915" fill="none"
-                    [attr.stroke]="s.color" stroke-width="6"
-                    [attr.stroke-dasharray]="s.dash" [attr.stroke-dashoffset]="s.offset">
-              <title>{{ s.etiqueta }}: {{ s.valor }}</title>
-            </circle>
-          </svg>
-
-          <ul class="chart-legend">
-            <li *ngFor="let s of generoPlantilla">
-              <span class="dot" [style.background]="s.color"></span>
-              {{ s.etiqueta }} <strong>{{ s.valor }}</strong> <em>({{ s.pct }}%)</em>
-            </li>
-          </ul>
+            <ul class="chart-legend">
+              <li *ngFor="let s of generoPlantilla">
+                <span class="dot" [style.background]="s.color"></span>
+                {{ s.etiqueta }} <strong>{{ s.valor }}</strong> <em>({{ s.pct }}%)</em>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
+    </ng-container>
+    <!-- ============ FIN RECURSOS HUMANOS ============ -->
 
-        <!-- ============ RRHH EXTRA (Ausencias y Solicitudes) ============ -->
+    <!-- ============ RRHH JEFE (Ausencias y Solicitudes) ============ -->
     <ng-container *ngIf="puedeVerRrhhExtra">
       <div class="page-header" style="margin-top: 12px;">
         <div>
@@ -298,8 +364,9 @@
         </div>
       </div>
     </ng-container>
+    <!-- ============ FIN JEFE ============ -->
 
-        <!-- ============ COMERCIAL ============ -->
+    <!-- ============ COMERCIAL ============ -->
     <ng-container *ngIf="puedeVerComercial">
       <div class="page-header" style="margin-top: 12px;">
         <div>
@@ -381,7 +448,7 @@
       </div>
 
       <!-- Clientes por sector -->
-      <div class="tz-card tz-card-body">
+      <div class="tz-card tz-card-body" style="margin-top: 20px;">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h3 class="card-block-title">Clientes por Sector</h3>
           <a routerLink="/comercial/sectores" class="see-all">Ver sectores</a>
@@ -398,6 +465,7 @@
         </ul>
       </div>
     </ng-container>
+    <!-- ============ FIN COMERCIAL ============ -->
 
   </ng-container>
 </div>
