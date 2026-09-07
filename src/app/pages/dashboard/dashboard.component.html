@@ -60,7 +60,7 @@
       </div>
 
       <div class="tz-card tz-card-body">
-        <h3 class="card-block-title mb-3">Estado de la plantilla</h3>
+        <h3 class="card-block-title mb-3">Estado de los empleados</h3>
 
         <div *ngIf="estadoPlantilla.length === 0" class="chart-empty">Sin empleados registrados.</div>
 
@@ -172,6 +172,132 @@
         </div>
       </div>
     </div>
+
+        <!-- ============ RRHH EXTRA (Ausencias y Solicitudes) ============ -->
+    <ng-container *ngIf="puedeVerRrhhExtra">
+      <div class="page-header" style="margin-top: 12px;">
+        <div>
+          <span class="page-eyebrow">Jefes de área</span>
+          <h2 class="card-block-title" style="font-size: 1.15rem; margin: 0;">Ausencias y Solicitudes</h2>
+        </div>
+      </div>
+
+      <!-- Indicadores -->
+      <div class="kpi-grid">
+        <div class="tz-card kpi-card" *ngFor="let k of kpisRrhhExtra">
+          <div class="kpi-icon" [class.accent]="k.acento"><i class="bi" [ngClass]="k.icon"></i></div>
+          <div>
+            <div class="kpi-value">{{ k.value }}</div>
+            <div class="kpi-label">{{ k.label }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Permisos por mes + Incapacidades por tipo -->
+      <div class="chart-grid">
+        <div class="tz-card tz-card-body">
+          <h3 class="card-block-title mb-3">Solicitudes de Permiso por Mes</h3>
+
+          <div *ngIf="permisosPorMes.length === 0" class="chart-empty">Sin solicitudes registradas.</div>
+
+          <svg *ngIf="permisosPorMes.length > 0" class="chart-svg"
+               [attr.viewBox]="'0 0 ' + areaAncho + ' ' + areaAlto" preserveAspectRatio="none"
+               role="img" aria-label="Solicitudes de permiso por mes">
+            <defs>
+              <linearGradient id="gradAreaPermisos" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E8A93A" stop-opacity=".28"></stop>
+                <stop offset="100%" stop-color="#E8A93A" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+
+            <path [attr.d]="areaRellenoPermisos" fill="url(#gradAreaPermisos)"></path>
+            <path [attr.d]="areaLineaPermisos" fill="none" stroke="#E8A93A" stroke-width="2.5"
+                  stroke-linejoin="round" stroke-linecap="round"></path>
+
+            <g *ngFor="let p of permisosPorMes">
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" fill="#fff" stroke="#E8A93A" stroke-width="2.5"></circle>
+              <title>{{ etiquetaMes(p.mes) }}: {{ p.total }} solicitud(es)</title>
+            </g>
+          </svg>
+
+          <div *ngIf="permisosPorMes.length > 0" class="chart-axis">
+            <span *ngFor="let p of permisosPorMes">{{ etiquetaMes(p.mes) }}</span>
+          </div>
+        </div>
+
+        <div class="tz-card tz-card-body">
+          <h3 class="card-block-title mb-3">Incapacidades por Tipo</h3>
+
+          <div *ngIf="incapacidadesPorTipo.length === 0" class="chart-empty">Sin incapacidades registradas.</div>
+
+          <div class="donut-wrap" *ngIf="incapacidadesPorTipo.length > 0">
+            <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Incapacidades por tipo">
+              <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="none" stroke="var(--tz-gray-200, #E5E9F0)" stroke-width="6"></circle>
+              <circle *ngFor="let s of incapacidadesPorTipo"
+                      cx="21" cy="21" r="15.915" fill="none"
+                      [attr.stroke]="s.color" stroke-width="6"
+                      [attr.stroke-dasharray]="s.dash" [attr.stroke-dashoffset]="s.offset">
+                <title>{{ s.etiqueta }}: {{ s.valor }}</title>
+              </circle>
+            </svg>
+
+            <ul class="chart-legend">
+              <li *ngFor="let s of incapacidadesPorTipo">
+                <span class="dot" [style.background]="s.color"></span>
+                {{ s.etiqueta }} <strong>{{ s.valor }}</strong> <em>({{ s.pct }}%)</em>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ausentes hoy + Próximos regresos -->
+      <div class="chart-grid">
+        <div class="tz-card tz-card-body">
+          <h3 class="card-block-title mb-3">Ausentes Hoy</h3>
+
+          <div *ngIf="ausentesHoy.length === 0" class="chart-empty">No hay ausencias activas hoy.</div>
+
+          <table class="tz-table w-100" *ngIf="ausentesHoy.length > 0">
+            <thead>
+              <tr><th>Colaborador</th><th>Tipo</th><th>Hasta</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of ausentesHoy">
+                <td>{{ a.nombre_completo }}</td>
+                <td>
+                  <span class="badge-tz" [style.background]="colorTipoAusencia(a.tipo) + '20'" [style.color]="colorTipoAusencia(a.tipo)">
+                    {{ a.tipo }}
+                  </span>
+                </td>
+                <td>{{ a.hasta | date:'dd/MM/yyyy' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tz-card tz-card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="card-block-title">Próximos Regresos de Vacaciones</h3>
+            <a routerLink="/rrhh/vacaciones" class="see-all">Ver vacaciones</a>
+          </div>
+
+          <div *ngIf="proximosRegresos.length === 0" class="chart-empty">Sin regresos programados.</div>
+
+          <table class="tz-table w-100" *ngIf="proximosRegresos.length > 0">
+            <thead>
+              <tr><th>Colaborador</th><th>Regresa</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of proximosRegresos">
+                <td>{{ r.nombre_completo }}</td>
+                <td>{{ r.fecha_fin | date:'dd/MM/yyyy' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </ng-container>
 
         <!-- ============ COMERCIAL ============ -->
     <ng-container *ngIf="puedeVerComercial">

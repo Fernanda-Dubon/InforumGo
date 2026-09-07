@@ -10,9 +10,11 @@ import { DepartamentosService } from '../../core/departamentos.service';
 import { PuestosService } from '../../core/puestos.service';
 import { UsuariosService } from '../../core/usuarios.service';
 import { DashboardComercialService } from '../../core/dashboard-comercial.service';
+import { DashboardRrhhExtraService } from '../../core/dashboard-jefe.service';
 import { Empleado, Departamento, Puesto } from '../../core/models/empleado.model';
 import { Usuario } from '../../core/models/usuario.model';
 import { DashboardComercial } from '../../core/models/dashboard-comercial.model';
+import { DashboardRrhhExtra, AusenteHoy, ProximoRegreso } from '../../core/models/dashboard-jefe.model';
 
 interface Kpi {
   label: string;
@@ -47,7 +49,8 @@ interface PuntoAnio {
   y: number;
 }
 
-/** Punto del area de clientes contactados por mes (Comercial). */
+/** Punto del area de clientes contactados por mes (Comercial), o de
+ *  permisos por mes (RRHH extra) — misma forma, distinto origen de datos. */
 interface PuntoMes {
   mes: string;
   total: number;
@@ -66,6 +69,18 @@ const COLORES_ESTADO_CLIENTE: Record<string, string> = {
   'No Interesado': '#E15B5B'
 };
 
+const COLORES_TIPO_INCAPACIDAD: Record<string, string> = {
+  'Enfermedad': '#2563EB',
+  'Accidente laboral': '#E15B5B',
+  'Accidente externo': '#F5B92E'
+};
+
+const COLORES_TIPO_AUSENCIA: Record<string, string> = {
+  'Permiso': '#2563EB',
+  'Incapacidad': '#E15B5B',
+  'Vacaciones': '#2FAE6E'
+};
+
 const NOMBRES_MES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
 // Lienzo del grafico de area: coordenadas del viewBox del SVG.
@@ -76,6 +91,14 @@ const AREA_PAD = 26;
 const DASHBOARD_COMERCIAL_VACIO: DashboardComercial = {
   tarjetas: { empresasContactadas: 0, llamadasRealizadas: 0, reunionesAgendadas: 0, clientesInteresados: 0 },
   graficos: { porMes: [], porEstado: [], porSector: [] }
+};
+
+const DASHBOARD_RRHH_EXTRA_VACIO: DashboardRrhhExtra = {
+  ausentesHoy: [],
+  totalPendientes: 0,
+  incapacidadesPorTipo: [],
+  proximosRegresos: [],
+  permisosPorMes: []
 };
 
 @Component({
@@ -91,7 +114,7 @@ export class DashboardComponent implements OnInit {
 
   nombreUsuario = '';
 
-  // ---- RRHH ----
+  // ---- RRHH (bloques originales, solo Admin/RRHH) ----
   kpis: Kpi[] = [];
   porDepartamento: Barra[] = [];
   porPuesto: Barra[] = [];
@@ -105,6 +128,16 @@ export class DashboardComponent implements OnInit {
   areaAlto = AREA_H;
   areaAncho = AREA_W;
 
+  // ---- RRHH extra (Admin/RRHH ven todo, Jefe de área ve solo su equipo) ----
+  kpisRrhhExtra: Kpi[] = [];
+  ausentesHoy: AusenteHoy[] = [];
+  proximosRegresos: ProximoRegreso[] = [];
+  incapacidadesPorTipo: Segmento[] = [];
+  permisosPorMes: PuntoMes[] = [];
+
+  areaLineaPermisos = '';
+  areaRellenoPermisos = '';
+
   // ---- Comercial ----
   kpisComercial: Kpi[] = [];
   clientesPorMes: PuntoMes[] = [];
@@ -114,16 +147,22 @@ export class DashboardComponent implements OnInit {
   areaLineaComercial = '';
   areaRellenoComercial = '';
 
-  /** Los bloques de plantilla solo se muestran a quien puede ver empleados. */
+  /** Los bloques de plantilla (los "viejos") solo se muestran a Admin/RRHH. */
   get puedeVerPlantilla(): boolean {
-    return this.auth.tienePermiso('empleados.ver');
+    return this.auth.tienePermiso('empleados.ver') && this.auth.esAdminORRHH();
   }
 
   get puedeVerUsuarios(): boolean {
     return this.auth.tienePermiso('usuarios.ver');
   }
 
-  /** El bloque de Comercial solo se muestra a quien tiene ese permiso. */
+  /** Los 5 widgets nuevos: Admin/RRHH ven toda la empresa, Jefe de área ve
+   *  solo su departamento — el backend decide el alcance, aquí solo se
+   *  revisa si tiene cualquiera de los 2 permisos. */
+  get puedeVerRrhhExtra(): boolean {
+    return this.auth.tienePermiso('dashboard.ver_rrhh') || this.auth.tienePermiso('dashboard.ver_rrhh_jefe');
+  }
+
   get puedeVerComercial(): boolean {
     return this.auth.tienePermiso('dashboard.ver_comercial');
   }
@@ -134,7 +173,8 @@ export class DashboardComponent implements OnInit {
     private departamentosService: DepartamentosService,
     private puestosService: PuestosService,
     private usuariosService: UsuariosService,
-    private dashboardComercialService: DashboardComercialService
+    private dashboardComercialService: DashboardComercialService,
+    private dashboardRrhhExtraService: DashboardRrhhExtraService
   ) {}
 
   ngOnInit(): void {
@@ -147,11 +187,13 @@ export class DashboardComponent implements OnInit {
       departamentos: this.departamentosService.listar().pipe(catchError(() => of([] as Departamento[]))),
       puestos: this.puestosService.listar().pipe(catchError(() => of([] as Puesto[]))),
       usuarios: this.usuariosService.listar().pipe(catchError(() => of([] as Usuario[]))),
-      comercial: this.dashboardComercialService.obtener().pipe(catchError(() => of(DASHBOARD_COMERCIAL_VACIO)))
+      comercial: this.dashboardComercialService.obtener().pipe(catchError(() => of(DASHBOARD_COMERCIAL_VACIO))),
+      rrhhExtra: this.dashboardRrhhExtraService.obtener().pipe(catchError(() => of(DASHBOARD_RRHH_EXTRA_VACIO)))
     }).subscribe({
-      next: ({ empleados, departamentos, puestos, usuarios, comercial }) => {
+      next: ({ empleados, departamentos, puestos, usuarios, comercial, rrhhExtra }) => {
         this.construir(empleados, departamentos, puestos, usuarios);
         if (this.puedeVerComercial) this.construirComercial(comercial);
+        if (this.puedeVerRrhhExtra) this.construirRrhhExtra(rrhhExtra);
         this.cargando = false;
       },
       error: () => {
@@ -237,6 +279,27 @@ export class DashboardComponent implements OnInit {
     this.calcularClientesPorMes(data.graficos.porMes);
   }
 
+  private construirRrhhExtra(data: DashboardRrhhExtra): void {
+    this.ausentesHoy = data.ausentesHoy;
+    this.proximosRegresos = data.proximosRegresos;
+
+    this.kpisRrhhExtra = [
+      { label: 'Ausentes hoy', value: String(data.ausentesHoy.length), icon: 'bi-person-dash', acento: true },
+      { label: 'Solicitudes pendientes de aprobar', value: String(data.totalPendientes), icon: 'bi-hourglass-split' }
+    ];
+
+    this.incapacidadesPorTipo = this.aSegmentos(
+      data.incapacidadesPorTipo.map(i => ({ etiqueta: i.tipo, valor: i.total })),
+      data.incapacidadesPorTipo.map(i => COLORES_TIPO_INCAPACIDAD[i.tipo] ?? '#8A94A6')
+    );
+
+    this.calcularPermisosPorMes(data.permisosPorMes);
+  }
+
+  colorTipoAusencia(tipo: string): string {
+    return COLORES_TIPO_AUSENCIA[tipo] ?? '#8A94A6';
+  }
+
   /** Cuenta cuantos empleados hay por clave y los ordena de mayor a menor. */
   private agrupar(empleados: Empleado[], clave: (e: Empleado) => string): Barra[] {
     const conteo = new Map<string, number>();
@@ -317,9 +380,10 @@ export class DashboardComponent implements OnInit {
     this.areaRelleno = `${this.areaLinea} L ${ultimo.x.toFixed(1)},${base} L ${primero.x.toFixed(1)},${base} Z`;
   }
 
-  /** Misma técnica que calcularContrataciones, pero con los últimos 6 meses
-   *  calendario (rellenando con 0 los meses sin ninguna interacción). */
-  private calcularClientesPorMes(datos: { mes: string; total: number }[]): void {
+  /** Genera los últimos 6 meses calendario (rellenando con 0 los que no
+   *  tengan datos) y calcula las coordenadas del área — misma técnica que
+   *  calcularContrataciones, reutilizada para 2 gráficos distintos. */
+  private calcularSerieMensual(datos: { mes: string; total: number }[]): PuntoMes[] {
     const mapa = new Map(datos.map(d => [d.mes, d.total]));
 
     const serie: { mes: string; total: number }[] = [];
@@ -335,20 +399,40 @@ export class DashboardComponent implements OnInit {
     const maximo = Math.max(1, ...serie.map(s => s.total));
     const paso = serie.length > 1 ? (AREA_W - AREA_PAD * 2) / (serie.length - 1) : 0;
 
-    this.clientesPorMes = serie.map((s, i) => ({
+    return serie.map((s, i) => ({
       mes: s.mes,
       total: s.total,
       x: AREA_PAD + paso * i,
       y: AREA_H - AREA_PAD - ((s.total / maximo) * (AREA_H - AREA_PAD * 2))
     }));
+  }
 
-    const puntos = this.clientesPorMes.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`);
-    this.areaLineaComercial = `M ${puntos.join(' L ')}`;
+  private trazarArea(puntos: PuntoMes[]): { linea: string; relleno: string } {
+    if (puntos.length === 0) return { linea: '', relleno: '' };
 
-    const primero = this.clientesPorMes[0];
-    const ultimo = this.clientesPorMes[this.clientesPorMes.length - 1];
+    const trazos = puntos.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+    const linea = `M ${trazos.join(' L ')}`;
+
+    const primero = puntos[0];
+    const ultimo = puntos[puntos.length - 1];
     const base = AREA_H - AREA_PAD;
-    this.areaRellenoComercial = `${this.areaLineaComercial} L ${ultimo.x.toFixed(1)},${base} L ${primero.x.toFixed(1)},${base} Z`;
+    const relleno = `${linea} L ${ultimo.x.toFixed(1)},${base} L ${primero.x.toFixed(1)},${base} Z`;
+
+    return { linea, relleno };
+  }
+
+  private calcularClientesPorMes(datos: { mes: string; total: number }[]): void {
+    this.clientesPorMes = this.calcularSerieMensual(datos);
+    const { linea, relleno } = this.trazarArea(this.clientesPorMes);
+    this.areaLineaComercial = linea;
+    this.areaRellenoComercial = relleno;
+  }
+
+  private calcularPermisosPorMes(datos: { mes: string; total: number }[]): void {
+    this.permisosPorMes = this.calcularSerieMensual(datos);
+    const { linea, relleno } = this.trazarArea(this.permisosPorMes);
+    this.areaLineaPermisos = linea;
+    this.areaRellenoPermisos = relleno;
   }
 
   etiquetaMes(mesISO: string): string {
