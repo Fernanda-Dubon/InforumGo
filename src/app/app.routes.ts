@@ -9,8 +9,6 @@ import { PermisosComponent } from './pages/rrhh/permisos/permisos.component';
 import { IncapacidadesComponent } from './pages/rrhh/incapacidades/incapacidades.component';
 import { VacacionesComponent } from './pages/rrhh/vacaciones/vacaciones.component';
 import { ClientesComponent } from './pages/comercial/clientes/clientes.component';
-import { OrigenCanalComponent } from './pages/comercial/origen-canal/origen-canal.component';
-import { MensajeriaComponent } from './pages/comercial/mensajeria/mensajeria.component';
 import { AnunciosComponent } from './pages/novedades/anuncios/anuncios.component';
 import { CalendarioAusenciasComponent } from './pages/novedades/calendario-ausencias/calendario-ausencias.component';
 import { UsuariosComponent } from './pages/configuracion/usuarios/usuarios.component';
@@ -41,6 +39,10 @@ import { DiasCompensatoriosComponent } from './pages/rrhh/dias-compensatorios/di
 import { SectoresComponent } from './pages/comercial/sectores/sectores.component';
 import { AgendaSeguimientosComponent } from './pages/comercial/agenda-seguimientos/agenda-seguimientos.component';
 import { ConfiguracionComercialComponent } from './pages/comercial/configuracion-comercial/configuracion-comercial.component';
+import { PlantillasComponent } from './pages/comercial/plantillas/plantillas.component';
+import { PlantillaFormComponent } from './pages/comercial/plantillas/plantilla-form/plantilla-form.component';
+import { EnviosComponent } from './pages/comercial/envios/envios.component';
+import { EnvioNuevoComponent } from './pages/comercial/envios/envio-nuevo/envio-nuevo.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -67,8 +69,6 @@ export const routes: Routes = [
       { path: 'comercial/clientes/nuevo', component: ClienteFormComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.crear' } },
       { path: 'comercial/clientes/:id', component: ClienteDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.ver' } },
       { path: 'comercial/clientes/:id/editar', component: ClienteFormComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.editar' } },
-      { path: 'comercial/origen-canal', component: OrigenCanalComponent, canActivate: [permisoGuard], data: { permiso: 'canal_msj.ver' } },
-      { path: 'comercial/mensajeria', component: MensajeriaComponent, canActivate: [permisoGuard], data: { permiso: 'mensajes.ver' } },
       { path: 'comercial/sectores', component: SectoresComponent, canActivate: [permisoGuard], data: { permiso: 'sectores.ver' } },
       { path: 'comercial/agenda', component: AgendaSeguimientosComponent, canActivate: [permisoGuard], data: { permiso: 'seguimientos.ver' } },
       { path: 'comercial/configuracion', component: ConfiguracionComercialComponent, canActivate: [permisoGuard], data: { permiso: 'configuracion_comercial.editar' } },
@@ -118,7 +118,13 @@ export const routes: Routes = [
       { path: 'configuracion/feriados', component: FeriadosComponent, canActivate: [permisoGuard], data: { permiso: 'roles.ver' } },
       
       { path: 'perfil', component: PerfilComponent },
-      
+
+      { path: 'comercial/plantillas', component: PlantillasComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.ver' } },
+      { path: 'comercial/plantillas/nueva', component: PlantillaFormComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.crear' } },
+      { path: 'comercial/plantillas/:id/editar', component: PlantillaFormComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.editar' } },
+      { path: 'comercial/envios', component: EnviosComponent, canActivate: [permisoGuard], data: { permiso: 'envios.ver' } },
+      { path: 'comercial/envios/nuevo', component: EnvioNuevoComponent, canActivate: [permisoGuard], data: { permiso: 'envios.crear' } },
+            
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

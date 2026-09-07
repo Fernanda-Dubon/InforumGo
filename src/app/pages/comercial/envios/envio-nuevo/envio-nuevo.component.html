@@ -1,0 +1,88 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Nuevo Envío de Correo</h1>
+      <p class="page-subtitle">Elige una plantilla y los clientes que la recibirán.</p>
+    </div>
+  </div>
+
+  <div class="tz-card tz-card-body mb-4">
+    <div class="mb-3">
+      <label class="form-label" for="envio-plantilla">Plantilla</label>
+      <select id="envio-plantilla" class="form-select" [(ngModel)]="plantillaId" name="plantilla" (ngModelChange)="onCambiarPlantilla()">
+        <option [ngValue]="null" disabled>Selecciona una plantilla</option>
+        <option *ngFor="let p of plantillas" [ngValue]="p.id">{{ p.nombre }}</option>
+      </select>
+      <small class="text-muted">Solo se muestran las plantillas activas.</small>
+    </div>
+  </div>
+
+  <div class="tz-card tz-card-body mb-4" *ngIf="plantillaId">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <span class="page-eyebrow d-block">
+        Destinatarios ({{ seleccionados.size }} seleccionados de {{ totalDisponibles }} disponibles)
+      </span>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn-tz-ghost btn-sm" (click)="seleccionarTodosDisponibles()">Seleccionar todos los disponibles</button>
+        <button type="button" class="btn-tz-ghost btn-sm" (click)="limpiarSeleccion()">Limpiar selección</button>
+      </div>
+    </div>
+
+    <div class="alert alert-warning" *ngIf="totalYaRecibieron > 0">
+      <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+      {{ totalYaRecibieron }} cliente(s) ya recibieron esta plantilla antes — aparecen en gris y no se pueden elegir, para evitar mandarles el mismo correo dos veces.
+    </div>
+
+    <div *ngIf="cargandoDestinatarios" class="text-center text-muted py-3">Cargando clientes...</div>
+
+    <div class="destinatario-lista" *ngIf="!cargandoDestinatarios">
+      <label
+        class="destinatario-item"
+        *ngFor="let d of destinatarios"
+        [class.deshabilitado]="!puedeSeleccionar(d)"
+        [class.seleccionado]="seleccionados.has(d.id)">
+        <input
+          type="checkbox"
+          [checked]="seleccionados.has(d.id)"
+          [disabled]="!puedeSeleccionar(d)"
+          (change)="alternarSeleccion(d)">
+        <div class="destinatario-info">
+          <strong>{{ d.nombreEmpresa }}</strong>
+          <span class="text-muted">{{ d.correo || 'Sin correo registrado' }}</span>
+        </div>
+        <span class="badge-tz neutral" *ngIf="d.yaRecibio">Ya recibió esta plantilla</span>
+      </label>
+    </div>
+
+    <div class="mt-3">
+      <label class="destinatario-forzar">
+        <input type="checkbox" [(ngModel)]="forzarDuplicados" name="forzar">
+        Permitir reenviar a clientes que ya recibieron esta plantilla (no recomendado)
+      </label>
+    </div>
+  </div>
+
+  <div class="tz-card tz-card-body" *ngIf="plantillaId">
+    <div class="mb-3">
+      <label class="destinatario-forzar">
+        <input type="checkbox" [(ngModel)]="programarEnvio" name="programar">
+        Programar para más tarde (si no marcas esto, se envía de inmediato)
+      </label>
+    </div>
+
+    <div class="mb-3" *ngIf="programarEnvio">
+      <label class="form-label" for="envio-fecha">Fecha y hora de envío</label>
+      <input type="datetime-local" class="form-control" id="envio-fecha" [min]="hoy" [(ngModel)]="fechaProgramada" name="fecha">
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+    <div class="d-flex gap-2">
+      <button type="button" class="btn-tz-primary" [disabled]="guardando" (click)="enviar()">
+        {{ guardando ? 'Guardando...' : (programarEnvio ? 'Programar Envío' : 'Enviar Ahora') }}
+      </button>
+      <a routerLink="/comercial/envios" class="btn-tz-ghost">Cancelar</a>
+    </div>
+  </div>
+</div>

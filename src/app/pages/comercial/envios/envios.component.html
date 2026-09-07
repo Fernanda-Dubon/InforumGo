@@ -1,0 +1,48 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Envíos de Correo</h1>
+      <p class="page-subtitle">Historial de campañas enviadas y programadas.</p>
+    </div>
+    <a *ngIf="puedeCrear" routerLink="/comercial/envios/nuevo" class="btn-tz-accent">
+      <i class="bi bi-send"></i> Nuevo Envío
+    </a>
+  </div>
+
+  <div class="tz-card tz-card-body">
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
+      <thead>
+        <tr>
+          <th>Plantilla</th>
+          <th>Estado</th>
+          <th>Destinatarios</th>
+          <th>Enviados</th>
+          <th>Fallidos</th>
+          <th>Programado para</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of envios">
+          <td class="card-titulo">{{ e.plantilla_nombre }}</td>
+          <td data-label="Estado">
+            <span class="badge-tz" [ngClass]="badgeClaseEstado(e.estado)">{{ e.estado }}</span>
+          </td>
+          <td data-label="Destinatarios">{{ e.total_destinatarios }}</td>
+          <td data-label="Enviados">{{ e.total_enviados }}</td>
+          <td data-label="Fallidos">{{ e.total_fallidos }}</td>
+          <td data-label="Programado para">{{ e.programado_para ? (e.programado_para | date:'dd/MM/yyyy, HH:mm') : 'Inmediato' }}</td>
+          <td class="col-actions">
+            <button *ngIf="puedeCrear && e.estado === 'Programado'" class="icon-btn icon-btn-eliminar" title="Cancelar" aria-label="Cancelar" (click)="cancelar(e)">
+              <i class="bi bi-x-circle" aria-hidden="true"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

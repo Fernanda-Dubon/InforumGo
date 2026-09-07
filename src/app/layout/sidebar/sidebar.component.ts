@@ -37,8 +37,8 @@ export class SidebarComponent implements OnInit {
         { label: 'Sectores', path: '/comercial/sectores', icon: 'bi-tags', permiso: 'sectores.ver' },
         { label: 'Agenda de Seguimientos', path: '/comercial/agenda', icon: 'bi-calendar-check', permiso: 'seguimientos.ver' },
         { label: 'Configuración Comercial', path: '/comercial/configuracion', icon: 'bi-gear', permiso: 'configuracion_comercial.editar' },
-        { label: 'Origen', path: '/comercial/origen-canal', icon: 'bi-signpost-split', permiso: 'canal_msj.ver' },
-        { label: 'Mensajería', path: '/comercial/mensajeria', icon: 'bi-chat-dots', permiso: 'mensajes.ver' },
+        { label: 'Plantillas de Correo', path: '/comercial/plantillas', icon: 'bi-file-earmark-text', permiso: 'plantillas.ver' },
+        { label: 'Envíos de Correo', path: '/comercial/envios', icon: 'bi-send', permiso: 'envios.ver' },
       ]
     },
     {

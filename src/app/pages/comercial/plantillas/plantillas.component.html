@@ -1,0 +1,54 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Plantillas de Correo</h1>
+      <p class="page-subtitle">Cada plantilla representa un motivo de envío único.</p>
+    </div>
+    <a *ngIf="puedeCrear" routerLink="/comercial/plantillas/nueva" class="btn-tz-accent">
+      <i class="bi bi-plus-lg"></i> Nueva Plantilla
+    </a>
+  </div>
+
+  <div class="tz-card tz-card-body">
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+    <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
+           class="tz-table table w-100">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Asunto</th>
+          <th>Estado</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of plantillas">
+          <td class="card-titulo">{{ p.nombre }}</td>
+          <td data-label="Asunto">{{ p.asunto }}</td>
+          <td data-label="Estado">
+            <span class="badge-tz" [ngClass]="p.activa ? 'success' : 'neutral'">
+              {{ p.activa ? 'Activa' : 'Inactiva' }}
+            </span>
+          </td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <a *ngIf="puedeEditar" [routerLink]="['/comercial/plantillas', p.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
+              </a>
+              <button *ngIf="puedeEditar" class="icon-btn" (click)="alternarEstado(p)"
+                      [title]="p.activa ? 'Desactivar' : 'Activar'"
+                      [attr.aria-label]="p.activa ? 'Desactivar' : 'Activar'">
+                <i class="bi" [ngClass]="p.activa ? 'bi-toggle-on' : 'bi-toggle-off'" aria-hidden="true"></i>
+              </button>
+              <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(p)">
+                <i class="bi bi-trash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

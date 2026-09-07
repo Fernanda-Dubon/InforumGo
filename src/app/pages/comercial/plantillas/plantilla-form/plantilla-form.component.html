@@ -1,0 +1,41 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">{{ esEdicion ? 'Editar Plantilla' : 'Nueva Plantilla' }}</h1>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+
+  <form *ngIf="!cargando" (ngSubmit)="guardar()" class="tz-card tz-card-body">
+    <div class="mb-3">
+      <label class="form-label" for="plantilla-nombre">Nombre de la plantilla</label>
+      <input id="plantilla-nombre" type="text" class="form-control" placeholder="Ej: Bienvenida, Cotización de fin de año" [(ngModel)]="nombre" name="nombre" required>
+      <small class="text-muted">Este nombre identifica el "motivo" del envío — es lo que evita mandarle el mismo correo dos veces a un cliente.</small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="plantilla-asunto">Asunto del correo</label>
+      <input id="plantilla-asunto" type="text" class="form-control" placeholder="Ej: ¡Bienvenido a InforumGo!" [(ngModel)]="asunto" name="asunto" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="plantilla-cuerpo">Cuerpo del correo</label>
+      <textarea id="plantilla-cuerpo" class="form-control" rows="10" placeholder="Escribe el mensaje..." [(ngModel)]="cuerpo" name="cuerpo" required></textarea>
+      <small class="text-muted">
+        Puedes usar <code>{{ '{{nombre_empresa}}' }}</code> y <code>{{ '{{nombre_contacto}}' }}</code> dentro del texto —
+        se reemplazan automáticamente por los datos de cada cliente al enviarse. Ejemplo: "Hola {{ '{{nombre_contacto}}' }}, en {{ '{{nombre_empresa}}' }}..."
+      </small>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (esEdicion ? 'Guardar Cambios' : 'Crear Plantilla') }}
+      </button>
+      <a routerLink="/comercial/plantillas" class="btn-tz-ghost">Cancelar</a>
+    </div>
+  </form>
+</div>
