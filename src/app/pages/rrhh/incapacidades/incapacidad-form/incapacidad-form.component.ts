@@ -19,7 +19,7 @@ const TAMANO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, debe coincidir con el límite
 export class IncapacidadFormComponent implements OnInit {
   perfil: PerfilEmpleado | null = null;
 
-  tiposIncapacidad: TipoIncapacidad[] = ['Enfermedad', 'Accidente laboral', 'Accidente externo'];
+  tiposIncapacidad: TipoIncapacidad[] = ['Enfermedad', 'Accidente laboral', 'Accidente externo', 'Maternidad'];
 
   tipoIncapacidad: TipoIncapacidad | '' = '';
   numeroIncapacidad = '';

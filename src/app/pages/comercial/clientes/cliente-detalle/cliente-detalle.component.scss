@@ -132,7 +132,16 @@
 }
 
 @media (max-width: 900px) {
-  .detalle-grid { grid-template-columns: 1fr; }
+  .detalle-grid { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+@media (max-width: 767px) {
+  .historial-fecha {
+    margin-left: 0;
+    width: 100%;
+  }
 }
 
 .seguimiento-mini {

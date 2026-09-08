@@ -23,7 +23,7 @@
     <div *ngIf="cargando || !mostrarTabla" class="text-center text-muted py-4">Cargando empleados...</div>
 
     <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
-           class="tz-table table w-100 ancho-manual">
+           class="tz-table table w-100 ancho-manual-empleado">
       <thead>
         <tr>
           <th>Nombre</th>

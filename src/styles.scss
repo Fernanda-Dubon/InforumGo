@@ -104,9 +104,9 @@ a { text-decoration: none; }
 .tz-card-body { padding: 22px; }
 
 .btn-tz-primary {
-  background: var(--tz-blue-700);
+  background: var(--tz-yellow-500);
   border: none;
-  color: var(--tz-white);
+  color: var(--tz-gray-900);
   font-weight: 600;
   border-radius: var(--tz-radius-sm);
   padding: .55rem 1.1rem;
@@ -133,7 +133,11 @@ a { text-decoration: none; }
   padding: .55rem 1.1rem;
   font-weight: 600;
 }
-.btn-tz-ghost:hover { background: var(--tz-gray-100); }
+.btn-tz-ghost:hover { 
+  color:#FFFFFF;
+  background: #1F2937;
+  
+}
 
 .btn-volver{
   background: var( --tz-gray-700);
@@ -174,14 +178,22 @@ a { text-decoration: none; }
 
 // Solo las tablas que además tengan la clase "ancho-manual" en su <table>
 // usan anchos fijos definidos a mano (ver el ejemplo de Empleados abajo).
-.tz-table.ancho-manual {
+.tz-table.tz-table.ancho-manual-empleado {
   table-layout: fixed !important;
 }
 
-.tz-table.ancho-manual colgroup col:first-child {
-  width: 22% !important;
+.tz-table.ancho-manual-empleado colgroup col:first-child {
+  width: 30% !important;
 }
 
+//Clientes
+.tz-table.tz-table.ancho-manual-cliente {
+  table-layout: fixed !important;
+}
+
+.tz-table.ancho-manual-cliente colgroup col:first-child {
+  width: 15% !important;
+}
 .badge-tz {
   font-weight: 600;
   font-size: .74rem;
@@ -224,6 +236,7 @@ a { text-decoration: none; }
   padding: .6rem .8rem;
 }
 .form-control:focus, .form-select:focus {
+  background:rgba(37, 99, 235, .12) ;
   border-color: var(--tz-blue-600);
   box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .12);
 }
@@ -378,9 +391,25 @@ textarea:focus-visible,
 
 //Vista de targeta
 @media (max-width: 767px) {
+  .dt-container {
+    width: 100% !important;
+  }
+
   table.tz-table {
+    display: block;
     border: none;
     width: 100% !important;
+
+    // En móvil, el ancho manual del 22% de escritorio (ver .ancho-manual)
+    // ya no aplica — todas las tablas usan tarjetas de ancho completo por igual.
+    &.ancho-manual-cliente,
+    &.ancho-manual-empleado {
+      table-layout: auto !important;
+    }
+    &.ancho-manual-cliente colgroup col,
+    &.ancho-manual-empleado colgroup col {
+      width: auto !important;
+    }
 
     thead {
       display: none; // los encabezados de columna ya no hacen falta

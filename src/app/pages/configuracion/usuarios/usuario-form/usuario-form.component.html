@@ -61,7 +61,7 @@
     <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
 
     <div class="d-flex gap-2">
-      <button type="submit" class="btn-tz-accent" [disabled]="guardando">
+      <button type="submit" class="btn-tz-primary btn-tz-primary:host " [disabled]="guardando">
         {{ guardando ? 'Guardando...' : 'Guardar Usuario' }}
       </button>
       <a routerLink="/configuracion/usuarios" class="btn-tz-ghost">Cancelar</a>
