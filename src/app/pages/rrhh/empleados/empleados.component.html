@@ -23,40 +23,30 @@
     <div *ngIf="cargando || !mostrarTabla" class="text-center text-muted py-4">Cargando empleados...</div>
 
     <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
-           class="tz-table table w-100">
+           class="tz-table table w-100 ancho-manual">
       <thead>
         <tr>
-          <th>Empleado</th>
+          <th>Nombre</th>
           <th>Correo</th>
+          <th>Puesto</th>
           <th>Fecha de Ingreso</th>
           <th class="col-actions">Acciones</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let emp of (vistaActual === 'activos' ? empleadosActivos : empleadosInactivos)">
-          <td class="card-titulo" [attr.data-order]="emp.nombre_completo">
-            <div class="empleado-cell">
-              <div class="empleado-nombre">{{ emp.nombre_completo }}</div>
-              <div class="empleado-meta">
-                <span>Código: <strong>{{ emp.codigo }}</strong></span>
-                <span>Identidad: <strong>{{ emp.identidad }}</strong></span>
-              </div>
-              <div class="empleado-meta">
-                <span>Puesto: <strong>{{ emp.puesto_nombre }}</strong></span>
-                <span>Departamento: <strong>{{ emp.departamento_nombre }}</strong></span>
-              </div>
-            </div>
-          </td>
-          <td data-label ="Correo">{{ emp.correo || '—' }}</td>
-          <td data-label ="Fecha de ingreso" [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
+          <td class="card-titulo">{{ emp.nombre_completo }}</td>
+          <td data-label="Correo">{{ emp.correo || '—' }}</td>
+          <td data-label="Puesto">{{emp.puesto_nombre}}</td>
+          <td data-label="Fecha de Ingreso" [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a [routerLink]="['/rrhh/empleados', emp.id]" class="icon-btn"><i class="bi bi-eye"></i></a>
-              <a [routerLink]="['/rrhh/empleados', emp.id, 'editar']" class="icon-btn"><i class="bi bi-pencil"></i></a>
+              <a [routerLink]="['/rrhh/empleados', emp.id]" class="icon-btn" title="Ver" aria-label="Ver"><i class="bi bi-eye" aria-hidden="true"></i></a>
+              <a [routerLink]="['/rrhh/empleados', emp.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar"><i class="bi bi-pencil" aria-hidden="true"></i></a>
               <button class="icon-btn" title="Eliminar" aria-label="Eliminar" (click)="eliminar(emp)"><i class="bi bi-trash" aria-hidden="true"></i></button>
             </div>
           </td>
-        </tr>
+         </tr>
       </tbody>
     </table>
   </div>

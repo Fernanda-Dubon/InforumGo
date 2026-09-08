@@ -19,6 +19,9 @@ export class PermisoFormComponent implements OnInit {
   fechaFin = '';
   horario = '';
   motivo = '';
+  comentario = '';
+
+  readonly MOTIVOS = ['Enfermedad', 'Familiar o Personal', 'Home Office', 'Especial', 'Sin Justificación', 'Sin goce de sueldo'];
 
   // Fecha mínima seleccionable en los inputs type="date" (hoy, formato YYYY-MM-DD)
   hoy = new Date().toISOString().substring(0, 10);
@@ -53,6 +56,7 @@ export class PermisoFormComponent implements OnInit {
           this.fechaFin = s.fecha_fin.substring(0, 10);
           this.horario = s.horario;
           this.motivo = s.motivo;
+          this.comentario = s.comentario || '';
           this.cargando = false;
         },
         error: () => { this.cargando = false; this.errorMensaje = 'No se pudo cargar la solicitud'; }
@@ -71,7 +75,7 @@ export class PermisoFormComponent implements OnInit {
   guardar(): void {
     this.errorMensaje = '';
 
-    if (!this.fechaInicio || !this.fechaFin || !this.horario.trim() || !this.motivo.trim()) {
+    if (!this.fechaInicio || !this.fechaFin || !this.horario.trim() || !this.motivo) {
       this.errorMensaje = 'Todos los campos son obligatorios';
       return;
     }
@@ -89,7 +93,8 @@ export class PermisoFormComponent implements OnInit {
       fechaInicio: this.fechaInicio,
       fechaFin: this.fechaFin,
       horario: this.horario.trim(),
-      motivo: this.motivo.trim()
+      motivo: this.motivo,
+      comentario: this.comentario.trim() || undefined
     };
 
     const peticion = this.esEdicion && this.solicitudId

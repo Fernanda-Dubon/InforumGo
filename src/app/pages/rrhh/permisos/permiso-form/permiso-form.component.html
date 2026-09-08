@@ -49,11 +49,21 @@
     </div>
 
     <div class="row g-3 mb-3">
+      <div class="col-md-4">
       <div class="col-12">
         <label class="form-label" for="permiso-motivo">Motivo</label>
-        <textarea id="permiso-motivo" class="form-control" rows="3" [(ngModel)]="motivo" name="motivo" required></textarea>
+        <select id="permiso-motivo" class="form-select" [(ngModel)]= "motivo" name="motivo" required>
+          <option value="" disabled>Selecciona un motivo</option>
+          <option *ngFor="let m of MOTIVOS" [value]="m">{{m}}</option>
+        </select>
+      </div>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label" for="permiso-comentario">Comentario (opcional)</label>
+        <textarea id="permiso-comentario" class="form-control" rows="3" placeholder="Detalles adicionales, si aplica" [(ngModel)]="comentario" name="comentario"></textarea>
       </div>
     </div>
+
 
     <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
 

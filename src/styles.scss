@@ -153,7 +153,7 @@ a { text-decoration: none; }
   border-bottom: 2px solid var(--tz-gray-300);
   font-weight: 700;
   padding: 0 10px 12px; 
-  text-align: center;
+  text-align: center !important;
 }  
 
 .tz-table tbody td {
@@ -165,6 +165,22 @@ a { text-decoration: none; }
   text-align: center;
 }
 .tz-table tbody tr:hover { background: var(--tz-blue-100); }
+
+// Ancho de columna automático (según el contenido) por defecto, en TODAS
+// las tablas — es el comportamiento normal de DataTables.
+.tz-table {
+  table-layout: auto !important;
+}
+
+// Solo las tablas que además tengan la clase "ancho-manual" en su <table>
+// usan anchos fijos definidos a mano (ver el ejemplo de Empleados abajo).
+.tz-table.ancho-manual {
+  table-layout: fixed !important;
+}
+
+.tz-table.ancho-manual colgroup col:first-child {
+  width: 22% !important;
+}
 
 .badge-tz {
   font-weight: 600;
@@ -223,48 +239,6 @@ a { text-decoration: none; }
   padding-bottom: 1rem;
 }
 
-/*-Botones CRUD-*/
-
-  .row-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-  }
-
-  .icon-btn {
-    border: none;
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 14px;
-  }
-
-  .icon-btn:nth-child(1) { background-color: #1e2a3a; } /* Ver */
-  .icon-btn:nth-child(2) { background-color: #5b7290; } /* Editar */
-  .icon-btn:nth-child(3) { background-color: #e74c3c; } /* Eliminar */
-  .icon-btn:nth-child(4) { background-color: #1fa135;}  /* Aprobar */
-  .icon-btn:nth-child(5) { background-color: #a11f1f;}  /* Rechazar*/
-
-  .icon-btn:hover { opacity: 0.85; }
-
-  /*background de label de permisos*/
-  .badge-tz-permiso {
-  background: var(--tz-blue-800);
-  color: var(--tz-white);
-  font-weight: 600;
-  font-size: .78rem;
-  padding: .4em .9em;
-  border-radius: 999px;
-}
-
-.col-actions {
-  text-align: right;
-}
-
 //DataTables
 .dt-container {
   .dt-search input {
@@ -314,47 +288,47 @@ table.dataTable thead th.dt-orderable-desc {
 
 /*-Botones CRUD-*/
 
-  .row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    row-gap: 6px;
-    justify-content: flex-end;
-  }
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  row-gap: 6px;
+  justify-content: center;
+}
 
-  .icon-btn {
-    border: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 13px;
-    background-color: #5b7290; // color por defecto si no se usa una clase específica
-  }
+.icon-btn {
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  background-color: #5b7290; // color por defecto si no se usa una clase específica
+}
 
-  /* Coloreado por posición (compatibilidad con tablas de Ver/Editar/Eliminar fijos) */
-  .icon-btn:nth-child(1) { background-color: #1e2a3a; } /* Ver */
-  .icon-btn:nth-child(2) { background-color: #5b7290; } /* Editar */
-  .icon-btn:nth-child(3) { background-color: #e74c3c; } /* Eliminar */
-  .icon-btn:nth-child(4) { background-color: #1F2937;} 
-  .icon-btn:nth-child(5) { background-color: #5b7290;}
+/* Coloreado por posición (compatibilidad con tablas de Ver/Editar/Eliminar fijos) */
+.icon-btn:nth-child(1) { background-color: #1e2a3a; } /* Ver */
+.icon-btn:nth-child(2) { background-color: #5b7290; } /* Editar */
+.icon-btn:nth-child(3) { background-color: #e74c3c; } /* Eliminar */
+.icon-btn:nth-child(4) { background-color: #1F2937;} 
+.icon-btn:nth-child(5) { background-color: #5b7290;}
 
-  /* Coloreado por acción (para tablas con botones condicionales: Permisos, Incapacidades)
-     Se declara después del bloque de arriba para que, al empatar en especificidad, gane. */
-  .icon-btn-ver { background-color: #1e2a3a; }         /* Ver detalle */
-  .icon-btn-evidencia { background-color: #2563eb; }   /* Ver evidencia/archivo */
-  .icon-btn-editar { background-color: #f59e0b; }      /* Editar */
-  .icon-btn-eliminar { background-color: #dc2626; }    /* Eliminar */
-  .icon-btn-aprobar { background-color: #16a34a; }     /* Aprobar */
-  .icon-btn-rechazar { background-color: #dc2626; }    /* Rechazar */
+/* Coloreado por acción (para tablas con botones condicionales: Permisos, Incapacidades)
+   Se declara después del bloque de arriba para que, al empatar en especificidad, gane. */
+.icon-btn-ver { background-color: #1e2a3a; }         /* Ver detalle */
+.icon-btn-evidencia { background-color: #2563eb; }   /* Ver evidencia/archivo */
+.icon-btn-editar { background-color: #f59e0b; }      /* Editar */
+.icon-btn-eliminar { background-color: #dc2626; }    /* Eliminar */
+.icon-btn-aprobar { background-color: #16a34a; }     /* Aprobar */
+.icon-btn-rechazar { background-color: #dc2626; }    /* Rechazar */
 
-  .icon-btn:hover { opacity: 0.85; }
+.icon-btn:hover { opacity: 0.85; }
 
-  /*background de label de permisos*/
-  .badge-tz-permiso {
+/*background de label de permisos*/
+.badge-tz-permiso {
   background: var(--tz-blue-800);
   color: var(--tz-white);
   font-weight: 600;
@@ -364,7 +338,7 @@ table.dataTable thead th.dt-orderable-desc {
 }
 
 .col-actions {
-  text-align: right;
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -428,7 +402,7 @@ textarea:focus-visible,
     td {
       border: none !important;
       padding: 6px 0;
-      text-align: left;
+      text-align: left !important;
     }
 
     // El nombre/identificador de la fila: se ve como título de tarjeta.
@@ -438,23 +412,9 @@ textarea:focus-visible,
       border-bottom: 1px solid var(--tz-gray-200) !important;
     }
 
-    // El resto de las celdas: etiqueta a la izquierda, valor a la derecha.
+    // El resto de las celdas: etiqueta arriba, valor debajo.
     td[data-label] {
       display: block;
-      /* justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px; */
-
-      /* &::before {
-        content: attr(data-label);
-        font-weight: 700;
-        color: var(--tz-gray-500);
-        font-size: .72rem;
-        text-transform: uppercase;
-        letter-spacing: .03em;
-        flex-shrink: 0;
-        padding-top: 2px;
-      } */
 
       &::before {
         content: attr(data-label);

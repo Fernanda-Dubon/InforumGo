@@ -23,11 +23,12 @@
     <div *ngIf="cargando || !mostrarTabla" class="text-center text-muted py-4">Cargando clientes...</div>
 
     <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
-           class="tz-table table w-100">
+           class="tz-table table w-100 ancho-manual">
       <thead>
         <tr>
           <th>Empresa</th>
-          <th>Contacto</th>
+          <th>Rubro</th>
+          <th>Correo</th>
           <th>Producto Ofrecido</th>
           <th>Estado</th>
           <th class="col-actions">Acciones</th>
@@ -35,29 +36,9 @@
       </thead>
       <tbody>
         <tr *ngFor="let c of (vistaActual === 'activos' ? clientesActivos : clientesInactivos)">
-          <td class="card-titulo" [attr.data-order]="c.nombre_empresa">
-            <div class="empleado-cell">
-              <div class="empleado-nombre">{{ c.nombre_empresa }}</div>
-              <div class="empleado-meta">
-                <span>Rubro: <strong>{{ c.rubro_nombre || '—' }}</strong></span>
-              </div>
-              <div class="empleado-meta">
-                <span>Dirección: <strong>{{ c.direccion || '—' }}</strong></span>
-              </div>
-            </div>
-          </td>
-          <td data-label="Contacto">
-            <div class="empleado-cell">
-              <div class="empleado-nombre">{{ c.nombre_contacto }}</div>
-              <div class="empleado-meta">
-                <span>{{ c.cargo_contacto || '—' }}</span>
-              </div>
-              <div class="empleado-meta">
-                <span>{{ c.telefono || '—' }}</span>
-                <span>{{ c.correo || '—' }}</span>
-              </div>
-            </div>
-          </td>
+          <td class="card-titulo">{{ c.nombre_empresa }}</td>
+          <td data-label="Rubro">{{ c.rubro_nombre || '—' }}</td>
+          <td data-label="Correo">{{ c.correo || '—' }}</td>
           <td data-label="Producto Ofrecido">{{ c.producto_ofrecido || '—' }}</td>
           <td data-label="Estado">
             <span class="badge-tz" [ngClass]="badgeClaseEstado(c.estado)">{{ c.estado }}</span>

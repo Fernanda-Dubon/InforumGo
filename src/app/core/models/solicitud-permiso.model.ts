@@ -22,6 +22,7 @@ export interface SolicitudPermiso {
   fecha_fin: string;
   horario: string;
   motivo: string;
+  comentario: string | null;
   estado: 'Pendiente' | 'Aprobado' | 'Rechazado';
   comentario_revision: string | null;
   revisado_por_nombre: string | null;
