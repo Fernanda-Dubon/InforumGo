@@ -85,3 +85,73 @@ table.dataTable thead th {
   text-align: center !important;
   vertical-align: middle;
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header-tz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-title-tz {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tz-blue-900);
+  margin: 0;
+}
+
+.lista-errores-importacion {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: .85rem;
+  padding-left: 18px;
+  color: var(--tz-gray-700);
+}
+
+.modal-instrucciones {
+  position: relative;
+  background: var(--tz-blue-100);
+  border: 1px solid var(--tz-blue-600);
+}
+
+.cerrar-instrucciones {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  color: var(--tz-blue-900);
+}
+
+.instrucciones-icono {
+  font-size: 2rem;
+  color: var(--tz-blue-700);
+  margin-bottom: 8px;
+}
+
+.lista-instrucciones {
+  padding-left: 20px;
+  color: var(--tz-blue-900);
+  font-size: .88rem;
+
+  li { margin-bottom: 8px; }
+}

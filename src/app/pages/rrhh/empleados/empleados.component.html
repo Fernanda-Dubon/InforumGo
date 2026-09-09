@@ -5,9 +5,14 @@
       <h1 class="page-title">Empleados</h1>
       <p class="page-subtitle">Administra el personal activo e inactivo de la empresa.</p>
     </div>
-    <a routerLink="/rrhh/empleados/nuevo" class="btn-tz-accent">
-      <i class="bi bi-plus-lg"></i> Agregar Empleado
-    </a>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn-tz-ghost" (click)="abrirModalImportar()">
+        <i class="bi bi-upload"></i> Importar
+      </button>
+      <a routerLink="/rrhh/empleados/nuevo" class="btn-tz-accent">
+        <i class="bi bi-plus-lg"></i> Agregar Empleado
+      </a>
+    </div>
   </div>
 
   <div class="tz-card tz-card-body">
@@ -49,5 +54,82 @@
          </tr>
       </tbody>
     </table>
+  </div>
+</div>
+
+<!-- Modal: Importar empleados desde Excel -->
+<div class="modal-overlay" *ngIf="modalImportarAbierto" (click)="cerrarModalImportar()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-importar">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-modal-importar">Importar Empleados</h2>
+      <button class="icon-btn" (click)="cerrarModalImportar()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div *ngIf="!resultadoImportacion">
+      <p class="text-muted">
+        Descarga la plantilla, llénala con los datos de tus empleados, y súbela aquí mismo.
+      </p>
+
+      <button type="button" class="btn-tz-ghost w-100 mb-3" (click)="descargarPlantilla()">
+        <i class="bi bi-download"></i> Descargar plantilla
+      </button>
+
+      <div class="mb-3">
+        <label class="form-label" for="importar-archivo">Selecciona el archivo (.xlsx)</label>
+        <input type="file" class="form-control" id="importar-archivo" accept=".xlsx" (change)="onArchivoSeleccionado($event)">
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorImportar">{{ errorImportar }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="button" class="btn-tz-primary" [disabled]="importando" (click)="subirArchivo()">
+          {{ importando ? 'Importando...' : 'Subir Archivo' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModalImportar()">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- Resultado de la importación -->
+    <div *ngIf="resultadoImportacion">
+      <div class="alert alert-success" *ngIf="resultadoImportacion.exitosos > 0">
+        <strong>{{ resultadoImportacion.exitosos }}</strong> de {{ resultadoImportacion.totalFilas }} empleados importados correctamente.
+      </div>
+
+      <div *ngIf="resultadoImportacion.fallidos > 0">
+        <p class="text-danger fw-bold">{{ resultadoImportacion.fallidos }} fila(s) con errores:</p>
+        <ul class="lista-errores-importacion">
+          <li *ngFor="let e of resultadoImportacion.errores">
+            <strong>Fila {{ e.fila }}:</strong> {{ e.mensaje }}
+          </li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-tz-primary w-100 mt-2" (click)="cerrarModalImportar()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Instrucciones para llenar la plantilla -->
+<div class="modal-overlay" *ngIf="mostrarInstrucciones" (click)="cerrarInstrucciones()">
+  <div class="modal-box modal-instrucciones" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-instrucciones">
+    <button class="icon-btn cerrar-instrucciones" (click)="cerrarInstrucciones()" aria-label="Cerrar">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+
+    <div class="instrucciones-icono">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+    </div>
+
+    <h2 class="modal-title-tz" id="titulo-instrucciones">Cómo llenar la plantilla</h2>
+
+    <ul class="lista-instrucciones">
+      <li>Los campos obligatorios son: Nombre Completo, Identidad, Género, Estado Civil, Departamento, Puesto y Fecha de Ingreso.</li>
+      <li>En Género, Estado Civil y Departamento verás un menú desplegable dentro de la celda de Excel — elige una opción de ahí, no escribas texto libre.</li>
+      <li>El Puesto debe existir dentro del Departamento elegido, escrito exactamente igual a como aparece en el sistema.</li>
+      <li>Las fechas deben tener formato AAAA-MM-DD (ejemplo: 2024-03-15).</li>
+      <li>No dejes filas vacías en medio del archivo.</li>
+    </ul>
   </div>
 </div>

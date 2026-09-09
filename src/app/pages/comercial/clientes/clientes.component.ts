@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { DataTablesModule } from 'angular-datatables';
-import { ClientesService } from '../../../core/clientes.service';
+import { ClientesService, ResultadoImportacion } from '../../../core/clientes.service';
 import { Cliente } from '../../../core/models/cliente.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
@@ -11,7 +12,7 @@ import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 @Component({
   selector: 'app-clientes',
   standalone: true,
-  imports: [CommonModule, RouterLink, DataTablesModule],
+  imports: [CommonModule, FormsModule, RouterLink, DataTablesModule],
   templateUrl: './clientes.component.html',
   styleUrls: ['./clientes.component.scss']
 })
@@ -20,6 +21,14 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
   clientesInactivos: Cliente[] = [];
   vistaActual: 'activos' | 'inactivos' = 'activos';
   cargando = true;
+
+  // ---- Importación masiva ----
+  modalImportarAbierto = false;
+  archivoSeleccionado: File | null = null;
+  importando = false;
+  resultadoImportacion: ResultadoImportacion | null = null;
+  errorImportar = '';
+  mostrarInstrucciones= false;
 
   constructor(private clientesService: ClientesService, private confirmDialog: ConfirmDialogService) {
     super();
@@ -50,6 +59,7 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
       error: () => { this.cargando = false; }
     });
   }
+
   badgeClaseEstado(estado: string): string {
     switch (estado) {
       case 'Nuevo': return 'neutral';
@@ -77,6 +87,64 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
     this.clientesService.eliminar(cliente.id).subscribe({
       next: () => this.cargar(),
       error: () => alert('No se pudo eliminar el cliente')
+    });
+  }
+
+  // ---- Importación masiva ----
+
+  abrirModalImportar(): void {
+    this.archivoSeleccionado = null;
+    this.resultadoImportacion = null;
+    this.errorImportar = '';
+    this.modalImportarAbierto = true;
+  }
+
+  cerrarModalImportar(): void {
+    this.modalImportarAbierto = false;
+  }
+
+  descargarPlantilla(): void {
+    this.mostrarInstrucciones = true;
+    this.clientesService.descargarPlantilla().subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'plantilla_clientes.xlsx';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: () => alert('No se pudo descargar la plantilla')
+    });
+  }
+  cerrarInstrucciones(): void {
+    this.mostrarInstrucciones = false;
+  }
+
+  onArchivoSeleccionado(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.archivoSeleccionado = input.files?.[0] || null;
+  }
+
+  subirArchivo(): void {
+    if (!this.archivoSeleccionado) {
+      this.errorImportar = 'Debes seleccionar un archivo';
+      return;
+    }
+
+    this.errorImportar = '';
+    this.importando = true;
+
+    this.clientesService.importar(this.archivoSeleccionado).subscribe({
+      next: (res) => {
+        this.importando = false;
+        this.resultadoImportacion = res;
+        this.cargar();
+      },
+      error: (err) => {
+        this.importando = false;
+        this.errorImportar = err?.error?.mensaje || 'No se pudo importar el archivo';
+      }
     });
   }
 }

@@ -15,6 +15,13 @@ export interface ClientePayload {
   productoOfrecido?: string;
 }
 
+export interface ResultadoImportacion {
+  totalFilas: number;
+  exitosos: number;
+  fallidos: number;
+  errores: { fila: number; mensaje: string }[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class ClientesService {
   private apiUrl = `${environment.apiUrl}/clientes`;
@@ -43,5 +50,17 @@ export class ClientesService {
 
   eliminar(id: number): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
+  }
+
+  // ---- Importación masiva ----
+
+  descargarPlantilla(): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/plantilla-importacion`, { responseType: 'blob' });
+  }
+
+  importar(archivo: File): Observable<ResultadoImportacion> {
+    const formData = new FormData();
+    formData.append('archivo', archivo);
+    return this.http.post<ResultadoImportacion>(`${this.apiUrl}/importar`, formData);
   }
 }

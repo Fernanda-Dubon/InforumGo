@@ -4,6 +4,13 @@ import { Observable } from 'rxjs';
 import { Empleado, EmpleadoPayload } from './models/empleado.model';
 import { environment } from '../../environments/environment';
 
+export interface ResultadoImportacion {
+  totalFilas: number;
+  exitosos: number;
+  fallidos: number;
+  errores: { fila: number; mensaje: string }[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class EmpleadosService {
   private apiUrl = `${environment.apiUrl}/empleados`;
@@ -32,5 +39,17 @@ export class EmpleadosService {
 
   eliminar(id: number): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
+  }
+
+  // ---- Importación masiva ----
+
+  descargarPlantilla(): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/plantilla-importacion`, { responseType: 'blob' });
+  }
+
+  importar(archivo: File): Observable<ResultadoImportacion> {
+    const formData = new FormData();
+    formData.append('archivo', archivo);
+    return this.http.post<ResultadoImportacion>(`${this.apiUrl}/importar`, formData);
   }
 }
