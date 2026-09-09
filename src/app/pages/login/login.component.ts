@@ -14,6 +14,7 @@ import { AuthService } from '../../core/auth.service';
 export class LoginComponent {
   email = '';
   password = '';
+  recuerdame = false;
   showPassword = false;
   errorMensaje = '';
   cargando = false;
@@ -24,7 +25,7 @@ export class LoginComponent {
     this.errorMensaje = '';
     this.cargando = true;
 
-    this.auth.login(this.email, this.password).subscribe({
+    this.auth.login(this.email, this.password, this.recuerdame).subscribe({
       next: () => {
         this.cargando = false;
         this.router.navigate(['/dashboard']);

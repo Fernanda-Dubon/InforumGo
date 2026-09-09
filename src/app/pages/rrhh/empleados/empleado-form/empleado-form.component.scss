@@ -1,0 +1,39 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-exito {
+  text-align: center;
+}
+
+.modal-icono-exito {
+  font-size: 2.6rem;
+  color: var(--tz-success);
+  margin-bottom: 10px;
+}
+
+.modal-title-tz {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tz-blue-900);
+  margin: 0 0 8px;
+}
+
+.codigo-destacado {
+  color: var(--tz-blue-700);
+  font-size: 1.05rem;
+}

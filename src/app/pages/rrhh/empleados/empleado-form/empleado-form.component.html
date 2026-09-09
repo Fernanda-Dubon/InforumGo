@@ -10,9 +10,9 @@
 
   <form *ngIf="!cargando" (ngSubmit)="guardar()" class="tz-card tz-card-body">
     <div class="row g-3 mb-3">
-      <div class="col-md-3">
+      <div class="col-md-3" *ngIf="esEdicion">
         <label class="form-label" for="empleado-codigo">Código de Empleado</label>
-        <input id="empleado-codigo" type="text" class="form-control" [(ngModel)]="codigo" name="codigo" placeholder="Ej: EMP-001" required>
+        <input id="empleado-codigo" type="text" class="form-control" [(ngModel)]="codigo" name="codigo" disabled>
       </div>
       <div class="col-md-5">
         <label class="form-label" for="empleado-nombreCompleto">Nombre Completo</label>
@@ -101,4 +101,20 @@
       <a routerLink="/rrhh/empleados" class="btn-tz-ghost">Cancelar</a>
     </div>
   </form>
+    <!-- Modal: Empleado creado con éxito -->
+  <div class="modal-overlay" *ngIf="mostrarExito">
+    <div class="modal-box modal-exito" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-exito">
+      <div class="modal-icono-exito">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+      </div>
+      <h2 class="modal-title-tz text-center" id="titulo-modal-exito">Empleado creado correctamente</h2>
+      <p class="text-center text-muted mb-4">
+        Su código asignado es: <strong class="codigo-destacado">{{ codigoAsignado }}</strong>
+      </p>
+      <div class="d-flex justify-content-center">
+        <button type="button" class="btn-tz-primary" (click)="aceptarExito()">Aceptar</button>
+      </div>
+    </div>
+  </div>
 </div>
+

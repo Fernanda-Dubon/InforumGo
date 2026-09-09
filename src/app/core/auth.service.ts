@@ -25,11 +25,14 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  login(email: string, password: string): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { email, password }).pipe(
+  login(email: string, password: string, recuerdame: boolean = false): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { email, password, recuerdame }).pipe(
       tap(res => {
-        localStorage.setItem('token', res.token);
-        localStorage.setItem('usuario', JSON.stringify(res.usuario));
+        // "Recuérdame" marcado -> localStorage (sobrevive a cerrar el navegador).
+        // Sin marcar -> sessionStorage (se borra al cerrar la pestaña/navegador).
+        const storage = recuerdame ? localStorage : sessionStorage;
+        storage.setItem('token', res.token);
+        storage.setItem('usuario', JSON.stringify(res.usuario));
       })
     );
   }
@@ -37,11 +40,13 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('usuario');
     this.router.navigate(['/login']);
   }
 
   getToken(): string | null {
-    return localStorage.getItem('token');
+    return localStorage.getItem('token') || sessionStorage.getItem('token');
   }
 
   estaAutenticado(): boolean {
@@ -49,8 +54,14 @@ export class AuthService {
   }
 
   getUsuario(): UsuarioSesion | null {
-    const data = localStorage.getItem('usuario');
+    const data = localStorage.getItem('usuario') || sessionStorage.getItem('usuario');
     return data ? JSON.parse(data) : null;
+  }
+
+  // Devuelve el storage donde vive la sesión actual, para que las funciones
+  // de abajo actualicen el lugar correcto (sin asumir siempre localStorage).
+  private storageActual(): Storage {
+    return localStorage.getItem('token') ? localStorage : sessionStorage;
   }
 
   // Actualiza el nombre guardado en la sesión (ej. al editarlo desde Mi Perfil)
@@ -59,7 +70,7 @@ export class AuthService {
     const usuario = this.getUsuario();
     if (!usuario) return;
     usuario.nombre = nombre;
-    localStorage.setItem('usuario', JSON.stringify(usuario));
+    this.storageActual().setItem('usuario', JSON.stringify(usuario));
   }
 
   // Igual que arriba, pero para la foto de perfil (al subir una nueva desde Mi Perfil).
@@ -67,7 +78,7 @@ export class AuthService {
     const usuario = this.getUsuario();
     if (!usuario) return;
     usuario.fotoPerfil = fotoPerfil;
-    localStorage.setItem('usuario', JSON.stringify(usuario));
+    this.storageActual().setItem('usuario', JSON.stringify(usuario));
   }
 
   // ----helpers de permisos ----

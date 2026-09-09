@@ -39,6 +39,8 @@ export class EmpleadoFormComponent implements OnInit {
   cargando = true; //Indica que el componente está cargando información.
   guardando = false;
   errorMensaje = '';
+  mostrarExito = false;
+  codigoAsignado = '';
 
   //readonly significa que la referencia no debe modificarse
   readonly generos: Genero[] = ['Masculino', 'Femenino']; // crea una lista de opciones
@@ -115,7 +117,7 @@ export class EmpleadoFormComponent implements OnInit {
   guardar(): void {
     this.errorMensaje = '';
 
-    if (!this.codigo.trim() || !this.nombreCompleto.trim() || !this.identidad.trim() ||
+    if (!this.nombreCompleto.trim() || !this.identidad.trim() ||
         !this.genero || !this.estadoCivil || !this.departamentoId || !this.puestoId || !this.fechaIngreso) {
       this.errorMensaje = 'Completa todos los campos obligatorios';
       return;
@@ -123,8 +125,7 @@ export class EmpleadoFormComponent implements OnInit {
 
     this.guardando = true;
 
-    const payload = {
-      codigo: this.codigo.trim(),
+    const payload: any = {
       nombreCompleto: this.nombreCompleto.trim(),
       identidad: this.identidad.trim(),
       correo: this.correo.trim() || undefined,
@@ -138,6 +139,9 @@ export class EmpleadoFormComponent implements OnInit {
       direccion: this.direccion.trim() || undefined
     };
 
+    if (this.esEdicion) {
+      payload.codigo = this.codigo.trim();
+    }
     if (this.esEdicion && this.empleadoId) {
       this.empleadosService.actualizar(this.empleadoId, payload).subscribe({
         next: () => {
@@ -146,16 +150,24 @@ export class EmpleadoFormComponent implements OnInit {
         },
         error: (err) => this.manejarError(err)
       });
-    } else {
-      this.empleadosService.crear(payload).subscribe({
-        next: () => this.router.navigate(['/rrhh/empleados']),
-        error: (err) => this.manejarError(err)
-      });
-    }
+      } else {
+        this.empleadosService.crear(payload).subscribe({
+          next: (res: any) => {
+            this.guardando = false;
+            this.codigoAsignado = res.codigo;
+            this.mostrarExito = true;
+          },
+          error: (err) => this.manejarError(err)
+        });
+      }
   }
 
   private manejarError(err: any): void {
     this.guardando = false;
     this.errorMensaje = err?.error?.mensaje || 'Ocurrió un error al guardar el empleado';
+  }
+  aceptarExito(): void {
+    this.mostrarExito = false;
+    this.router.navigate(['/rrhh/empleados']);
   }
 }
