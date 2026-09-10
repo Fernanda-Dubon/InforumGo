@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { MainComponent } from './layout/main/main.component';
 import { LoginComponent } from './pages/login/login.component';
+import { OlvidePasswordComponent } from './pages/olvide-password/olvide-password.component';
+import { RestablecerPasswordComponent } from './pages/restablecer-password/restablecer-password.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { EmpleadosComponent } from './pages/rrhh/empleados/empleados.component';
 import { DepartamentosComponent } from './pages/rrhh/departamentos/departamentos.component';
@@ -46,6 +48,9 @@ import { EnvioNuevoComponent } from './pages/comercial/envios/envio-nuevo/envio-
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
+  { path: 'olvide-password', component: OlvidePasswordComponent },
+  { path: 'restablecer-password', component: RestablecerPasswordComponent },
+  
   {
     path: '',
     component: MainComponent,
@@ -124,7 +129,7 @@ export const routes: Routes = [
       { path: 'comercial/plantillas/:id/editar', component: PlantillaFormComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.editar' } },
       { path: 'comercial/envios', component: EnviosComponent, canActivate: [permisoGuard], data: { permiso: 'envios.ver' } },
       { path: 'comercial/envios/nuevo', component: EnvioNuevoComponent, canActivate: [permisoGuard], data: { permiso: 'envios.crear' } },
-            
+       
     ]
   },
   { path: '**', redirectTo: 'dashboard' }

@@ -22,11 +22,16 @@ export class ClienteFormComponent implements OnInit {
   rubroId: number | null = null;
   direccion = '';
   nombreContacto = '';
+  cargoSeleccionado = '';
   cargoContacto = '';
   telefono = '';
   correo = '';
+  productoSeleccionado = '';
   productoOfrecido = '';
   activo = true;
+
+  readonly CARGOS = ['Gerente General', 'Jefe de Operaciones', 'Jefe de IT', 'Finanzas', 'Ventas', 'Otro'];
+  readonly PRODUCTOS = ['SAP', 'Lynx', 'Mobily', 'Horas consultoría', 'Otro'];
 
   sectores: Sector[] = [];
 
@@ -58,10 +63,35 @@ export class ClienteFormComponent implements OnInit {
           this.rubroId = c.rubro_id;
           this.direccion = c.direccion || '';
           this.nombreContacto = c.nombre_contacto;
-          this.cargoContacto = c.cargo_contacto || '';
+
+          // Si el valor guardado coincide con una opción fija, se selecciona
+          // esa. Si no coincide con ninguna (texto libre de antes de este
+          // cambio), se selecciona "Otro" y se muestra tal cual en el campo.
+          if (c.cargo_contacto && this.CARGOS.includes(c.cargo_contacto)) {
+            this.cargoSeleccionado = c.cargo_contacto;
+            this.cargoContacto = c.cargo_contacto;
+          } else if (c.cargo_contacto) {
+            this.cargoSeleccionado = 'Otro';
+            this.cargoContacto = c.cargo_contacto;
+          } else {
+            this.cargoSeleccionado = '';
+            this.cargoContacto = '';
+          }
+
           this.telefono = c.telefono || '';
           this.correo = c.correo || '';
-          this.productoOfrecido = c.producto_ofrecido || '';
+          
+          if(c.producto_ofrecido && this.PRODUCTOS.includes(c.producto_ofrecido)){
+            this.productoSeleccionado = c.producto_ofrecido;
+            this.productoOfrecido = c.producto_ofrecido;
+          }else if (c.producto_ofrecido){
+            this.productoSeleccionado = 'Otro';
+            this.productoOfrecido = c.producto_ofrecido;
+          }else{
+            this.productoSeleccionado = '';
+            this.productoOfrecido = '';
+          }
+
           this.activo = !!c.activo;
           this.cargando = false;
         },
@@ -71,6 +101,22 @@ export class ClienteFormComponent implements OnInit {
       this.cargando = false;
     }
   }
+
+  onCargoChange(): void {
+    if (this.cargoSeleccionado !== 'Otro') {
+      this.cargoContacto = this.cargoSeleccionado;
+    } else {
+      this.cargoContacto = ''; // se limpia para que escriban uno nuevo
+    }
+  }
+
+  onProductoChange(): void {
+  if (this.productoSeleccionado !== 'Otro') {
+    this.productoOfrecido = this.productoSeleccionado;
+  } else {
+    this.productoOfrecido = '';
+  }
+}
 
   guardar(): void {
     this.errorMensaje = '';

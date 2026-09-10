@@ -32,7 +32,7 @@
         <label class="remember-check" for="login-recuerdamePassword">
           <input id="login-recuerdamePassword" type="checkbox" [(ngModel)]="recuerdame" name="recuerdame"> Recuérdame
         </label>
-        <a href="javascript:void(0)" class="forgot-link">¿Olvidaste tu contraseña?</a>
+        <a routerLink="/olvide-password" class="forgot-link">¿Olvidaste tu contraseña?</a>
       </div>
 
       <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>

@@ -110,4 +110,18 @@ export class AuthService {
     const propios = this.getPermisos();
     return codigos.some(c => propios.includes(c));
   }
+
+    // ---- Recuperación de contraseña ----
+
+  olvidePassword(email: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/olvide-password`, { email });
+  }
+
+  verificarTokenReset(token: string): Observable<{ valido: boolean }> {
+    return this.http.get<{ valido: boolean }>(`${this.apiUrl}/verificar-token-reset/${token}`);
+  }
+
+  restablecerPassword(token: string, passwordNueva: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/restablecer-password`, { token, passwordNueva });
+  }
 }

@@ -37,7 +37,18 @@
       </div>
       <div class="col-md-6">
         <label class="form-label" for="Cliente-CargoContacto">Cargo del Contacto</label>
-        <input id="Cliente-CargoContacto" type="text" class="form-control" placeholder="Ej: Gerente de Compras" [(ngModel)]="cargoContacto" name="cargoContacto">
+        <select id="Cliente-CargoContacto" class="form-select" [(ngModel)]="cargoSeleccionado" name="cargoSeleccionado" (ngModelChange)="onCargoChange()">
+          <option value="" disabled>Selecciona un cargo</option>
+          <option *ngFor="let c of CARGOS" [value]="c">{{ c }}</option>
+        </select>
+
+        <input
+          *ngIf="cargoSeleccionado === 'Otro'"
+          type="text"
+          class="form-control mt-2"
+          placeholder="Especifica el cargo"
+          [(ngModel)]="cargoContacto"
+          name="cargoContacto">
       </div>
     </div>
 
@@ -55,7 +66,18 @@
     <div class="row g-3 mb-3">
       <div class="col-12">
         <label class="form-label" for="cliente-productoOfrecido">Producto o Solución Ofrecida</label>
-        <input id="cliente-productoOfrecido" type="text" class="form-control" placeholder="Ej: Sistema de gestión, Consultoría, etc." [(ngModel)]="productoOfrecido" name="productoOfrecido">
+        <select name="productoSeleccionado" id="cliente-productoOfrecido" class="form-select" [(ngModel)]="productoSeleccionado" (ngModelChange)="onProductoChange()">
+          <option value="" disabled>Selecciona un Producto</option>
+          <option *ngFor="let p of PRODUCTOS" [value]="p">{{ p }}</option>
+        </select>
+
+        <input
+          *ngIf="productoSeleccionado === 'Otro'"
+          type="text"
+          class="form-control mt-2"
+          placeholder="Especifica el producto"
+          [(ngModel)]="productoOfrecido"
+          name="productoOfrecido">
       </div>
     </div>
 
