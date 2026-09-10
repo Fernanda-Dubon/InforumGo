@@ -44,6 +44,9 @@
           </span>
           <span class="seguimiento-vencido-label" *ngIf="estaVencido(s)">Vencido</span>
         </div>
+        <p class="seguimiento-ultimo-contacto">
+          Último contacto: <strong>{{ s.ultimo_contacto ? (s.ultimo_contacto | date:'dd/MM/yyyy') : 'Nunca' }}</strong>
+        </p>
         <p class="seguimiento-nota" *ngIf="s.nota">{{ s.nota }}</p>
       </div>
       <div class="seguimiento-acciones">

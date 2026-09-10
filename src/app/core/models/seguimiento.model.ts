@@ -12,6 +12,7 @@ export interface Seguimiento {
   creado_por_usuario_id: number;
   creado_por_nombre?: string | null;
   creado_en: string;
+  ultimo_contacto: string | null;
 }
 
 export interface AlertaCliente {
