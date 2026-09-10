@@ -133,6 +133,19 @@ a { text-decoration: none; }
   padding: .55rem 1.1rem;
   font-weight: 600;
 }
+.btn-tz-ghost-importar{
+  background: #1F2937;
+  border: 1px solid var(--tz-gray-300);
+  color: #FFFFFF;
+  border-radius: var(--tz-radius-sm);
+  padding: .55rem 1.1rem;
+  font-weight: 600;
+}
+.btn-tz-ghost-importar:hover{
+  background: var(--tz-blue-700);
+  color: rgb(254, 254, 254);
+}
+
 .btn-tz-ghost:hover { 
   color:#FFFFFF;
   background: #1F2937;
@@ -168,7 +181,15 @@ a { text-decoration: none; }
   font-size: .92rem;
   text-align: center;
 }
-.tz-table tbody tr:hover { background: var(--tz-blue-100); }
+.tz-table tbody tr:hover > td,
+.tz-table tbody tr.odd:hover > td,
+.tz-table tbody tr.even:hover > td {
+  background-color: var(--tz-blue-100) !important;
+}
+
+.tz-table tbody tr:hover {
+  cursor: default;
+}
 
 // Ancho de columna automático (según el contenido) por defecto, en TODAS
 // las tablas — es el comportamiento normal de DataTables.
