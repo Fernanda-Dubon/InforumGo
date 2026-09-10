@@ -114,7 +114,7 @@ export class EmpleadoFormComponent implements OnInit {
     });
   }
 
-  guardar(): void {
+    guardar(): void {
     this.errorMensaje = '';
 
     if (!this.nombreCompleto.trim() || !this.identidad.trim() ||
@@ -123,8 +123,27 @@ export class EmpleadoFormComponent implements OnInit {
       return;
     }
 
-    this.guardando = true;
+    const soloDigitosIdentidad = this.identidad.replace(/\D/g, '');
+    if (!/^[0-9\s-]+$/.test(this.identidad) || soloDigitosIdentidad.length < 13) {
+      this.errorMensaje = 'La identidad debe contener solo números, con al menos 13 dígitos';
+      return;
+    }
 
+    if (this.telefono.trim()) {
+      const soloDigitosTelefono = this.telefono.replace(/\D/g, '');
+      if (!/^[0-9\s-]+$/.test(this.telefono) || soloDigitosTelefono.length < 8) {
+        this.errorMensaje = 'El teléfono debe contener solo números, con al menos 8 dígitos';
+        return;
+      }
+    }
+
+    if (this.correo.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.correo.trim())) {
+      this.errorMensaje = 'El correo electrónico no es válido';
+      return;
+    }
+
+    this.guardando = true;
+    
     const payload: any = {
       nombreCompleto: this.nombreCompleto.trim(),
       identidad: this.identidad.trim(),

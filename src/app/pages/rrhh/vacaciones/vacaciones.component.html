@@ -81,11 +81,11 @@
                 <i class="bi bi-trash" aria-hidden="true"></i>
               </button>
               <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
-                      class="icon-btn icon-btn-aprobar" title="Aprobar" aria-label="Aprobar" (click)="aprobar(s)">
+                      class="icon-btn icon-btn-aprobar" title="Aprobar" aria-label="Aprobar" (click)="abrirModalEstado(s, 'Aprobado')">
                 <i class="bi bi-check-lg" aria-hidden="true"></i>
               </button>
               <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
-                      class="icon-btn icon-btn-rechazar" title="Rechazar" aria-label="Rechazar" (click)="rechazar(s)">
+                      class="icon-btn icon-btn-rechazar" title="Rechazar" aria-label="Rechazar" (click)="abrirModalEstado(s, 'Rechazado')">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>
             </div>
@@ -93,5 +93,41 @@
         </tr>
       </tbody>
     </table>
+  </div>
+</div>
+
+<!-- Modal: Aprobar / Rechazar solicitud de vacaciones -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-estado">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-modal-estado">
+        {{ estadoSeleccionado === 'Aprobado' ? 'Aprobar' : 'Rechazar' }} Solicitud
+      </h2>
+      <button class="icon-btn" (click)="cerrarModal()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="text-muted" *ngIf="solicitudSeleccionada">
+      Solicitud de <strong>{{ solicitudSeleccionada.nombre_completo }}</strong>,
+      del {{ solicitudSeleccionada.fecha_inicio | date:'dd/MM/yyyy' }} al {{ solicitudSeleccionada.fecha_fin | date:'dd/MM/yyyy' }} ({{ solicitudSeleccionada.dias_solicitados }} días).
+    </p>
+
+    <form (ngSubmit)="confirmarCambioEstado()">
+      <div class="mb-3">
+        <label class="form-label" for="modal-comentario">Comentario (opcional)</label>
+        <textarea id="modal-comentario" class="form-control" rows="3"
+                   placeholder="Agrega una nota, si aplica" [(ngModel)]="comentarioModal" name="comentario"></textarea>
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorModal">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardandoModal">
+          {{ guardandoModal ? 'Guardando...' : (estadoSeleccionado === 'Aprobado' ? 'Confirmar Aprobación' : 'Confirmar Rechazo') }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </form>
   </div>
 </div>

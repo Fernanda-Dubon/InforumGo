@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DataTablesModule } from 'angular-datatables';
 import { RouterLink } from '@angular/router';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
@@ -12,13 +13,21 @@ import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 @Component({
   selector: 'app-incapacidades',
   standalone: true,
-  imports: [CommonModule, DataTablesModule, RouterLink],
+  imports: [CommonModule, FormsModule, DataTablesModule, RouterLink],
   templateUrl: './incapacidades.component.html',
   styleUrls: ['./incapacidades.component.scss']
 })
 export class IncapacidadesComponent extends TablaBaseComponent implements OnInit {
   incapacidades: Incapacidad[] = [];
   cargando = true;
+
+  // ---- Modal: aprobar/rechazar ----
+  modalAbierto = false;
+  incapacidadSeleccionada: Incapacidad | null = null;
+  estadoSeleccionado: 'Aprobado' | 'Rechazado' | null = null;
+  comentarioModal = '';
+  guardandoModal = false;
+  errorModal = '';
 
   constructor(
     private incapacidadesService: IncapacidadesService,
@@ -65,14 +74,42 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
     this.incapacidadesService.verArchivo(i.id);
   }
 
-  aprobar(i: Incapacidad): void { this.cambiarEstado(i, 'Aprobado'); }
-  rechazar(i: Incapacidad): void { this.cambiarEstado(i, 'Rechazado'); }
+  // ---- Modal: aprobar/rechazar ----
 
-  private cambiarEstado(i: Incapacidad, estado: 'Aprobado' | 'Rechazado'): void {
-    const comentario = prompt(`Comentario (opcional) para ${estado.toLowerCase()} esta incapacidad:`) || undefined;
-    this.incapacidadesService.actualizarEstado(i.id, estado, comentario).subscribe({
-      next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo actualizar la incapacidad')
+  abrirModalEstado(i: Incapacidad, estado: 'Aprobado' | 'Rechazado'): void {
+    this.incapacidadSeleccionada = i;
+    this.estadoSeleccionado = estado;
+    this.comentarioModal = '';
+    this.errorModal = '';
+    this.modalAbierto = true;
+  }
+
+  cerrarModal(): void {
+    this.modalAbierto = false;
+    this.incapacidadSeleccionada = null;
+    this.estadoSeleccionado = null;
+  }
+
+  confirmarCambioEstado(): void {
+    if (!this.incapacidadSeleccionada || !this.estadoSeleccionado) return;
+
+    this.errorModal = '';
+    this.guardandoModal = true;
+
+    this.incapacidadesService.actualizarEstado(
+      this.incapacidadSeleccionada.id,
+      this.estadoSeleccionado,
+      this.comentarioModal.trim() || undefined
+    ).subscribe({
+      next: () => {
+        this.guardandoModal = false;
+        this.cerrarModal();
+        this.cargar();
+      },
+      error: (err) => {
+        this.guardandoModal = false;
+        this.errorModal = err?.error?.mensaje || 'No se pudo actualizar la incapacidad';
+      }
     });
   }
 

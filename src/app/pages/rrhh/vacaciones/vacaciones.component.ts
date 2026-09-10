@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DataTablesModule } from 'angular-datatables';
 import { RouterLink } from '@angular/router';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
@@ -12,7 +13,7 @@ import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 @Component({
   selector: 'app-vacaciones',
   standalone: true,
-  imports: [CommonModule, DataTablesModule, RouterLink],
+  imports: [CommonModule, FormsModule, DataTablesModule, RouterLink],
   templateUrl: './vacaciones.component.html',
   styleUrls: ['./vacaciones.component.scss']
 })
@@ -22,6 +23,14 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
 
   miSaldo: SaldoVacaciones | null = null;
   cargandoSaldo = true;
+
+  // ---- Modal: aprobar/rechazar ----
+  modalAbierto = false;
+  solicitudSeleccionada: SolicitudVacacion | null = null;
+  estadoSeleccionado: 'Aprobado' | 'Rechazado' | null = null;
+  comentarioModal = '';
+  guardandoModal = false;
+  errorModal = '';
 
   constructor(
     private vacacionesService: VacacionesService,
@@ -73,14 +82,42 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
     return 'warning';
   }
 
-  aprobar(s: SolicitudVacacion): void { this.cambiarEstado(s, 'Aprobado'); }
-  rechazar(s: SolicitudVacacion): void { this.cambiarEstado(s, 'Rechazado'); }
+  // ---- Modal: aprobar/rechazar ----
 
-  private cambiarEstado(s: SolicitudVacacion, estado: 'Aprobado' | 'Rechazado'): void {
-    const comentario = prompt(`Comentario (opcional) para ${estado.toLowerCase()} esta solicitud:`) || undefined;
-    this.vacacionesService.actualizarEstado(s.id, estado, comentario).subscribe({
-      next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo actualizar la solicitud')
+  abrirModalEstado(s: SolicitudVacacion, estado: 'Aprobado' | 'Rechazado'): void {
+    this.solicitudSeleccionada = s;
+    this.estadoSeleccionado = estado;
+    this.comentarioModal = '';
+    this.errorModal = '';
+    this.modalAbierto = true;
+  }
+
+  cerrarModal(): void {
+    this.modalAbierto = false;
+    this.solicitudSeleccionada = null;
+    this.estadoSeleccionado = null;
+  }
+
+  confirmarCambioEstado(): void {
+    if (!this.solicitudSeleccionada || !this.estadoSeleccionado) return;
+
+    this.errorModal = '';
+    this.guardandoModal = true;
+
+    this.vacacionesService.actualizarEstado(
+      this.solicitudSeleccionada.id,
+      this.estadoSeleccionado,
+      this.comentarioModal.trim() || undefined
+    ).subscribe({
+      next: () => {
+        this.guardandoModal = false;
+        this.cerrarModal();
+        this.cargar();
+      },
+      error: (err) => {
+        this.guardandoModal = false;
+        this.errorModal = err?.error?.mensaje || 'No se pudo actualizar la solicitud';
+      }
     });
   }
 

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DataTablesModule } from 'angular-datatables';
 import { RouterLink } from '@angular/router';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
@@ -12,13 +13,21 @@ import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 @Component({
   selector: 'app-permisos',
   standalone: true,
-  imports: [CommonModule, DataTablesModule, RouterLink],
+  imports: [CommonModule, FormsModule, DataTablesModule, RouterLink],
   templateUrl: './permisos.component.html',
   styleUrls: ['./permisos.component.scss']
 })
 export class PermisosComponent extends TablaBaseComponent implements OnInit {
   solicitudes: SolicitudPermiso[] = [];
   cargando = true;
+
+  // ---- Modal: aprobar/rechazar ----
+  modalAbierto = false;
+  solicitudSeleccionada: SolicitudPermiso | null = null;
+  estadoSeleccionado: 'Aprobado' | 'Rechazado' | null = null;
+  comentarioModal = '';
+  guardandoModal = false;
+  errorModal = '';
 
   constructor(
     private solicitudesService: SolicitudesPermisoService,
@@ -61,14 +70,42 @@ export class PermisosComponent extends TablaBaseComponent implements OnInit {
     return 'warning';
   }
 
-  aprobar(s: SolicitudPermiso): void { this.cambiarEstado(s, 'Aprobado'); }
-  rechazar(s: SolicitudPermiso): void { this.cambiarEstado(s, 'Rechazado'); }
-  
-  private cambiarEstado(s: SolicitudPermiso, estado: 'Aprobado' | 'Rechazado'): void {
-    const comentario = prompt(`Comentario (opcional) para ${estado.toLowerCase()} esta solicitud:`) || undefined;
-    this.solicitudesService.actualizarEstado(s.id, estado, comentario).subscribe({
-      next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo actualizar la solicitud')
+  // ---- Modal: aprobar/rechazar ----
+
+  abrirModalEstado(s: SolicitudPermiso, estado: 'Aprobado' | 'Rechazado'): void {
+    this.solicitudSeleccionada = s;
+    this.estadoSeleccionado = estado;
+    this.comentarioModal = '';
+    this.errorModal = '';
+    this.modalAbierto = true;
+  }
+
+  cerrarModal(): void {
+    this.modalAbierto = false;
+    this.solicitudSeleccionada = null;
+    this.estadoSeleccionado = null;
+  }
+
+  confirmarCambioEstado(): void {
+    if (!this.solicitudSeleccionada || !this.estadoSeleccionado) return;
+
+    this.errorModal = '';
+    this.guardandoModal = true;
+
+    this.solicitudesService.actualizarEstado(
+      this.solicitudSeleccionada.id,
+      this.estadoSeleccionado,
+      this.comentarioModal.trim() || undefined
+    ).subscribe({
+      next: () => {
+        this.guardandoModal = false;
+        this.cerrarModal();
+        this.cargar();
+      },
+      error: (err) => {
+        this.guardandoModal = false;
+        this.errorModal = err?.error?.mensaje || 'No se pudo actualizar la solicitud';
+      }
     });
   }
 
