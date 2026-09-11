@@ -74,7 +74,7 @@ export class UsuarioFormComponent implements OnInit {
     });
   }
 
-  guardar(): void {
+    guardar(): void {
     this.errorMensaje = '';
 
     if (!this.nombre.trim() || !this.email.trim() || !this.rolId) {
@@ -82,8 +82,13 @@ export class UsuarioFormComponent implements OnInit {
       return;
     }
 
-    const quiereCambiarPassword = this.password.trim().length > 0;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim())) {
+      this.errorMensaje = 'El correo electrónico no es válido';
+      return;
+    }
 
+    const quiereCambiarPassword = this.password.trim().length > 0;
+    
     if (!this.esEdicion && !quiereCambiarPassword) {
       this.errorMensaje = 'La contraseña es obligatoria';
       return;

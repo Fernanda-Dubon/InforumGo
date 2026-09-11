@@ -147,6 +147,14 @@ export class DiasCompensatoriosComponent extends TablaBaseComponent implements O
       return;
     }
 
+    // No se puede canjear en la misma fecha del feriado trabajado — ese día
+    // se pagó/trabajó, no se puede "descansar" en él a la vez.
+    const fechaFeriado = this.registroACanjear.fecha_feriado_trabajado.substring(0, 10);
+    if (fechaFeriado === this.fechaUso) {
+      this.errorCanje = 'No puedes canjear el día compensatorio en la misma fecha del feriado trabajado';
+      return;
+    }
+
     this.canjeando = true;
     this.diasCompensatoriosService.canjear(this.registroACanjear.id, this.fechaUso).subscribe({
       next: () => {

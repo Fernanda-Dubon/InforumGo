@@ -8,6 +8,7 @@ import { Cliente } from '../../../core/models/cliente.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-clientes',
@@ -30,7 +31,7 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
   errorImportar = '';
   mostrarInstrucciones= false;
 
-  constructor(private clientesService: ClientesService, private confirmDialog: ConfirmDialogService) {
+  constructor(private clientesService: ClientesService, private confirmDialog: ConfirmDialogService, private alertDialog: AlertDialogService) {
     super();
   }
 
@@ -78,7 +79,7 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
     this.renderizarTabla();
   }
 
-  async eliminar(cliente: Cliente): Promise<void> {
+    async eliminar(cliente: Cliente): Promise<void> {
     const confirmado = await this.confirmDialog.confirmar({
       mensaje: `¿Está seguro que desea eliminar al cliente "${cliente.nombre_empresa}"? Esta acción no se puede deshacer.`
     });
@@ -86,7 +87,7 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
 
     this.clientesService.eliminar(cliente.id).subscribe({
       next: () => this.cargar(),
-      error: () => alert('No se pudo eliminar el cliente')
+      error: (err) => this.alertDialog.alerta(err?.error?.mensaje || 'No se pudo eliminar el cliente')
     });
   }
 

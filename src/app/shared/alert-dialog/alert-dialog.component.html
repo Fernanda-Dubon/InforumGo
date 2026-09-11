@@ -1,0 +1,18 @@
+<div class="confirm-overlay" *ngIf="dialog.visible()">
+  <div class="confirm-box">
+    <div class="confirm-icon"
+         [class.peligro]="dialog.opciones().variante === 'error'"
+         [class.exito]="dialog.opciones().variante === 'exito'">
+      <i class="bi" [ngClass]="icono"></i>
+    </div>
+
+    <h2 class="confirm-titulo">{{ dialog.opciones().titulo }}</h2>
+    <p class="confirm-mensaje">{{ dialog.opciones().mensaje }}</p>
+
+    <div class="confirm-botones">
+      <button class="btn-confirmar" [class.peligro]="dialog.opciones().variante === 'error'" (click)="dialog.cerrar()">
+        {{ dialog.opciones().textoAceptar }}
+      </button>
+    </div>
+  </div>
+</div>

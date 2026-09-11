@@ -7,6 +7,7 @@ import { crearDtOptions } from '../../../core/datatables-config';
 import { SectoresService } from '../../../core/sectores.service';
 import { Sector } from '../../../core/models/sector.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-sectores',
@@ -23,7 +24,7 @@ export class SectoresComponent extends TablaBaseComponent implements OnInit {
   guardando = false;
   errorMensaje = '';
 
-  constructor(private sectoresService: SectoresService, private confirmDialog: ConfirmDialogService) {
+  constructor(private sectoresService: SectoresService, private confirmDialog: ConfirmDialogService, private alertDialog: AlertDialogService) {
     super();
   }
 
@@ -61,7 +62,7 @@ export class SectoresComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
-  async eliminar(s: Sector): Promise<void> {
+    async eliminar(s: Sector): Promise<void> {
     const confirmado = await this.confirmDialog.confirmar({
       mensaje: `¿Está seguro que desea eliminar el sector "${s.nombre}"?`
     });
@@ -69,7 +70,7 @@ export class SectoresComponent extends TablaBaseComponent implements OnInit {
 
     this.sectoresService.eliminar(s.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar')
+      error: (err) => this.alertDialog.alerta(err?.error?.mensaje || 'No se pudo eliminar')
     });
   }
 }
