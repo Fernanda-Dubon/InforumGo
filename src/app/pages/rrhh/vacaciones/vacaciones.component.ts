@@ -66,11 +66,13 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
+  get puedeCrear(): boolean { return this.auth.tienePermiso('vacaciones.crear'); }
   get puedeVer(): boolean { return this.auth.tienePermiso('vacaciones.ver'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('vacaciones.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('vacaciones.eliminar'); }
   get puedeAprobar(): boolean { return this.auth.tienePermiso('vacaciones.aprobar'); }
-  get puedeCrear(): boolean { return this.auth.tienePermiso('vacaciones.crear'); }
+  get puedeRechazar(): boolean { return this.auth.tienePermiso('vacaciones.rechazar'); }
+  
 
   esPropia(s: SolicitudVacacion): boolean {
     return s.creado_por_usuario_id === this.auth.getUsuario()?.id;

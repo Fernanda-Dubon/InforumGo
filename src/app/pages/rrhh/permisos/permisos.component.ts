@@ -54,10 +54,12 @@ export class PermisosComponent extends TablaBaseComponent implements OnInit {
     });
   }
 
+  get puedeCrear(): boolean {return this.auth.tienePermiso('permisos.crear');}
   get puedeVer(): boolean { return this.auth.tienePermiso('permisos.ver'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('permisos.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('permisos.eliminar'); }
   get puedeAprobar(): boolean { return this.auth.tienePermiso('permisos.aprobar'); }
+  get puedeRechazar(): boolean { return this.auth.tienePermiso('permisos.rechazar'); }
 
   // Nadie puede aprobar/rechazar su propia solicitud, sin importar el rol.
   esPropia(s: SolicitudPermiso): boolean {

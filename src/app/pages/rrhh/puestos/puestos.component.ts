@@ -7,6 +7,7 @@ import { Puesto } from '../../../core/models/empleado.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-puestos',
@@ -20,9 +21,17 @@ export class PuestosComponent extends TablaBaseComponent implements OnInit {
   cargando = true;
   errorEliminar = '';
 
-  constructor(private puestosService: PuestosService, private confirmDialog: ConfirmDialogService) {
+  constructor(
+    private puestosService: PuestosService, 
+    private confirmDialog: ConfirmDialogService,
+    private auth: AuthService
+  ) {
     super();
   }
+
+  get puedeCrear(): boolean { return this.auth.tienePermiso('puestos.crear'); }
+  get puedeEditar(): boolean { return this.auth.tienePermiso('puestos.editar'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('puestos.eliminar'); }
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({

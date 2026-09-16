@@ -5,7 +5,7 @@
       <h1 class="page-title">Puestos</h1>
       <p class="page-subtitle">Puestos disponibles dentro de cada departamento.</p>
     </div>
-    <a routerLink="/rrhh/puestos/nuevo" class="btn-tz-accent">
+    <a *ngIf="puedeCrear" routerLink="/rrhh/puestos/nuevo" class="btn-tz-accent">
       <i class="bi bi-plus-lg"></i> Nuevo Puesto
     </a>
   </div>
@@ -30,10 +30,10 @@
           <td data-label="Departamento">{{ p.departamento_nombre }}</td>
           <td class="col-actions">
             <div class="row-actions">
-              <a [routerLink]="['/rrhh/puestos', p.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">
+              <a *ngIf="puedeEditar" [routerLink]="['/rrhh/puestos', p.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">
                 <i class="bi bi-pencil" aria-hidden="true"></i>
               </a>
-              <button class="icon-btn" (click)="eliminar(p)" title="Eliminar" aria-label="Eliminar">
+              <button *ngIf="puedeEliminar" class="icon-btn" (click)="eliminar(p)" title="Eliminar" aria-label="Eliminar">
                 <i class="bi bi-trash" aria-hidden="true"></i>
               </button>
             </div>

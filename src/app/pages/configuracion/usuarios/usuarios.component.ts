@@ -7,6 +7,8 @@ import { Usuario } from '../../../core/models/usuario.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AuthService } from '../../../core/auth.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-usuarios',
@@ -19,9 +21,20 @@ export class UsuariosComponent extends TablaBaseComponent implements OnInit {
   usuarios: Usuario[] = [];
   cargando = true;
 
-  constructor(private usuariosService: UsuariosService, private confirmDialog: ConfirmDialogService) {
+  constructor(
+    private usuariosService: UsuariosService, 
+    private confirmDialog: ConfirmDialogService,
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
+  ) {
     super();
   }
+
+  get puedeCrear(): boolean { return this.auth.tienePermiso('usuarios.crear'); }
+  get puedeEditar(): boolean { return this.auth.tienePermiso('usuarios.editar'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('usuarios.eliminar'); }
+  get puedeCambiarEstado(): boolean {
+  return this.auth.tienePermiso('usuarios.activar') || this.auth.tienePermiso('usuarios.inactivar');}
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({
@@ -48,7 +61,7 @@ export class UsuariosComponent extends TablaBaseComponent implements OnInit {
     const nuevoEstado = !usuario.activo;
     this.usuariosService.actualizarEstado(usuario.id, nuevoEstado).subscribe({
       next: () => this.cargar(),
-      error: () => alert('No se pudo cambiar el estado del usuario')
+      error: (err) => this.alertDialog.alerta(err?.error?.mensaje || 'No se pudo cambiar el estado del usuario')
     });
   }
 

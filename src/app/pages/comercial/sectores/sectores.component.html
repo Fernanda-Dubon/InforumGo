@@ -7,7 +7,7 @@
     </div>
   </div>
 
-  <div class="tz-card tz-card-body mb-4">
+  <div class="tz-card tz-card-body mb-4" *ngIf="puedeCrear">
     <span class="page-eyebrow d-block mb-3">Agregar sector</span>
     <form (ngSubmit)="agregar()" class="row g-3 align-items-end">
       <div class="col-md-6">
@@ -38,7 +38,7 @@
         <tr *ngFor="let s of sectores">
           <td class="card-titulo">{{ s.nombre }}</td>
           <td class="col-actions">
-            <button class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(s)">
+            <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(s)">
               <i class="bi bi-trash" aria-hidden="true"></i>
             </button>
           </td>

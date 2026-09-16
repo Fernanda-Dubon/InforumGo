@@ -54,10 +54,12 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
     });
   }
 
+  get puedeCrear(): boolean {return this.auth.tienePermiso('incapacidades.crear');}
   get puedeVer(): boolean { return this.auth.tienePermiso('incapacidades.ver'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('incapacidades.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('incapacidades.eliminar'); }
   get puedeAprobar(): boolean { return this.auth.tienePermiso('incapacidades.aprobar'); }
+  get puedeRechazar(): boolean { return this.auth.tienePermiso('incapacidades.rechazar'); }
 
   // Nadie puede aprobar/rechazar su propia incapacidad, sin importar el rol.
   esPropia(i: Incapacidad): boolean {

@@ -7,6 +7,7 @@ import { Rol } from '../../../core/models/rol.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-roles-permisos',
@@ -19,9 +20,17 @@ export class RolesPermisosComponent extends TablaBaseComponent implements OnInit
   roles: Rol[] = [];
   cargando = true;
 
-  constructor(private rolesService: RolesService, private confirmDialog: ConfirmDialogService) {
+  constructor(
+    private rolesService: RolesService, 
+    private confirmDialog: ConfirmDialogService,
+    private auth: AuthService
+  ) {
     super();
   }
+
+  get puedeCrear(): boolean { return this.auth.tienePermiso('roles.crear'); }
+  get puedeEditar(): boolean { return this.auth.tienePermiso('roles.editar'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('roles.eliminar'); }
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({

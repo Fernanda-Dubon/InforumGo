@@ -5,8 +5,8 @@
       <h1 class="page-title">Permisos</h1>
       <p class="page-subtitle">Solicitudes de permisos del personal.</p>
     </div>
-    <a routerLink="/rrhh/permisos/nuevo" class="btn-tz-accent">
-      <i class="bi bi-plus-lg me-1"></i> Nueva solicitud
+    <a *ngIf="puedeCrear" routerLink="/rrhh/permisos/nuevo" class="btn-tz-accent">
+        <i class="bi bi-plus-lg"></i> Nueva Solicitud
     </a>
   </div>
 
@@ -53,7 +53,7 @@
                       class="icon-btn" title="Aprobar" aria-label="Aprobar" (click)="abrirModalEstado(s, 'Aprobado')">
                 <i class="bi bi-check-lg" aria-hidden="true"></i>
               </button>
-              <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
+              <button *ngIf="puedeRechazar && s.estado === 'Pendiente' && !esPropia(s)"
                       class="icon-btn" title="Rechazar" aria-label="Rechazar" (click)="abrirModalEstado(s, 'Rechazado')">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>

@@ -8,6 +8,7 @@ import { SectoresService } from '../../../core/sectores.service';
 import { Sector } from '../../../core/models/sector.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 import { AlertDialogService } from '../../../core/alert-dialog.service';
+import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-sectores',
@@ -24,9 +25,17 @@ export class SectoresComponent extends TablaBaseComponent implements OnInit {
   guardando = false;
   errorMensaje = '';
 
-  constructor(private sectoresService: SectoresService, private confirmDialog: ConfirmDialogService, private alertDialog: AlertDialogService) {
+  constructor(
+    private sectoresService: SectoresService, 
+    private confirmDialog: ConfirmDialogService, 
+    private alertDialog: AlertDialogService,
+    private auth: AuthService
+  ) {
     super();
   }
+
+  get puedeCrear(): boolean { return this.auth.tienePermiso('sectores.crear'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('sectores.eliminar'); }
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({ titulo: 'Sectores' });

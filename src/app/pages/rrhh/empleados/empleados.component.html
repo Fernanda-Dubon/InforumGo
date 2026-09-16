@@ -9,7 +9,7 @@
       <button type="button" class="btn-tz-ghost-importar" (click)="abrirModalImportar()">
         <i class="bi bi-upload"></i> Importar
       </button>
-      <a routerLink="/rrhh/empleados/nuevo" class="btn-tz-accent">
+      <a *ngIf="puedeCrear" routerLink="/rrhh/empleados/nuevo" class="btn-tz-accent">
         <i class="bi bi-plus-lg"></i> Agregar Empleado
       </a>
     </div>
@@ -47,8 +47,8 @@
           <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/rrhh/empleados', emp.id]" class="icon-btn" title="Ver" aria-label="Ver"><i class="bi bi-eye" aria-hidden="true"></i></a>
-              <a [routerLink]="['/rrhh/empleados', emp.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar"><i class="bi bi-pencil" aria-hidden="true"></i></a>
-              <button class="icon-btn" title="Eliminar" aria-label="Eliminar" (click)="eliminar(emp)"><i class="bi bi-trash" aria-hidden="true"></i></button>
+              <a *ngIf="puedeEditar" [routerLink]="['/rrhh/empleados', emp.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+              <button *ngIf="puedeEliminar" class="icon-btn" title="Eliminar" aria-label="Eliminar" (click)="eliminar(emp)"><i class="bi bi-trash" aria-hidden="true"></i></button>
             </div>
           </td>
          </tr>

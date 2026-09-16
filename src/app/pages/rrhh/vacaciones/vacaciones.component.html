@@ -84,7 +84,7 @@
                       class="icon-btn icon-btn-aprobar" title="Aprobar" aria-label="Aprobar" (click)="abrirModalEstado(s, 'Aprobado')">
                 <i class="bi bi-check-lg" aria-hidden="true"></i>
               </button>
-              <button *ngIf="puedeAprobar && s.estado === 'Pendiente' && !esPropia(s)"
+              <button *ngIf="puedeRechazar && s.estado === 'Pendiente' && !esPropia(s)"
                       class="icon-btn icon-btn-rechazar" title="Rechazar" aria-label="Rechazar" (click)="abrirModalEstado(s, 'Rechazado')">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>

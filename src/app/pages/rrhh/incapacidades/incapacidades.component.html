@@ -5,7 +5,7 @@
       <h1 class="page-title">Incapacidades</h1>
       <p class="page-subtitle">Registro de incapacidades del personal.</p>
     </div>
-    <a routerLink="/rrhh/incapacidades/nuevo" class="btn-tz-accent">
+    <a *ngIf="puedeCrear" routerLink="/rrhh/incapacidades/nuevo" class="btn-tz-accent">
       <i class="bi bi-plus-lg me-1"></i> Nueva incapacidad
     </a>
   </div>
@@ -58,7 +58,7 @@
                       class="icon-btn icon-btn-aprobar" title="Aprobar" aria-label="Aprobar" (click)="abrirModalEstado(i, 'Aprobado')">
                 <i class="bi bi-check-lg" aria-hidden="true"></i>
               </button>
-              <button *ngIf="puedeAprobar && i.estado === 'Pendiente' && !esPropia(i)"
+              <button *ngIf="puedeRechazar && i.estado === 'Pendiente' && !esPropia(i)"
                       class="icon-btn icon-btn-rechazar" title="Rechazar" aria-label="Rechazar" (click)="abrirModalEstado(i, 'Rechazado')">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>

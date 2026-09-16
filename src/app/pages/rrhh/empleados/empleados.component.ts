@@ -8,6 +8,8 @@ import { Empleado } from '../../../core/models/empleado.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AuthService } from '../../../core/auth.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-empleados',
@@ -30,9 +32,18 @@ export class EmpleadosComponent extends TablaBaseComponent implements OnInit {
   errorImportar = '';
   mostrarInstrucciones = false;
 
-  constructor(private empleadosService: EmpleadosService, private confirmDialog: ConfirmDialogService) {
+  constructor(
+    private empleadosService: EmpleadosService,
+    private confirmDialog: ConfirmDialogService,
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
+  ) {
     super();
   }
+
+  get puedeCrear(): boolean { return this.auth.tienePermiso('empleados.crear'); }
+  get puedeEditar(): boolean { return this.auth.tienePermiso('empleados.editar'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('empleados.eliminar'); }
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({
@@ -76,7 +87,7 @@ export class EmpleadosComponent extends TablaBaseComponent implements OnInit {
 
     this.empleadosService.eliminar(empleado.id).subscribe({
       next: () => this.cargar(),
-      error: () => alert('No se pudo eliminar el empleado')
+      error: (err) => this.alertDialog.alerta(err?.error?.mensaje || 'No se pudo eliminar el empleado')
     });
   }
 
