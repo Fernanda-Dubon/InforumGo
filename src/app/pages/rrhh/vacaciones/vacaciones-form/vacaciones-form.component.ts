@@ -6,6 +6,7 @@ import { VacacionesService } from '../../../../core/vacaciones.service';
 import { FeriadosService } from '../../../../core/feriados.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
 import { SaldoVacaciones } from '../../../../core/models/vacaciones.model';
+import { AlertDialogService } from '../../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-vacacion-form',
@@ -37,7 +38,8 @@ export class VacacionFormComponent implements OnInit {
     private vacacionesService: VacacionesService,
     private feriadosService: FeriadosService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private alertDialog: AlertDialogService
   ) {}
 
   ngOnInit(): void {
@@ -157,7 +159,7 @@ export class VacacionFormComponent implements OnInit {
       next: () => this.router.navigate(['/rrhh/vacaciones']),
       error: (err) => {
         this.guardando = false;
-        this.errorMensaje = err?.error?.mensaje || 'Ocurrió un error al guardar';
+        this.alertDialog.alerta(err?.error?.mensaje || 'Ocurrió un error al guardar');
       }
     });
   }

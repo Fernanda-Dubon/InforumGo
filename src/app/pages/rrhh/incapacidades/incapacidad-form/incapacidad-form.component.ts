@@ -5,6 +5,7 @@ import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { IncapacidadesService } from '../../../../core/incapacidades.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
 import { TipoIncapacidad } from '../../../../core/models/incapacidad.model';
+import { AlertDialogService } from '../../../../core/alert-dialog.service';
 
 const TIPOS_ACEPTADOS = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
 const TAMANO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, debe coincidir con el límite del backend
@@ -43,7 +44,8 @@ export class IncapacidadFormComponent implements OnInit {
   constructor(
     private incapacidadesService: IncapacidadesService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private alertDialog: AlertDialogService
   ) {}
 
   ngOnInit(): void {
@@ -143,7 +145,7 @@ export class IncapacidadFormComponent implements OnInit {
       next: () => this.router.navigate(['/rrhh/incapacidades']),
       error: (err) => {
         this.guardando = false;
-        this.errorMensaje = err?.error?.mensaje || 'Ocurrió un error al guardar';
+        this.alertDialog.alerta(err?.error?.mensaje || 'Ocurrió un error al guardar');
       }
     });
   }

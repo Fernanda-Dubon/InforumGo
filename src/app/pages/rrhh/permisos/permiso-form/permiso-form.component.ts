@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { SolicitudesPermisoService } from '../../../../core/solicitudes-permiso.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
+import { AlertDialogService } from '../../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-permiso-form',
@@ -36,7 +37,8 @@ export class PermisoFormComponent implements OnInit {
   constructor(
     private solicitudesService: SolicitudesPermisoService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private alertDialog: AlertDialogService
   ) {}
 
   ngOnInit(): void {
@@ -105,7 +107,7 @@ export class PermisoFormComponent implements OnInit {
       next: () => this.router.navigate(['/rrhh/permisos']),
       error: (err) => {
         this.guardando = false;
-        this.errorMensaje = err?.error?.mensaje || 'Ocurrió un error al guardar';
+        this.alertDialog.alerta(err?.error?.mensaje || 'Ocurrió un error al guardar');
       }
     });
   }
