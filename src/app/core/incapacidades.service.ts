@@ -4,12 +4,13 @@ import { Observable } from 'rxjs';
 import { PerfilEmpleado } from './models/solicitud-permiso.model';
 import { Incapacidad, IncapacidadPayload } from './models/incapacidad.model';
 import { environment } from '../../environments/environment';
+import { AlertDialogService } from './alert-dialog.service';
 
 @Injectable({ providedIn: 'root' })
 export class IncapacidadesService {
   private apiUrl = `${environment.apiUrl}/incapacidades`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private alertDialog: AlertDialogService) {}
 
   miPerfilEmpleado(): Observable<PerfilEmpleado> {
     return this.http.get<PerfilEmpleado>(`${this.apiUrl}/mi-perfil-empleado`);
@@ -64,7 +65,7 @@ export class IncapacidadesService {
         const url = window.URL.createObjectURL(blob);
         window.open(url, '_blank');
       },
-      error: () => alert('No se pudo abrir el archivo')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo abrir el archivo')
     });
   }
 }

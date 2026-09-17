@@ -73,7 +73,7 @@ export class UsuariosComponent extends TablaBaseComponent implements OnInit {
 
     this.usuariosService.eliminar(usuario.id).subscribe({
       next: () => this.cargar(),
-      error: () => alert('No se pudo eliminar el usuario')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo eliminar el usuario')
     });
   }
 }

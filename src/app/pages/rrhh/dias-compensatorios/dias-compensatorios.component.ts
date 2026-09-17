@@ -8,6 +8,7 @@ import { DiasCompensatoriosService } from '../../../core/dias-compensatorios.ser
 import { CalendarioAusenciasService } from '../../../core/calendario-ausencias.service';
 import { FeriadosService } from '../../../core/feriados.service';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 import { AuthService } from '../../../core/auth.service';
 import { DiaCompensatorio } from '../../../core/models/dia-compensatorio.model';
 import { EmpleadoDisponible } from '../../../core/models/calendario-ausencia.model';
@@ -47,7 +48,8 @@ export class DiasCompensatoriosComponent extends TablaBaseComponent implements O
     private calendarioService: CalendarioAusenciasService,
     private feriadosService: FeriadosService,
     private confirmDialog: ConfirmDialogService,
-    private auth: AuthService
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
   ) {
     super();
   }
@@ -178,7 +180,7 @@ export class DiasCompensatoriosComponent extends TablaBaseComponent implements O
 
     this.diasCompensatoriosService.eliminar(registro.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar el registro')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo eliminar el registro')
     });
   }
 }

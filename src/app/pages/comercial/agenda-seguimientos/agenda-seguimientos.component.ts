@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { SeguimientosService } from '../../../core/seguimientos.service';
 import { AuthService } from '../../../core/auth.service';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 import { Seguimiento, AlertaCliente } from '../../../core/models/seguimiento.model';
 
 @Component({
@@ -35,7 +36,8 @@ export class AgendaSeguimientosComponent implements OnInit {
   constructor(
     private seguimientosService: SeguimientosService,
     private auth: AuthService,
-    private confirmDialog: ConfirmDialogService
+    private confirmDialog: ConfirmDialogService,
+    private alertDialog: AlertDialogService
   ) {}
 
   get puedeCompletar(): boolean { return this.auth.tienePermiso('seguimientos.completar'); }
@@ -135,7 +137,7 @@ export class AgendaSeguimientosComponent implements OnInit {
 
     this.seguimientosService.cancelar(s.id).subscribe({
       next: () => { this.cargar(); this.cargarAlertas(); },
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo cancelar el seguimiento')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo cancelar el seguimiento')
     });
   }
 }

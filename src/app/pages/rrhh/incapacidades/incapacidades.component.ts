@@ -9,6 +9,7 @@ import { IncapacidadesService } from '../../../core/incapacidades.service';
 import { AuthService } from '../../../core/auth.service';
 import { Incapacidad } from '../../../core/models/incapacidad.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-incapacidades',
@@ -32,7 +33,8 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
   constructor(
     private incapacidadesService: IncapacidadesService,
     private auth: AuthService,
-    private confirmDialog: ConfirmDialogService
+    private confirmDialog: ConfirmDialogService,
+    private alertDialog: AlertDialogService
   ) {
     super();
   }
@@ -123,7 +125,7 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
 
     this.incapacidadesService.eliminar(i.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar la incapacidad')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo eliminar la incapacidad')
     });
   }
 }

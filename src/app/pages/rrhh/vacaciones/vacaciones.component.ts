@@ -9,6 +9,7 @@ import { VacacionesService } from '../../../core/vacaciones.service';
 import { AuthService } from '../../../core/auth.service';
 import { SolicitudVacacion, SaldoVacaciones } from '../../../core/models/vacaciones.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-vacaciones',
@@ -35,7 +36,8 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
   constructor(
     private vacacionesService: VacacionesService,
     private auth: AuthService,
-    private confirmDialog: ConfirmDialogService
+    private confirmDialog: ConfirmDialogService,
+    private alertDialog: AlertDialogService
   ) {
     super();
   }
@@ -131,7 +133,7 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
 
     this.vacacionesService.eliminar(s.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar la solicitud')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo eliminar la solicitud')
     });
   }
 }

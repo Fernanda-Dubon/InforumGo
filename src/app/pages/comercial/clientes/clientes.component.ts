@@ -128,7 +128,7 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
         a.click();
         window.URL.revokeObjectURL(url);
       },
-      error: () => alert('No se pudo descargar la plantilla')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo descargar la plantilla')
     });
   }
   cerrarInstrucciones(): void {

@@ -39,4 +39,28 @@ export class AlertDialogService {
     this.resolver?.();
     this.resolver = null;
   }
+
+  // Muestra el motivo real que devolvió el backend (permiso denegado,
+  // información asociada, etc.) en vez de un mensaje genérico fijo.
+  // Soporta también las respuestas de error de peticiones con
+  // responseType: 'blob' (descargas), donde Angular entrega el cuerpo del
+  // error como Blob en vez de JSON ya parseado.
+  async alertaError(err: unknown, fallback = 'Ocurrió un error inesperado'): Promise<void> {
+    return this.alerta(await this.extraerMensaje(err, fallback));
+  }
+
+  private async extraerMensaje(err: unknown, fallback: string): Promise<string> {
+    const cuerpo = (err as { error?: unknown })?.error;
+
+    if (cuerpo instanceof Blob) {
+      try {
+        const data = JSON.parse(await cuerpo.text());
+        return data?.mensaje || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    return (cuerpo as { mensaje?: string })?.mensaje || fallback;
+  }
 }

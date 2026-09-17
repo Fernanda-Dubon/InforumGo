@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { AnunciosService } from '../../../core/anuncios.service';
 import { AuthService } from '../../../core/auth.service';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 import { Anuncio } from '../../../core/models/anuncio.model';
 
 @Component({
@@ -20,7 +21,8 @@ export class AnunciosComponent implements OnInit {
   constructor(
     private anunciosService: AnunciosService,
     private auth: AuthService,
-    private confirmDialog: ConfirmDialogService
+    private confirmDialog: ConfirmDialogService,
+    private alertDialog: AlertDialogService
   ) {}
 
   ngOnInit(): void {
@@ -76,7 +78,7 @@ export class AnunciosComponent implements OnInit {
 
     this.anunciosService.eliminar(a.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar el anuncio')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo eliminar el anuncio')
     });
   }
 }

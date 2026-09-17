@@ -7,6 +7,7 @@ import { crearDtOptions } from '../../../core/datatables-config';
 import { EnviosService } from '../../../core/envios.service';
 import { Envio } from '../../../core/models/envio.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 import { AuthService } from '../../../core/auth.service';
 
 @Component({
@@ -23,7 +24,8 @@ export class EnviosComponent extends TablaBaseComponent implements OnInit {
   constructor(
     private enviosService: EnviosService,
     private confirmDialog: ConfirmDialogService,
-    private auth: AuthService
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
   ) {
     super();
   }
@@ -61,7 +63,7 @@ export class EnviosComponent extends TablaBaseComponent implements OnInit {
 
     this.enviosService.cancelar(e.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo cancelar el envío')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo cancelar el envío')
     });
   }
 }

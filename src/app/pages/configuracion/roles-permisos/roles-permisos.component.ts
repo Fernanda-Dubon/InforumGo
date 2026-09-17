@@ -7,6 +7,7 @@ import { Rol } from '../../../core/models/rol.model';
 import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 import { AuthService } from '../../../core/auth.service';
 
 @Component({
@@ -21,9 +22,10 @@ export class RolesPermisosComponent extends TablaBaseComponent implements OnInit
   cargando = true;
 
   constructor(
-    private rolesService: RolesService, 
+    private rolesService: RolesService,
     private confirmDialog: ConfirmDialogService,
-    private auth: AuthService
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
   ) {
     super();
   }
@@ -65,7 +67,7 @@ export class RolesPermisosComponent extends TablaBaseComponent implements OnInit
 
     this.rolesService.eliminar(rol.id).subscribe({
       next: () => this.cargar(),
-      error: () => alert('No se pudo eliminar el rol')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo eliminar el rol')
     });
   }
 }

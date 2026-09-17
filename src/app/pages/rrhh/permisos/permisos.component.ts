@@ -9,6 +9,7 @@ import { SolicitudesPermisoService } from '../../../core/solicitudes-permiso.ser
 import { AuthService } from '../../../core/auth.service';
 import { SolicitudPermiso } from '../../../core/models/solicitud-permiso.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-permisos',
@@ -32,7 +33,8 @@ export class PermisosComponent extends TablaBaseComponent implements OnInit {
   constructor(
     private solicitudesService: SolicitudesPermisoService,
     private auth: AuthService,
-    private confirmDialog: ConfirmDialogService
+    private confirmDialog: ConfirmDialogService,
+    private alertDialog: AlertDialogService
   ) {
     super();
   }
@@ -119,7 +121,7 @@ export class PermisosComponent extends TablaBaseComponent implements OnInit {
 
     this.solicitudesService.eliminar(s.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar la solicitud')
+      error: (err) => this.alertDialog.alertaError(err, 'No se pudo eliminar la solicitud')
     });
   }
 }
