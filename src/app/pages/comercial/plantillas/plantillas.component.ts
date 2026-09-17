@@ -8,6 +8,7 @@ import { PlantillasService } from '../../../core/plantillas.service';
 import { Plantilla } from '../../../core/models/plantilla.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 import { AuthService } from '../../../core/auth.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-plantillas',
@@ -23,7 +24,8 @@ export class PlantillasComponent extends TablaBaseComponent implements OnInit {
   constructor(
     private plantillasService: PlantillasService,
     private confirmDialog: ConfirmDialogService,
-    private auth: AuthService
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
   ) {
     super();
   }
@@ -31,6 +33,7 @@ export class PlantillasComponent extends TablaBaseComponent implements OnInit {
   get puedeCrear(): boolean { return this.auth.tienePermiso('plantillas.crear'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('plantillas.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('plantillas.eliminar'); }
+  get puedeCambiarEstado(): boolean { return this.auth.tienePermiso('plantillas.cambiar_estado'); }
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({ titulo: 'Plantillas de Correo' });
@@ -48,7 +51,7 @@ export class PlantillasComponent extends TablaBaseComponent implements OnInit {
   alternarEstado(p: Plantilla): void {
     this.plantillasService.actualizarEstado(p.id, !p.activa).subscribe({
       next: () => this.cargar(),
-      error: () => alert('No se pudo cambiar el estado de la plantilla')
+      error: (err) => this.alertDialog.alerta(err?.error?.mensaje || 'No se pudo cambiar el estado de la plantilla')
     });
   }
 
@@ -60,7 +63,7 @@ export class PlantillasComponent extends TablaBaseComponent implements OnInit {
 
     this.plantillasService.eliminar(p.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar la plantilla')
+      error: (err) => this.alertDialog.alerta(err?.error?.mensaje || 'No se pudo eliminar la plantilla')
     });
   }
 }

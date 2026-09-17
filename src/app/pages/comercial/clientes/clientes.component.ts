@@ -9,6 +9,7 @@ import { TablaBaseComponent } from '../../../core/tabla-base.component';
 import { crearDtOptions } from '../../../core/datatables-config';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 import { AlertDialogService } from '../../../core/alert-dialog.service';
+import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-clientes',
@@ -31,9 +32,21 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
   errorImportar = '';
   mostrarInstrucciones= false;
 
-  constructor(private clientesService: ClientesService, private confirmDialog: ConfirmDialogService, private alertDialog: AlertDialogService) {
+  constructor(
+    private clientesService: ClientesService, 
+    private confirmDialog: ConfirmDialogService, 
+    private alertDialog: AlertDialogService,
+    private auth: AuthService
+  ) {
     super();
   }
+
+  get puedeCrear(): boolean { return this.auth.tienePermiso('clientes.crear'); }
+  get puedeEditar(): boolean { return this.auth.tienePermiso('clientes.editar'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('clientes.eliminar'); }
+  get puedeActivar(): boolean { return this.auth.tienePermiso('clientes.activar'); }
+  get puedeInactivar(): boolean { return this.auth.tienePermiso('clientes.inactivar'); }
+
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({

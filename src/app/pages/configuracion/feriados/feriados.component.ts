@@ -7,6 +7,8 @@ import { crearDtOptions } from '../../../core/datatables-config';
 import { FeriadosService } from '../../../core/feriados.service';
 import { Feriado } from '../../../core/models/feriado.model';
 import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
+import { AuthService } from '../../../core/auth.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-feriados',
@@ -24,9 +26,17 @@ export class FeriadosComponent extends TablaBaseComponent implements OnInit {
   guardando = false;
   errorMensaje = '';
 
-  constructor(private feriadosService: FeriadosService, private confirmDialog: ConfirmDialogService) {
+  constructor(
+    private feriadosService: FeriadosService, 
+    private confirmDialog: ConfirmDialogService,
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
+  ) {
     super();
   }
+
+  get puedeCrear(): boolean { return this.auth.tienePermiso('feriados.crear'); }
+  get puedeEliminar(): boolean { return this.auth.tienePermiso('feriados.eliminar'); }
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({ titulo: 'Feriados' });
@@ -71,7 +81,7 @@ export class FeriadosComponent extends TablaBaseComponent implements OnInit {
 
     this.feriadosService.eliminar(f.id).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err?.error?.mensaje || 'No se pudo eliminar')
+      error: (err) => this.alertDialog.alerta(err?.error?.mensaje || 'No se pudo eliminar')
     });
   }
 }

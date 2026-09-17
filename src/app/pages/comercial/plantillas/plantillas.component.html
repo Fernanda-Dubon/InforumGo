@@ -37,7 +37,7 @@
               <a *ngIf="puedeEditar" [routerLink]="['/comercial/plantillas', p.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">
                 <i class="bi bi-pencil" aria-hidden="true"></i>
               </a>
-              <button *ngIf="puedeEditar" class="icon-btn" (click)="alternarEstado(p)"
+              <button *ngIf="puedeCambiarEstado" class="icon-btn" (click)="alternarEstado(p)"
                       [title]="p.activa ? 'Desactivar' : 'Activar'"
                       [attr.aria-label]="p.activa ? 'Desactivar' : 'Activar'">
                 <i class="bi" [ngClass]="p.activa ? 'bi-toggle-on' : 'bi-toggle-off'" aria-hidden="true"></i>
