@@ -37,8 +37,10 @@ export class AnuncioFormComponent implements OnInit {
     private route: ActivatedRoute
   ) {}
 
-  get esAdminORRHH(): boolean {
-    return this.auth.esAdminORRHH();
+  // Mismo permiso que usa el backend para decidir si puede enviar a "Todas
+  // las secciones" o si está limitado a su(s) propio(s) departamento(s).
+  get veTodaLaEmpresa(): boolean {
+    return this.auth.tienePermiso('general.ver_toda_empresa');
   }
 
   ngOnInit(): void {
@@ -51,7 +53,7 @@ export class AnuncioFormComponent implements OnInit {
       next: (data) => {
         this.departamentos = data;
         // Si es Jefe de área y solo lidera un departamento, lo preselecciona.
-        if (!this.esAdminORRHH && data.length === 1 && !this.esEdicion) {
+        if (!this.veTodaLaEmpresa && data.length === 1 && !this.esEdicion) {
           this.departamentoId = data[0].id;
         }
       },
@@ -91,7 +93,7 @@ export class AnuncioFormComponent implements OnInit {
       this.errorMensaje = 'El título y el contenido son obligatorios';
       return;
     }
-    if (!this.esAdminORRHH && !this.departamentoId) {
+    if (!this.veTodaLaEmpresa && !this.departamentoId) {
       this.errorMensaje = 'Debes seleccionar tu departamento';
       return;
     }

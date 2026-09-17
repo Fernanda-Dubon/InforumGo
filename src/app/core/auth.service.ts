@@ -12,6 +12,7 @@ interface UsuarioSesion {
   rolNombre: string;
   fotoPerfil: string | null;
   permisos: string[];
+  departamentosLiderados: number[];
 }
 
 interface LoginResponse {
@@ -87,17 +88,15 @@ export class AuthService {
     return this.getUsuario()?.permisos || [];
   }
 
-  // Útil para pantallas que solo se gestionan desde Admin/RRHH y que no tienen
-  // sus propios códigos de permiso (ej. Feriados).
-  esAdminORRHH(): boolean {
-    const rol = this.getUsuario()?.rolNombre;
-    return rol === 'Admin' || rol === 'RRHH';
+  // Departamentos que este usuario lidera (jefe_usuario_id), embebidos en la
+  // sesión al iniciar sesión — igual que los permisos, no se refrescan hasta
+  // volver a iniciar sesión.
+  getDepartamentosLiderados(): number[] {
+    return this.getUsuario()?.departamentosLiderados || [];
   }
 
-  // Solo Admin (a diferencia de esAdminORRHH). Se usa donde ni siquiera RRHH
-  // debe tener un privilegio total (ej. editar anuncios de otra persona).
-  esAdmin(): boolean {
-    return this.getUsuario()?.rolNombre === 'Admin';
+  lideraDepartamento(departamentoId: number | null | undefined): boolean {
+    return !!departamentoId && this.getDepartamentosLiderados().includes(departamentoId);
   }
 
   /** ¿El usuario tiene el permiso?*/

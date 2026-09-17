@@ -18,10 +18,10 @@
       <div class="col-md-6">
         <label class="form-label" for="anuncio-departamentoId">Enviar a</label>
         <select id="anuncio-departamentoId" class="form-select" [(ngModel)]="departamentoId" name="departamentoId">
-          <option *ngIf="esAdminORRHH" [ngValue]="null">Todas las secciones</option>
+          <option *ngIf="veTodaLaEmpresa" [ngValue]="null">Todas las secciones</option>
           <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
         </select>
-        <small class="text-muted" *ngIf="!esAdminORRHH">Solo puedes enviar anuncios a tu propio departamento</small>
+        <small class="text-muted" *ngIf="!veTodaLaEmpresa">Solo puedes enviar anuncios a tu propio departamento</small>
       </div>
       <div class="col-md-6">
         <label class="form-label" for="anuncio-fechaPublicacion">Fecha y hora de publicación</label>

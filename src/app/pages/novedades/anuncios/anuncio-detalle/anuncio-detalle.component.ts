@@ -35,14 +35,22 @@ export class AnuncioDetalleComponent implements OnInit {
     });
   }
 
+  // Igual que valida el backend: permiso de gestionar todos, ser el autor
+  // original, o liderar el departamento al que va dirigido el anuncio.
+  private puedeGestionarEsteAnuncio(): boolean {
+    return !!this.anuncio && (
+      this.auth.tienePermiso('anuncios.gestionar_todos')
+      || this.anuncio.creado_por_usuario_id === this.auth.getUsuario()?.id
+      || this.auth.lideraDepartamento(this.anuncio.departamento_id)
+    );
+  }
+
   get puedeEditar(): boolean {
-    return this.auth.tienePermiso('anuncios.editar') &&
-      !!this.anuncio && (this.auth.esAdmin() || this.anuncio.creado_por_usuario_id === this.auth.getUsuario()?.id);
+    return this.auth.tienePermiso('anuncios.editar') && this.puedeGestionarEsteAnuncio();
   }
 
   get puedeEliminar(): boolean {
-    return this.auth.tienePermiso('anuncios.eliminar') &&
-      !!this.anuncio && (this.auth.esAdmin() || this.anuncio.creado_por_usuario_id === this.auth.getUsuario()?.id);
+    return this.auth.tienePermiso('anuncios.eliminar') && this.puedeGestionarEsteAnuncio();
   }
 
   get seccion(): string {

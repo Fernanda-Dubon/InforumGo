@@ -39,11 +39,14 @@ export class AnunciosComponent implements OnInit {
 
   get puedeCrear(): boolean { return this.auth.tienePermiso('anuncios.crear'); }
 
-  // No basta con tener el permiso de editar/eliminar: además debe ser
-  // Admin, o el autor original del anuncio (ni siquiera RRHH puede tocar
-  // los anuncios de otra persona).
+  // No basta con tener el permiso de editar/eliminar: además debe cumplir
+  // alguna de estas condiciones (igual que valida el backend):
+  // tener el permiso de gestionar todos, ser el autor original, o liderar
+  // el departamento al que va dirigido el anuncio.
   puedeGestionar(a: Anuncio): boolean {
-    return this.auth.esAdmin() || a.creado_por_usuario_id === this.auth.getUsuario()?.id;
+    return this.auth.tienePermiso('anuncios.gestionar_todos')
+      || a.creado_por_usuario_id === this.auth.getUsuario()?.id
+      || this.auth.lideraDepartamento(a.departamento_id);
   }
 
   puedeEditarEste(a: Anuncio): boolean {
