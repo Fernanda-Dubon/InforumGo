@@ -23,6 +23,7 @@ export class ClienteDetalleComponent implements OnInit {
 
   historial: Interaccion[] = [];
   cargandoHistorial = true;
+  errorHistorial = '';
 
   seguimientos: Seguimiento[] = [];
   cargandoSeguimientos = true;
@@ -78,9 +79,18 @@ export class ClienteDetalleComponent implements OnInit {
   cargarHistorial(): void {
     if (!this.cliente) return;
     this.cargandoHistorial = true;
+    this.errorHistorial = '';
     this.interaccionesService.listarPorCliente(this.cliente.id).subscribe({
       next: (data) => { this.historial = data; this.cargandoHistorial = false; },
-      error: () => { this.cargandoHistorial = false; }
+      error: (err) => {
+        this.cargandoHistorial = false;
+        // Un 403 significa que sí puede haber interacciones registradas,
+        // solo que este usuario no tiene permiso para verlas — no se debe
+        // confundir con "no hay interacciones" (que sí implica que está vacío).
+        if (err?.status === 403) {
+          this.errorHistorial = err?.error?.mensaje || 'No tienes permiso para ver el historial de interacciones de este cliente';
+        }
+      }
     });
   }
 

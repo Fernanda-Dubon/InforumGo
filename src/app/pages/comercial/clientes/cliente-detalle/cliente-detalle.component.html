@@ -81,7 +81,10 @@
         <span class="page-eyebrow d-block mb-3">Historial de Interacciones</span>
 
         <div *ngIf="cargandoHistorial" class="text-center text-muted py-3">Cargando historial...</div>
-        <div *ngIf="!cargandoHistorial && historial.length === 0" class="text-center text-muted py-3">
+        <div *ngIf="!cargandoHistorial && errorHistorial" class="text-center text-muted py-3">
+          <i class="bi bi-lock" aria-hidden="true"></i> {{ errorHistorial }}
+        </div>
+        <div *ngIf="!cargandoHistorial && !errorHistorial && historial.length === 0" class="text-center text-muted py-3">
           Todavía no hay interacciones registradas con este cliente.
         </div>
 
