@@ -26,6 +26,19 @@ interface Kpi {
   acento?: boolean;
 }
 
+/** Un bloque completo de "Ausencias y Solicitudes" ya listo para pintar —
+ *  se arma dos veces por separado (uno para dashboard.ver_rrhh, otro para
+ *  dashboard.ver_rrhh_jefe), cada uno con los datos de su propio alcance. */
+interface BloqueRrhhExtra {
+  kpis: Kpi[];
+  ausentesHoy: AusenteHoy[];
+  proximosRegresos: ProximoRegreso[];
+  incapacidadesPorTipo: Segmento[];
+  permisosPorMes: PuntoMes[];
+  areaLineaPermisos: string;
+  areaRellenoPermisos: string;
+}
+
 /** Barra de un grafico horizontal: `pct` es el ancho relativo (0-100). */
 interface Barra {
   etiqueta: string;
@@ -139,15 +152,8 @@ export class DashboardComponent implements OnInit {
   areaAlto = AREA_H;
   areaAncho = AREA_W;
 
-  // ---- RRHH extra (Admin/RRHH ven todo, Jefe de área ve solo su equipo) ----
-  kpisRrhhExtra: Kpi[] = [];
-  ausentesHoy: AusenteHoy[] = [];
-  proximosRegresos: ProximoRegreso[] = [];
-  incapacidadesPorTipo: Segmento[] = [];
-  permisosPorMes: PuntoMes[] = [];
-
-  areaLineaPermisos = '';
-  areaRellenoPermisos = '';
+  // ---- Ausencias y Solicitudes: exclusivo de dashboard.ver_rrhh_jefe ----
+  rrhhJefe: BloqueRrhhExtra | null = null;
 
   // ---- Mi Espacio (cualquier usuario logueado) ----
   saldoVacaciones: number | null = null;
@@ -175,11 +181,10 @@ export class DashboardComponent implements OnInit {
     return this.auth.tienePermiso('usuarios.ver');
   }
 
-  /** Los 5 widgets nuevos: Admin/RRHH ven toda la empresa, Jefe de área ve
-   *  solo su departamento — el backend decide el alcance, aquí solo se
-   *  revisa si tiene cualquiera de los 2 permisos. */
-  get puedeVerRrhhExtra(): boolean {
-    return this.auth.tienePermiso('dashboard.ver_rrhh') || this.auth.tienePermiso('dashboard.ver_rrhh_jefe');
+  /** "Ausencias y Solicitudes" es exclusivo de este permiso — dashboard.ver_rrhh
+   *  no lo activa (ese controla, aparte, el bloque de plantilla arriba). */
+  get puedeVerRrhhJefe(): boolean {
+    return this.auth.tienePermiso('dashboard.ver_rrhh_jefe');
   }
 
   get puedeVerComercial(): boolean {
@@ -215,7 +220,7 @@ export class DashboardComponent implements OnInit {
         this.construir(empleados, departamentos, puestos, usuarios);
         this.construirMiEspacio(miEspacio);
         if (this.puedeVerComercial) this.construirComercial(comercial);
-        if (this.puedeVerRrhhExtra) this.construirRrhhExtra(rrhhExtra);
+        if (this.puedeVerRrhhJefe) this.rrhhJefe = this.construirBloqueExtra(rrhhExtra);
         this.cargando = false;
       },
       error: () => {
@@ -310,21 +315,24 @@ export class DashboardComponent implements OnInit {
     this.calcularClientesPorMes(data.graficos.porMes);
   }
 
-  private construirRrhhExtra(data: DashboardRrhhExtra): void {
-    this.ausentesHoy = data.ausentesHoy;
-    this.proximosRegresos = data.proximosRegresos;
+  private construirBloqueExtra(data: DashboardRrhhExtra): BloqueRrhhExtra {
+    const { linea, relleno } = this.trazarArea(this.calcularSerieMensual(data.permisosPorMes));
 
-    this.kpisRrhhExtra = [
-      { label: 'Ausentes hoy', value: String(data.ausentesHoy.length), icon: 'bi-person-dash', acento: true },
-      { label: 'Solicitudes pendientes de aprobar', value: String(data.totalPendientes), icon: 'bi-hourglass-split' }
-    ];
-
-    this.incapacidadesPorTipo = this.aSegmentos(
-      data.incapacidadesPorTipo.map(i => ({ etiqueta: i.tipo, valor: i.total })),
-      data.incapacidadesPorTipo.map(i => COLORES_TIPO_INCAPACIDAD[i.tipo] ?? '#8A94A6')
-    );
-
-    this.calcularPermisosPorMes(data.permisosPorMes);
+    return {
+      kpis: [
+        { label: 'Ausentes hoy', value: String(data.ausentesHoy.length), icon: 'bi-person-dash', acento: true },
+        { label: 'Solicitudes pendientes de aprobar', value: String(data.totalPendientes), icon: 'bi-hourglass-split' }
+      ],
+      ausentesHoy: data.ausentesHoy,
+      proximosRegresos: data.proximosRegresos,
+      incapacidadesPorTipo: this.aSegmentos(
+        data.incapacidadesPorTipo.map(i => ({ etiqueta: i.tipo, valor: i.total })),
+        data.incapacidadesPorTipo.map(i => COLORES_TIPO_INCAPACIDAD[i.tipo] ?? '#8A94A6')
+      ),
+      permisosPorMes: this.calcularSerieMensual(data.permisosPorMes),
+      areaLineaPermisos: linea,
+      areaRellenoPermisos: relleno
+    };
   }
 
   colorTipoAusencia(tipo: string): string {
@@ -457,13 +465,6 @@ export class DashboardComponent implements OnInit {
     const { linea, relleno } = this.trazarArea(this.clientesPorMes);
     this.areaLineaComercial = linea;
     this.areaRellenoComercial = relleno;
-  }
-
-  private calcularPermisosPorMes(datos: { mes: string; total: number }[]): void {
-    this.permisosPorMes = this.calcularSerieMensual(datos);
-    const { linea, relleno } = this.trazarArea(this.permisosPorMes);
-    this.areaLineaPermisos = linea;
-    this.areaRellenoPermisos = relleno;
   }
 
   etiquetaMes(mesISO: string): string {
