@@ -53,8 +53,8 @@ export class RestablecerPasswordComponent implements OnInit {
   onSubmit(): void {
     this.errorMensaje = '';
 
-    if (!this.passwordNueva || this.passwordNueva.length < 6) {
-      this.errorMensaje = 'La contraseña debe tener al menos 6 caracteres';
+    if (!this.passwordNueva || this.passwordNueva.length < 8) {
+      this.errorMensaje = 'La contraseña debe tener al menos 8 caracteres';
       return;
     }
     if (this.passwordNueva !== this.confirmarPassword) {
