@@ -7,6 +7,7 @@ import { DepartamentosService } from '../../../../core/departamentos.service';
 import { PuestosService } from '../../../../core/puestos.service';
 import { Departamento, Puesto, Genero, EstadoCivil } from '../../../../core/models/empleado.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
+import { AuthService } from '../../../../core/auth.service';
 
 @Component({
   selector: 'app-empleado-form',
@@ -53,8 +54,13 @@ export class EmpleadoFormComponent implements OnInit {
     private empleadosService: EmpleadosService,
     private departamentosService: DepartamentosService,
     private puestosService: PuestosService,
-    private alertDialog: AlertDialogService
+    private alertDialog: AlertDialogService,
+    private auth: AuthService
   ) {}
+
+  get puedeCambiarEstado(): boolean {
+    return this.auth.tienePermiso('empleados.activar') || this.auth.tienePermiso('empleados.inactivar');
+  }
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id'); //Busca el parámetro id en la URL.
@@ -166,13 +172,15 @@ export class EmpleadoFormComponent implements OnInit {
     if (this.esEdicion && this.empleadoId) {
             this.empleadosService.actualizar(this.empleadoId, payload).subscribe({
         next: () => {
-          this.empleadosService.actualizarEstado(this.empleadoId!, this.activo).subscribe({
-            error: (err) => {
-              this.alertDialog.alerta(
-                err?.error?.mensaje || 'Los demás datos del empleado se guardaron, pero no se pudo cambiar su estado (activo/inactivo) porque no tienes ese permiso.'
-              );
-            }
-          });
+          if (this.puedeCambiarEstado) {
+            this.empleadosService.actualizarEstado(this.empleadoId!, this.activo).subscribe({
+              error: (err) => {
+                this.alertDialog.alerta(
+                  err?.error?.mensaje || 'Los demás datos del empleado se guardaron, pero no se pudo cambiar su estado (activo/inactivo) porque no tienes ese permiso.'
+                );
+              }
+            });
+          }
           this.router.navigate(['/rrhh/empleados']);
         },
         error: (err) => this.manejarError(err)

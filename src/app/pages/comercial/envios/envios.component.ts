@@ -31,6 +31,7 @@ export class EnviosComponent extends TablaBaseComponent implements OnInit {
   }
 
   get puedeCrear(): boolean { return this.auth.tienePermiso('envios.crear'); }
+  get puedeCancelar(): boolean { return this.auth.tienePermiso('envios.cancelar'); }
 
   ngOnInit(): void {
     this.dtOptions = crearDtOptions({ titulo: 'Historial de Envíos' });

@@ -6,7 +6,7 @@ import { PerfilService } from '../../core/perfil.service';
 import { ConfirmDialogService } from '../../core/confirm-dialog.service';
 import { LayoutService } from '../../core/layout.service';
 
-interface NavLink { label: string; path: string; icon: string; permiso: string; }
+interface NavLink { label: string; path: string; icon: string; permiso?: string; }
 interface NavSection { title: string; links: NavLink[]; }
 
 @Component({
@@ -53,7 +53,7 @@ export class SidebarComponent implements OnInit {
       links: [
         { label: 'Usuarios', path: '/configuracion/usuarios', icon: 'bi-person-gear', permiso: 'usuarios.ver' },
         { label: 'Roles Y Permisos', path: '/configuracion/roles-permisos', icon: 'bi-shield-lock', permiso: 'roles.ver' },
-        { label: 'Feriados', path: '/configuracion/feriados', icon: 'bi-calendar-event', permiso: 'roles.ver' },
+        { label: 'Feriados', path: '/configuracion/feriados', icon: 'bi-calendar-event' },
       ]
     }
   ];
@@ -73,7 +73,7 @@ export class SidebarComponent implements OnInit {
     this.sections = this.todasLasSecciones
       .map(seccion => ({
         ...seccion,
-        links: seccion.links.filter(link => this.auth.tienePermiso(link.permiso))
+        links: seccion.links.filter(link => !link.permiso || this.auth.tienePermiso(link.permiso))
       }))
       .filter(seccion => seccion.links.length > 0);
 

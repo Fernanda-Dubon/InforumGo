@@ -5,6 +5,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ClientesService } from '../../../../core/clientes.service';
 import { SectoresService } from '../../../../core/sectores.service';
 import { Sector } from '../../../../core/models/sector.model';
+import { AuthService } from '../../../../core/auth.service';
+import { AlertDialogService } from '../../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-cliente-form',
@@ -43,8 +45,14 @@ export class ClienteFormComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private clientesService: ClientesService,
-    private sectoresService: SectoresService
+    private sectoresService: SectoresService,
+    private auth: AuthService,
+    private alertDialog: AlertDialogService
   ) {}
+
+  get puedeCambiarEstado(): boolean {
+    return this.auth.tienePermiso('clientes.activar') || this.auth.tienePermiso('clientes.inactivar');
+  }
 
   ngOnInit(): void {
     this.sectoresService.listar().subscribe({
@@ -155,7 +163,15 @@ export class ClienteFormComponent implements OnInit {
     if (this.esEdicion && this.clienteId) {
       this.clientesService.actualizar(this.clienteId, payload).subscribe({
         next: () => {
-          this.clientesService.actualizarEstado(this.clienteId!, this.activo).subscribe();
+          if (this.puedeCambiarEstado) {
+            this.clientesService.actualizarEstado(this.clienteId!, this.activo).subscribe({
+              error: (err) => {
+                this.alertDialog.alerta(
+                  err?.error?.mensaje || 'Los demás datos del cliente se guardaron, pero no se pudo cambiar su estado (activo/inactivo) porque no tienes ese permiso.'
+                );
+              }
+            });
+          }
           this.router.navigate(['/comercial/clientes']);
         },
         error: (err) => this.manejarError(err)

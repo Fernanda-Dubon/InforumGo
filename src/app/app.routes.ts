@@ -59,11 +59,6 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
 
-      { path: 'rrhh/empleados', component: EmpleadosComponent, canActivate: [permisoGuard], data: { permiso: 'empleados.ver' } },
-      { path: 'rrhh/departamentos', component: DepartamentosComponent, canActivate: [permisoGuard], data: { permiso: 'departamentos.ver' } },
-      { path: 'rrhh/puestos', component: PuestosComponent, canActivate: [permisoGuard], data: { permiso: 'puestos.ver' } },
-      { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
-      { path: 'rrhh/incapacidades', component: IncapacidadesComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/vacaciones', component: VacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
       { path: 'rrhh/dias-compensatorios', component: DiasCompensatoriosComponent, canActivate: [permisoGuard], data: { permiso: 'compensatorios.ver' } },
       { path: 'rrhh/vacaciones/nuevo', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.crear' } },
@@ -109,9 +104,6 @@ export const routes: Routes = [
 
       { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
       { path: 'rrhh/permisos/nuevo', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.crear' } },
-       
-      { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
-      { path: 'rrhh/permisos/nuevo', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.crear' } },
       { path: 'rrhh/permisos/:id', component: PermisoDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
       { path: 'rrhh/permisos/:id/editar', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.editar' } },
 
@@ -120,7 +112,7 @@ export const routes: Routes = [
       { path: 'rrhh/incapacidades/:id', component: IncapacidadDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/incapacidades/:id/editar', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.editar' } },
 
-      { path: 'configuracion/feriados', component: FeriadosComponent, canActivate: [permisoGuard], data: { permiso: 'roles.ver' } },
+      { path: 'configuracion/feriados', component: FeriadosComponent },
       
       { path: 'perfil', component: PerfilComponent },
 

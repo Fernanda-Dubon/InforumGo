@@ -44,8 +44,6 @@ export class ClientesComponent extends TablaBaseComponent implements OnInit {
   get puedeCrear(): boolean { return this.auth.tienePermiso('clientes.crear'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('clientes.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('clientes.eliminar'); }
-  get puedeActivar(): boolean { return this.auth.tienePermiso('clientes.activar'); }
-  get puedeInactivar(): boolean { return this.auth.tienePermiso('clientes.inactivar'); }
 
 
   ngOnInit(): void {

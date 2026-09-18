@@ -81,7 +81,7 @@
       </div>
     </div>
 
-    <div class="row g-3 mb-3" *ngIf="esEdicion">
+    <div class="row g-3 mb-3" *ngIf="esEdicion && puedeCambiarEstado">
       <div class="col-md-4">
         <label class="form-label" for="cliente-activo">Estado</label>
         <select id="cliente-activo" class="form-select" [(ngModel)]="activo" name="activo">

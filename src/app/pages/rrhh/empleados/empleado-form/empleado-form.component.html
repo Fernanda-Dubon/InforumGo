@@ -58,7 +58,7 @@
         <label class="form-label" for="empleado-fechaingreso">Fecha de Ingreso</label>
         <input id="empleado-fechaingreso" type="date" class="form-control" [(ngModel)]="fechaIngreso" name="fechaIngreso" title="Fecha de ingreso a la empresa (dd/mm/aaaa)" required>
       </div>
-      <div class="col-md-3" *ngIf="esEdicion">
+      <div class="col-md-3" *ngIf="esEdicion && puedeCambiarEstado">
         <label class="form-label" for="empleado-activo">Estado</label>
         <select id="empleado-activo" class="form-select" [(ngModel)]="activo" name="activo">
           <option [ngValue]="true">Activo</option>
