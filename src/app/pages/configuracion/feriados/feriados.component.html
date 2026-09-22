@@ -41,7 +41,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let f of feriados">
-          <td  data-label="Fecha" [attr.data-order]="f.fecha">{{ f.fecha | date:'dd/MM/yyyy' }}</td>
+          <td  data-label="Fecha" [attr.data-order]="f.fecha">{{ f.fecha | date:'dd/MM/yyyy':'UTC' }}</td>
           <td class="card-titulo">{{ f.nombre }}</td>
           <td class="col-actions">
             <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(f)">

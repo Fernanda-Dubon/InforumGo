@@ -31,8 +31,8 @@
         <tr *ngFor="let s of solicitudes">
           <td class="card-titulo">{{ s.nombre_completo }}</td>
           <td data-label="Departamento">{{ s.departamento_nombre }}</td>
-          <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy' }}</td>
-          <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Motivo">{{ s.motivo }}</td>
           <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
           <td data-label="Revisado Por">{{ s.revisado_por_nombre || '—' }}</td>
@@ -79,7 +79,7 @@
 
     <p class="text-muted" *ngIf="solicitudSeleccionada">
       Solicitud de <strong>{{ solicitudSeleccionada.nombre_completo }}</strong>,
-      del {{ solicitudSeleccionada.fecha_inicio | date:'dd/MM/yyyy' }} al {{ solicitudSeleccionada.fecha_fin | date:'dd/MM/yyyy' }}.
+      del {{ solicitudSeleccionada.fecha_inicio | date:'dd/MM/yyyy':'UTC' }} al {{ solicitudSeleccionada.fecha_fin | date:'dd/MM/yyyy':'UTC' }}.
     </p>
 
     <form (ngSubmit)="confirmarCambioEstado()">

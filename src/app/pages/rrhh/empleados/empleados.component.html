@@ -43,7 +43,7 @@
           <td class="card-titulo">{{ emp.nombre_completo }}</td>
           <td data-label="Correo">{{ emp.correo || '—' }}</td>
           <td data-label="Puesto">{{emp.puesto_nombre}}</td>
-          <td data-label="Fecha de Ingreso" [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Fecha de Ingreso" [attr.data-order]="emp.fecha_ingreso">{{ emp.fecha_ingreso | date:'dd/MM/yyyy':'UTC' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <a [routerLink]="['/rrhh/empleados', emp.id]" class="icon-btn" title="Ver" aria-label="Ver"><i class="bi bi-eye" aria-hidden="true"></i></a>

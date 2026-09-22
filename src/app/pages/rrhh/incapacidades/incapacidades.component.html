@@ -34,8 +34,8 @@
           <td data-label="Departamento">{{ i.departamento_nombre }}</td>
           <td data-label="Tipo">{{ i.tipo_incapacidad }}</td>
           <td data-label="N.º Incapacidad">{{ i.numero_incapacidad }}</td>
-          <td data-label="Del" [attr.data-order]="i.fecha_inicio">{{ i.fecha_inicio | date:'dd/MM/yyyy' }}</td>
-          <td data-label="Al" [attr.data-order]="i.fecha_fin">{{ i.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Del" [attr.data-order]="i.fecha_inicio">{{ i.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td data-label="Al" [attr.data-order]="i.fecha_fin">{{ i.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(i.estado)">{{ i.estado }}</span></td>
           <td data-label="Revisado Por">{{ i.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">
@@ -84,7 +84,7 @@
 
     <p class="text-muted" *ngIf="incapacidadSeleccionada">
       Incapacidad de <strong>{{ incapacidadSeleccionada.nombre_completo }}</strong>,
-      del {{ incapacidadSeleccionada.fecha_inicio | date:'dd/MM/yyyy' }} al {{ incapacidadSeleccionada.fecha_fin | date:'dd/MM/yyyy' }}.
+      del {{ incapacidadSeleccionada.fecha_inicio | date:'dd/MM/yyyy':'UTC' }} al {{ incapacidadSeleccionada.fecha_fin | date:'dd/MM/yyyy':'UTC' }}.
     </p>
 
     <form (ngSubmit)="confirmarCambioEstado()">

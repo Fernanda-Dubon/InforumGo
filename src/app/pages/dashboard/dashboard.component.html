@@ -61,7 +61,7 @@
           <span class="cumple-item">
             <i class="bi bi-balloon-fill" aria-hidden="true"></i>
             {{ c.nombre_completo }}
-            <em>({{ c.fecha_nacimiento | date:'dd/MM' }})</em>
+            <em>({{ c.fecha_nacimiento | date:'dd/MM':'UTC' }})</em>
           </span>
         </div>
       </div>
@@ -205,7 +205,7 @@
                 <td>{{ e.nombre_completo }}</td>
                 <td>{{ e.puesto_nombre }}</td>
                 <td>{{ e.departamento_nombre }}</td>
-                <td>{{ e.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
+                <td>{{ e.fecha_ingreso | date:'dd/MM/yyyy':'UTC' }}</td>
               </tr>
             </tbody>
           </table>
@@ -336,7 +336,7 @@
                     {{ a.tipo }}
                   </span>
                 </td>
-                <td>{{ a.hasta | date:'dd/MM/yyyy' }}</td>
+                <td>{{ a.hasta | date:'dd/MM/yyyy':'UTC' }}</td>
               </tr>
             </tbody>
           </table>
@@ -357,7 +357,7 @@
             <tbody>
               <tr *ngFor="let r of bloque.proximosRegresos">
                 <td>{{ r.nombre_completo }}</td>
-                <td>{{ r.fecha_fin | date:'dd/MM/yyyy' }}</td>
+                <td>{{ r.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
               </tr>
             </tbody>
           </table>

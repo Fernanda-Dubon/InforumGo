@@ -34,7 +34,7 @@
         <hr>
         <span class="form-label d-block">Proyección a futuro</span>
         <span class="detalle-valor">
-          El <strong>{{ miSaldo.fechaProximoAniversario | date:'dd/MM/yyyy' }}</strong> se generan <strong>{{ miSaldo.diasQueGanaraProximoAniversario }} días</strong> de vacaciones correspondientes al nuevo período.
+          El <strong>{{ miSaldo.fechaProximoAniversario | date:'dd/MM/yyyy':'UTC' }}</strong> se generan <strong>{{ miSaldo.diasQueGanaraProximoAniversario }} días</strong> de vacaciones correspondientes al nuevo período.
           Los días generados anteriormente deben utilizarse dentro de su período correspondiente y no se acumulan con estos <strong>{{ miSaldo.proyeccionDisponiblesProximoAniversario }} días</strong> nuevos.
         </span>
       </div>
@@ -62,8 +62,8 @@
         <tr *ngFor="let s of solicitudes">
           <td class="card-titulo">{{ s.nombre_completo }}</td>
           <td data-label="Departamento">{{ s.departamento_nombre }}</td>
-          <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy' }}</td>
-          <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Días">{{ s.dias_solicitados }}</td>
           <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
           <td data-label="Revisado por">{{ s.revisado_por_nombre || '—' }}</td>
@@ -110,7 +110,7 @@
 
     <p class="text-muted" *ngIf="solicitudSeleccionada">
       Solicitud de <strong>{{ solicitudSeleccionada.nombre_completo }}</strong>,
-      del {{ solicitudSeleccionada.fecha_inicio | date:'dd/MM/yyyy' }} al {{ solicitudSeleccionada.fecha_fin | date:'dd/MM/yyyy' }} ({{ solicitudSeleccionada.dias_solicitados }} días).
+      del {{ solicitudSeleccionada.fecha_inicio | date:'dd/MM/yyyy':'UTC' }} al {{ solicitudSeleccionada.fecha_fin | date:'dd/MM/yyyy':'UTC' }} ({{ solicitudSeleccionada.dias_solicitados }} días).
     </p>
 
     <form (ngSubmit)="confirmarCambioEstado()">

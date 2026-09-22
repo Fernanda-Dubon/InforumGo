@@ -27,9 +27,9 @@
       <tbody>
         <tr *ngFor="let r of registros">
           <td class="card-titulo">{{ r.nombre_completo }} <br><small class="text-muted">{{ r.departamento_nombre }}</small></td>
-          <td data-label="Feriado trabajado" [attr.data-order]="r.fecha_feriado_trabajado">{{ r.fecha_feriado_trabajado | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Feriado trabajado" [attr.data-order]="r.fecha_feriado_trabajado">{{ r.fecha_feriado_trabajado | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(r.estado)">{{ r.estado }}</span></td>
-          <td data-label="Fecha de descanso">{{ r.fecha_uso ? (r.fecha_uso | date:'dd/MM/yyyy') : '—' }}</td>
+          <td data-label="Fecha de descanso">{{ r.fecha_uso ? (r.fecha_uso | date:'dd/MM/yyyy':'UTC') : '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
               <button *ngIf="puedeCanjear && r.estado === 'Disponible'" class="icon-btn icon-btn-aprobar"
@@ -71,7 +71,7 @@
         <label class="form-label" for="comp-feriado">Feriado trabajado</label>
         <select class="form-select" id="comp-feriado" [(ngModel)]="feriadoSeleccionado" name="feriado" required>
           <option value="" disabled>Selecciona el feriado</option>
-          <option *ngFor="let f of feriados" [value]="f.fecha.substring(0,10)">{{ f.nombre }} ({{ f.fecha | date:'dd/MM/yyyy' }})</option>
+          <option *ngFor="let f of feriados" [value]="f.fecha.substring(0,10)">{{ f.nombre }} ({{ f.fecha | date:'dd/MM/yyyy':'UTC' }})</option>
         </select>
         <small class="text-muted">Solo se pueden elegir fechas ya registradas en Feriados</small>
       </div>
@@ -104,7 +104,7 @@
     </div>
 
     <p class="text-muted" *ngIf="registroACanjear">
-      {{ registroACanjear.nombre_completo }} trabajó el feriado del {{ registroACanjear.fecha_feriado_trabajado | date:'dd/MM/yyyy' }}.
+      {{ registroACanjear.nombre_completo }} trabajó el feriado del {{ registroACanjear.fecha_feriado_trabajado | date:'dd/MM/yyyy':'UTC' }}.
       Elige el día en que descansará a cambio.
     </p>
 

@@ -25,11 +25,11 @@
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Fecha Inicio</span>
-        <span class="detalle-valor">{{ solicitud.fecha_inicio | date:'dd/MM/yyyy' }}</span>
+        <span class="detalle-valor">{{ solicitud.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</span>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Fecha Fin</span>
-        <span class="detalle-valor">{{ solicitud.fecha_fin | date:'dd/MM/yyyy' }}</span>
+        <span class="detalle-valor">{{ solicitud.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</span>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Horario</span>

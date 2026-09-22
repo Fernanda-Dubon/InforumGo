@@ -34,7 +34,7 @@
         </div>
         <div class="col-md-6">
           <span class="form-label d-block">Fecha de Nacimiento</span>
-          <span class="detalle-valor">{{ empleado.fecha_nacimiento ? (empleado.fecha_nacimiento | date:'dd/MM/yyyy') : '—' }}</span>
+          <span class="detalle-valor">{{ empleado.fecha_nacimiento ? (empleado.fecha_nacimiento | date:'dd/MM/yyyy':'UTC') : '—' }}</span>
         </div>
         <div class="col-md-6">
           <span class="form-label d-block">Género</span>
@@ -46,7 +46,7 @@
         </div>
         <div class="col-md-6">
           <span class="form-label d-block">Fecha de Ingreso</span>
-          <span class="detalle-valor">{{ empleado.fecha_ingreso | date:'dd/MM/yyyy' }}</span>
+          <span class="detalle-valor">{{ empleado.fecha_ingreso | date:'dd/MM/yyyy':'UTC' }}</span>
         </div>
         <div class="col-md-6">
           <span class="form-label d-block">Estado</span>
@@ -108,8 +108,8 @@
       </thead>
       <tbody>
         <tr *ngFor="let p of permisos">
-          <td>{{ p.fecha_inicio | date:'dd/MM/yyyy' }}</td>
-          <td>{{ p.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td>{{ p.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td>{{ p.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td>{{ p.motivo }}</td>
           <td><span class="badge-tz" [ngClass]="badgeClass(p.estado)">{{ p.estado }}</span></td>
           <td>{{ p.revisado_por_nombre || '—' }}</td>
@@ -143,8 +143,8 @@
         <tr *ngFor="let inc of incapacidades">
           <td>{{ inc.tipo_incapacidad }}</td>
           <td>{{ inc.numero_incapacidad }}</td>
-          <td>{{ inc.fecha_inicio | date:'dd/MM/yyyy' }}</td>
-          <td>{{ inc.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td>{{ inc.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td>{{ inc.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td><span class="badge-tz" [ngClass]="badgeClass(inc.estado)">{{ inc.estado }}</span></td>
           <td>{{ inc.revisado_por_nombre || '—' }}</td>
         </tr>
@@ -171,7 +171,7 @@
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Próximo aniversario</span>
-        <span class="detalle-valor">{{ saldoVacaciones.fechaProximoAniversario | date:'dd/MM/yyyy' }} (+{{ saldoVacaciones.diasQueGanaraProximoAniversario }} días)</span>
+        <span class="detalle-valor">{{ saldoVacaciones.fechaProximoAniversario | date:'dd/MM/yyyy':'UTC' }} (+{{ saldoVacaciones.diasQueGanaraProximoAniversario }} días)</span>
       </div>
     </div>
 
@@ -193,8 +193,8 @@
       </thead>
       <tbody>
         <tr *ngFor="let v of vacaciones">
-          <td>{{ v.fecha_inicio | date:'dd/MM/yyyy' }}</td>
-          <td>{{ v.fecha_fin | date:'dd/MM/yyyy' }}</td>
+          <td>{{ v.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td>{{ v.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td>{{ v.dias_solicitados }}</td>
           <td><span class="badge-tz" [ngClass]="badgeClass(v.estado)">{{ v.estado }}</span></td>
           <td>{{ v.revisado_por_nombre || '—' }}</td>
