@@ -42,6 +42,7 @@ export class DiasCompensatoriosComponent extends TablaBaseComponent implements O
   fechaUso = '';
   canjeando = false;
   errorCanje = '';
+  hoy = new Date().toISOString().substring(0, 10);
 
   constructor(
     private diasCompensatoriosService: DiasCompensatoriosService,
@@ -146,6 +147,11 @@ export class DiasCompensatoriosComponent extends TablaBaseComponent implements O
     this.errorCanje = '';
     if (!this.registroACanjear || !this.fechaUso) {
       this.errorCanje = 'Debes indicar la fecha en que se usará el día';
+      return;
+    }
+
+    if (this.fechaUso < this.hoy) {
+      this.errorCanje = 'La fecha de canje no puede ser anterior a hoy';
       return;
     }
 
