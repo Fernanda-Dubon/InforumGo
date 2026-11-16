@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
@@ -6,6 +6,7 @@ import { AnunciosService, MAX_ARCHIVOS_ANUNCIO, MAX_TAMANO_ARCHIVO_MB, EXTENSION
 import { AnuncioArchivo } from '../../../../core/models/anuncio.model';
 import { CalendarioAusenciasService } from '../../../../core/calendario-ausencias.service';
 import { AuthService } from '../../../../core/auth.service';
+import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { DepartamentoVisible } from '../../../../core/models/calendario-ausencia.model';
 
 @Component({
@@ -21,6 +22,7 @@ export class AnuncioFormComponent implements OnInit {
   // Destinatarios: "Todos los departamentos" (solo Admin/RRHH) o una combinación de departamentos
   paraTodos = false;
   departamentoIds: number[] = [];
+  listaAbierta = false; // lista desplegable de departamentos
   fechaPublicacion = ''; // datetime-local
 
   departamentos: DepartamentoVisible[] = [];
@@ -45,7 +47,8 @@ export class AnuncioFormComponent implements OnInit {
     private calendarioService: CalendarioAusenciasService,
     private auth: AuthService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private alertDialog: AlertDialogService
   ) {}
 
   // Mismo permiso que usa el backend para decidir si puede enviar a "Todas
@@ -92,6 +95,43 @@ export class AnuncioFormComponent implements OnInit {
       this.fechaPublicacion = this.aDatetimeLocal(new Date().toISOString());
       this.cargando = false;
     }
+  }
+
+  // Texto que se ve en el botón de la lista desplegable
+  get resumenDestinatarios(): string {
+    if (this.paraTodos) return 'Todos los departamentos';
+    const nombres = this.departamentos.filter(d => this.departamentoIds.includes(d.id)).map(d => d.nombre);
+    return nombres.length > 0 ? nombres.join(', ') : 'Selecciona uno o más departamentos';
+  }
+
+  alternarLista(): void {
+    this.listaAbierta = !this.listaAbierta;
+  }
+
+  // Cierra la lista al hacer clic fuera de ella o al presionar Escape
+  @HostListener('document:click', ['$event'])
+  cerrarListaAlHacerClicFuera(event: Event): void {
+    if (this.listaAbierta && !(event.target as HTMLElement).closest('.destinatarios')) {
+      this.listaAbierta = false;
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  cerrarListaConEscape(): void {
+    this.listaAbierta = false;
+  }
+
+  // Quienes no tienen usuario no ven el anuncio ni reciben el correo: se avisa quiénes son.
+  private async avisarEmpleadosSinUsuario(mensaje: string, nombres: string[]): Promise<void> {
+    if (nombres.length === 0) return;
+
+    const maximo = 8;
+    const lista = nombres.slice(0, maximo).join(', ') + (nombres.length > maximo ? ` y ${nombres.length - maximo} más` : '');
+    await this.alertDialog.alerta({
+      titulo: mensaje,
+      variante: 'info',
+      mensaje: `Estos empleados de los departamentos seleccionados no tienen usuario en la plataforma, por lo que no recibirán el correo ni podrán ver el anuncio: ${lista}.`
+    });
   }
 
   estaSeleccionado(id: number): boolean {
@@ -197,7 +237,10 @@ export class AnuncioFormComponent implements OnInit {
       : this.anunciosService.crear(payload);
 
     peticion.subscribe({
-      next: () => this.router.navigate(['/novedades/anuncios']),
+      next: async (res) => {
+        await this.avisarEmpleadosSinUsuario(res.mensaje, res.sinUsuario || []);
+        this.router.navigate(['/novedades/anuncios']);
+      },
       error: (err) => {
         this.guardando = false;
         this.errorMensaje = err?.error?.mensaje || 'Ocurrió un error al guardar';

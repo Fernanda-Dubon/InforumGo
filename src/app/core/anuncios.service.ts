@@ -14,6 +14,12 @@ export interface AnuncioPayload {
   archivosAEliminar?: number[];     // ids de adjuntos existentes que se quitan (solo al editar)
 }
 
+// Respuesta al crear/editar: incluye los empleados de los departamentos destino que no tienen usuario
+export interface AnuncioGuardado {
+  mensaje: string;
+  sinUsuario?: string[];
+}
+
 // Límites y tipos que acepta el backend para los adjuntos
 export const MAX_ARCHIVOS_ANUNCIO = 5;
 export const MAX_TAMANO_ARCHIVO_MB = 10;
@@ -45,12 +51,12 @@ export class AnunciosService {
     return formData;
   }
 
-  crear(payload: AnuncioPayload): Observable<{ id: number; mensaje: string }> {
-    return this.http.post<{ id: number; mensaje: string }>(this.apiUrl, this.armarFormData(payload));
+  crear(payload: AnuncioPayload): Observable<AnuncioGuardado & { id: number }> {
+    return this.http.post<AnuncioGuardado & { id: number }>(this.apiUrl, this.armarFormData(payload));
   }
 
-  actualizar(id: number, payload: AnuncioPayload): Observable<{ mensaje: string }> {
-    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}`, this.armarFormData(payload));
+  actualizar(id: number, payload: AnuncioPayload): Observable<AnuncioGuardado> {
+    return this.http.put<AnuncioGuardado>(`${this.apiUrl}/${id}`, this.armarFormData(payload));
   }
 
   eliminar(id: number): Observable<{ mensaje: string }> {

@@ -14,26 +14,34 @@
       <input id="anuncio-titulo" type="text" class="form-control" placeholder="Ej: Actualización de horario" [(ngModel)]="titulo" name="titulo" required>
     </div>
 
-    <div class="mb-3">
-      <span class="form-label d-block" id="anuncio-destinatarios-label">Enviar a</span>
+    <div class="mb-3 destinatarios">
+      <label class="form-label" for="anuncio-destinatarios">Enviar a</label>
 
-      <div class="destinatarios" role="group" aria-labelledby="anuncio-destinatarios-label">
-        <div class="form-check" *ngIf="veTodaLaEmpresa">
-          <input class="form-check-input" type="checkbox" id="anuncio-todos"
-                 [ngModel]="paraTodos" (ngModelChange)="alternarTodos($event)" name="paraTodos">
-          <label class="form-check-label fw-semibold" for="anuncio-todos">Todos los departamentos</label>
-        </div>
+      <button type="button" id="anuncio-destinatarios" class="form-select destinatarios-boton"
+              aria-haspopup="listbox" [attr.aria-expanded]="listaAbierta" (click)="alternarLista()">
+        <span class="destinatarios-resumen" [class.text-muted]="!paraTodos && departamentoIds.length === 0">{{ resumenDestinatarios }}</span>
+      </button>
 
-        <div class="form-check" *ngFor="let d of departamentos">
-          <input class="form-check-input" type="checkbox" [id]="'anuncio-depto-' + d.id"
-                 [checked]="estaSeleccionado(d.id)" [disabled]="paraTodos"
+      <div class="destinatarios-lista" role="listbox" aria-multiselectable="true" *ngIf="listaAbierta">
+        <label class="destinatarios-opcion destinatarios-opcion-todos" *ngIf="veTodaLaEmpresa">
+          <input class="form-check-input" type="checkbox" [checked]="paraTodos"
+                 (change)="alternarTodos($any($event.target).checked)">
+          <span>Todos los departamentos</span>
+        </label>
+
+        <label class="destinatarios-opcion" *ngFor="let d of departamentos" [class.destinatarios-opcion-inactiva]="paraTodos">
+          <input class="form-check-input" type="checkbox" [checked]="estaSeleccionado(d.id)" [disabled]="paraTodos"
                  (change)="alternarDepartamento(d.id, $any($event.target).checked)">
-          <label class="form-check-label" [for]="'anuncio-depto-' + d.id">{{ d.nombre }}</label>
-        </div>
+          <span>{{ d.nombre }}</span>
+        </label>
       </div>
 
       <small class="text-muted d-block mt-1" *ngIf="!veTodaLaEmpresa">Solo puedes enviar anuncios a los departamentos que lideras</small>
       <small class="text-muted d-block mt-1" *ngIf="veTodaLaEmpresa">Marca uno o varios departamentos, o "Todos los departamentos"</small>
+      <small class="text-muted d-block mt-1">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Solo las personas con usuario en la plataforma pueden ver el anuncio y recibir el aviso por correo.
+      </small>
     </div>
 
     <div class="row g-3 mb-3">
