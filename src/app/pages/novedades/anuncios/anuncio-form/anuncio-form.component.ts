@@ -18,7 +18,9 @@ import { DepartamentoVisible } from '../../../../core/models/calendario-ausencia
 export class AnuncioFormComponent implements OnInit {
   titulo = '';
   contenido = '';
-  departamentoId: number | null = null; // null = "Todos" (solo disponible para Admin/RRHH)
+  // Destinatarios: "Todos los departamentos" (solo Admin/RRHH) o una combinación de departamentos
+  paraTodos = false;
+  departamentoIds: number[] = [];
   fechaPublicacion = ''; // datetime-local
 
   departamentos: DepartamentoVisible[] = [];
@@ -63,7 +65,7 @@ export class AnuncioFormComponent implements OnInit {
         this.departamentos = data;
         // Si es Jefe de área y solo lidera un departamento, lo preselecciona.
         if (!this.veTodaLaEmpresa && data.length === 1 && !this.esEdicion) {
-          this.departamentoId = data[0].id;
+          this.departamentoIds = [data[0].id];
         }
       },
       error: () => {}
@@ -74,7 +76,8 @@ export class AnuncioFormComponent implements OnInit {
         next: (a) => {
           this.titulo = a.titulo;
           this.contenido = a.contenido;
-          this.departamentoId = a.departamento_id;
+          this.departamentoIds = [...(a.departamento_ids || [])];
+          this.paraTodos = this.departamentoIds.length === 0;
           this.fechaPublicacion = this.aDatetimeLocal(a.fecha_publicacion);
           this.archivosExistentes = a.archivos || [];
           if (new Date(a.fecha_publicacion) < new Date()) {
@@ -85,9 +88,26 @@ export class AnuncioFormComponent implements OnInit {
         error: () => { this.cargando = false; this.errorMensaje = 'No se pudo cargar el anuncio'; }
       });
     } else {
+      this.paraTodos = this.veTodaLaEmpresa; // por defecto, como antes: "Todas las secciones"
       this.fechaPublicacion = this.aDatetimeLocal(new Date().toISOString());
       this.cargando = false;
     }
+  }
+
+  estaSeleccionado(id: number): boolean {
+    return this.departamentoIds.includes(id);
+  }
+
+  alternarDepartamento(id: number, marcado: boolean): void {
+    this.departamentoIds = marcado
+      ? [...this.departamentoIds, id]
+      : this.departamentoIds.filter(d => d !== id);
+  }
+
+  // Al marcar "Todos los departamentos" se descartan las selecciones individuales
+  alternarTodos(marcado: boolean): void {
+    this.paraTodos = marcado;
+    if (marcado) this.departamentoIds = [];
   }
 
   private aDatetimeLocal(iso: string): string {
@@ -147,8 +167,10 @@ export class AnuncioFormComponent implements OnInit {
       this.errorMensaje = 'El título y el contenido son obligatorios';
       return;
     }
-    if (!this.veTodaLaEmpresa && !this.departamentoId) {
-      this.errorMensaje = 'Debes seleccionar tu departamento';
+    if (!this.paraTodos && this.departamentoIds.length === 0) {
+      this.errorMensaje = this.veTodaLaEmpresa
+        ? 'Selecciona al menos un departamento o marca "Todos los departamentos"'
+        : 'Debes seleccionar al menos un departamento';
       return;
     }
     if (!this.fechaPublicacion) {
@@ -164,7 +186,7 @@ export class AnuncioFormComponent implements OnInit {
     const payload = {
       titulo: this.titulo.trim(),
       contenido: this.contenido.trim(),
-      departamentoId: this.departamentoId,
+      departamentoIds: this.paraTodos ? [] : this.departamentoIds,
       fechaPublicacion: new Date(this.fechaPublicacion).toISOString(),
       archivosNuevos: this.archivosNuevos,
       archivosAEliminar: this.archivosAEliminar

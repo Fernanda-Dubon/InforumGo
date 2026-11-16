@@ -36,12 +36,12 @@ export class AnuncioDetalleComponent implements OnInit {
   }
 
   // Igual que valida el backend: permiso de gestionar todos, ser el autor
-  // original, o liderar el departamento al que va dirigido el anuncio.
+  // original, o liderar todos los departamentos a los que va dirigido el anuncio.
   private puedeGestionarEsteAnuncio(): boolean {
     return !!this.anuncio && (
       this.auth.tienePermiso('anuncios.gestionar_todos')
       || this.anuncio.creado_por_usuario_id === this.auth.getUsuario()?.id
-      || this.auth.lideraDepartamento(this.anuncio.departamento_id)
+      || this.auth.lideraTodosLosDepartamentos(this.anuncio.departamento_ids)
     );
   }
 

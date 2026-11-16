@@ -99,6 +99,12 @@ export class AuthService {
     return !!departamentoId && this.getDepartamentosLiderados().includes(departamentoId);
   }
 
+  /** ¿Lidera TODOS los departamentos indicados? (lista vacía = "Todos": no aplica). */
+  lideraTodosLosDepartamentos(departamentoIds: number[] | null | undefined): boolean {
+    return !!departamentoIds && departamentoIds.length > 0
+      && departamentoIds.every(id => this.getDepartamentosLiderados().includes(id));
+  }
+
   /** ¿El usuario tiene el permiso?*/
   tienePermiso(codigo: string): boolean {
     return this.getPermisos().includes(codigo);

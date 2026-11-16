@@ -11,8 +11,8 @@ export interface Anuncio {
   id: number;
   titulo: string;
   contenido: string;
-  departamento_id: number | null;
-  departamento_nombre: string | null; // null = "Todas las secciones"
+  departamento_ids: number[];          // departamentos destino; [] = "Todos los departamentos"
+  departamento_nombre: string | null; // nombres separados por coma; null = "Todas las secciones"
   fecha_publicacion: string;
   fecha_edicion: string | null;
   autor_nombre: string;

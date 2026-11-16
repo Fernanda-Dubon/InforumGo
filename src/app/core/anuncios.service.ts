@@ -8,7 +8,7 @@ import { AlertDialogService } from './alert-dialog.service';
 export interface AnuncioPayload {
   titulo: string;
   contenido: string;
-  departamentoId: number | null;
+  departamentoIds: number[];        // departamentos destino; [] = todos los departamentos
   fechaPublicacion: string; // ISO datetime; si es futura, queda programado
   archivosNuevos?: File[];          // hasta 5 archivos en total por anuncio
   archivosAEliminar?: number[];     // ids de adjuntos existentes que se quitan (solo al editar)
@@ -38,7 +38,7 @@ export class AnunciosService {
     const formData = new FormData();
     formData.append('titulo', payload.titulo);
     formData.append('contenido', payload.contenido);
-    if (payload.departamentoId !== null) formData.append('departamentoId', String(payload.departamentoId));
+    payload.departamentoIds.forEach(id => formData.append('departamentoIds', String(id)));
     formData.append('fechaPublicacion', payload.fechaPublicacion);
     (payload.archivosNuevos || []).forEach(f => formData.append('archivos', f, f.name));
     (payload.archivosAEliminar || []).forEach(id => formData.append('eliminarArchivos', String(id)));

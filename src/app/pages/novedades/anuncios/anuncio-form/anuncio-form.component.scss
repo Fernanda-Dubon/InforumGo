@@ -23,3 +23,18 @@
     white-space: nowrap;
   }
 }
+
+.destinatarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .4rem 1rem;
+  padding: .75rem;
+  border: 1px solid var(--tz-border, #e3e7ee);
+  border-radius: 8px;
+
+  .form-check:first-child:has(#anuncio-todos) {
+    grid-column: 1 / -1;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--tz-border, #e3e7ee);
+  }
+}
