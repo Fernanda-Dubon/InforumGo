@@ -171,7 +171,8 @@
 }
 .tz-user-info { display: flex; flex-direction: column; overflow: hidden; }
 .tz-user-name { color: var(--tz-white); font-size: .85rem; font-weight: 600; }
-.tz-user-email {
+.tz-user-email,
+.tz-user-rol {
   color: rgba(255,255,255,.5);
   font-size: .72rem;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;

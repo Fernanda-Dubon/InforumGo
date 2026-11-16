@@ -41,6 +41,7 @@
     <div class="tz-user-info">
       <span class="tz-user-name">{{ currentUser.name }}</span>
       <span class="tz-user-email">{{ currentUser.email }}</span>
+      <span class="tz-user-rol" *ngIf="currentUser.rol">{{ currentUser.rol }}</span>
     </div>
     <span class="sr-only">Ir a Mi Perfil</span>
   </a>

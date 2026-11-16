@@ -59,7 +59,7 @@ export class SidebarComponent implements OnInit {
   ];
 
   sections: NavSection[] = [];
-  currentUser = { name: '', email: '' };
+  currentUser = { name: '', email: '', rol: '' };
   fotoUrl: string | null = null;
 
   constructor(
@@ -80,7 +80,8 @@ export class SidebarComponent implements OnInit {
     const usuario = this.auth.getUsuario();
     this.currentUser = {
       name: usuario?.nombre || '',
-      email: usuario?.email || ''
+      email: usuario?.email || '',
+      rol: usuario?.rolNombre || ''
     };
     this.fotoUrl = this.perfilService.urlFoto(usuario?.fotoPerfil || null);
   }
