@@ -84,3 +84,8 @@
   .anuncio-derecha { align-items: flex-start; flex-direction: row; width: 100%; justify-content: space-between; }
   .anuncio-fecha { text-align: left; }
 }
+.anuncio-adjunto-icono {
+  color: var(--tz-blue-600);
+  font-size: .85rem;
+  white-space: nowrap;
+}

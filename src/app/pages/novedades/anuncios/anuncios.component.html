@@ -26,6 +26,9 @@
         <div class="anuncio-titulo-row">
           <h3 class="anuncio-titulo">{{ a.titulo }}</h3>
           <span class="badge-tz warning" *ngIf="estaProgramado(a)">Programado</span>
+          <span class="anuncio-adjunto-icono" *ngIf="a.total_archivos" [title]="a.total_archivos + ' archivo(s) adjunto(s)'">
+            <i class="bi bi-paperclip" aria-hidden="true"></i> {{ a.total_archivos }}
+          </span>
         </div>
         <p class="anuncio-seccion">{{ seccion(a) }}</p>
         <p class="anuncio-previa">{{ previa(a.contenido) }}</p>

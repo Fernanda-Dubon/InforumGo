@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
-import { AnunciosService } from '../../../../core/anuncios.service';
+import { AnunciosService, MAX_ARCHIVOS_ANUNCIO, MAX_TAMANO_ARCHIVO_MB, EXTENSIONES_ARCHIVO_ANUNCIO } from '../../../../core/anuncios.service';
+import { AnuncioArchivo } from '../../../../core/models/anuncio.model';
 import { CalendarioAusenciasService } from '../../../../core/calendario-ausencias.service';
 import { AuthService } from '../../../../core/auth.service';
 import { DepartamentoVisible } from '../../../../core/models/calendario-ausencia.model';
@@ -28,6 +29,14 @@ export class AnuncioFormComponent implements OnInit {
 
   esEdicion = false;
   anuncioId: number | null = null;
+
+  // ---- Archivos adjuntos (hasta 5 en total por anuncio) ----
+  readonly maxArchivos = MAX_ARCHIVOS_ANUNCIO;
+  readonly maxMb = MAX_TAMANO_ARCHIVO_MB;
+  readonly extensionesPermitidas = EXTENSIONES_ARCHIVO_ANUNCIO;
+  archivosExistentes: AnuncioArchivo[] = []; // ya guardados en el anuncio (al editar)
+  archivosAEliminar: number[] = [];          // ids de los existentes que se quitarán al guardar
+  archivosNuevos: File[] = [];               // seleccionados y aún sin subir
 
   constructor(
     private anunciosService: AnunciosService,
@@ -67,6 +76,7 @@ export class AnuncioFormComponent implements OnInit {
           this.contenido = a.contenido;
           this.departamentoId = a.departamento_id;
           this.fechaPublicacion = this.aDatetimeLocal(a.fecha_publicacion);
+          this.archivosExistentes = a.archivos || [];
           if (new Date(a.fecha_publicacion) < new Date()) {
             this.hoy = this.fechaPublicacion;
           }
@@ -84,6 +94,50 @@ export class AnuncioFormComponent implements OnInit {
     const d = new Date(iso);
     const pad = (n: number) => n.toString().padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  // Cuántos adjuntos tendrá el anuncio si se guarda ahora
+  get totalArchivos(): number {
+    return this.archivosExistentes.length - this.archivosAEliminar.length + this.archivosNuevos.length;
+  }
+
+  get archivosExistentesVisibles(): AnuncioArchivo[] {
+    return this.archivosExistentes.filter(a => !this.archivosAEliminar.includes(a.id));
+  }
+
+  onArchivosSeleccionados(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const elegidos = Array.from(input.files || []);
+    input.value = ''; // permite volver a elegir el mismo archivo
+    this.errorMensaje = '';
+
+    const extensiones = this.extensionesPermitidas.split(',');
+    for (const f of elegidos) {
+      const ext = '.' + (f.name.split('.').pop() || '').toLowerCase();
+      if (!extensiones.includes(ext)) {
+        this.errorMensaje = `"${f.name}": solo se permiten archivos PDF, JPG, PNG, Word o Excel`;
+        return;
+      }
+      if (f.size > this.maxMb * 1024 * 1024) {
+        this.errorMensaje = `"${f.name}" supera el máximo de ${this.maxMb} MB por archivo`;
+        return;
+      }
+    }
+
+    if (this.totalArchivos + elegidos.length > this.maxArchivos) {
+      this.errorMensaje = `Un anuncio puede tener como máximo ${this.maxArchivos} archivos adjuntos`;
+      return;
+    }
+
+    this.archivosNuevos = [...this.archivosNuevos, ...elegidos];
+  }
+
+  quitarArchivoNuevo(indice: number): void {
+    this.archivosNuevos = this.archivosNuevos.filter((_, i) => i !== indice);
+  }
+
+  quitarArchivoExistente(id: number): void {
+    this.archivosAEliminar = [...this.archivosAEliminar, id];
   }
 
   guardar(): void {
@@ -111,7 +165,9 @@ export class AnuncioFormComponent implements OnInit {
       titulo: this.titulo.trim(),
       contenido: this.contenido.trim(),
       departamentoId: this.departamentoId,
-      fechaPublicacion: new Date(this.fechaPublicacion).toISOString()
+      fechaPublicacion: new Date(this.fechaPublicacion).toISOString(),
+      archivosNuevos: this.archivosNuevos,
+      archivosAEliminar: this.archivosAEliminar
     };
 
     const peticion = this.esEdicion && this.anuncioId

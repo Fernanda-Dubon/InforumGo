@@ -5,7 +5,7 @@ import { AnunciosService } from '../../../../core/anuncios.service';
 import { AuthService } from '../../../../core/auth.service';
 import { ConfirmDialogService } from '../../../../core/confirm-dialog.service';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
-import { Anuncio } from '../../../../core/models/anuncio.model';
+import { Anuncio, AnuncioArchivo } from '../../../../core/models/anuncio.model';
 
 @Component({
   selector: 'app-anuncio-detalle',
@@ -59,6 +59,17 @@ export class AnuncioDetalleComponent implements OnInit {
 
   get estaProgramado(): boolean {
     return !!this.anuncio && new Date(this.anuncio.fecha_publicacion) > new Date();
+  }
+
+  verArchivo(archivo: AnuncioArchivo): void {
+    if (this.anuncio) this.anunciosService.verArchivo(this.anuncio.id, archivo);
+  }
+
+  iconoArchivo(mime: string): string {
+    if (mime === 'application/pdf') return 'bi-file-earmark-pdf';
+    if (mime.startsWith('image/')) return 'bi-file-earmark-image';
+    if (mime.includes('sheet') || mime.includes('excel')) return 'bi-file-earmark-excel';
+    return 'bi-file-earmark-word';
   }
 
   iniciales(nombre: string): string {

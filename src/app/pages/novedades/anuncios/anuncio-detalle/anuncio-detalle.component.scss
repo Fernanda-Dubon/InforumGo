@@ -100,3 +100,38 @@
   padding-top: 16px;
   border-top: 1px solid var(--tz-gray-200);
 }
+.anuncio-adjuntos {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tz-gray-200);
+}
+
+.anuncio-adjuntos-titulo {
+  font-size: .9rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.anuncio-adjuntos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adjunto-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--tz-blue-600);
+  font-size: .92rem;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover span { text-decoration: underline; }
+}

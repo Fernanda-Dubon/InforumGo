@@ -1,3 +1,10 @@
+//Archivo adjunto de un anuncio (la ruta interna de Cloudinary no se expone)
+export interface AnuncioArchivo {
+  id: number;
+  nombre: string;
+  mime: string;
+}
+
 //Define la estructura del objeto Anuncio
 //Export permite usarlo en otros archivos
 export interface Anuncio { 
@@ -12,4 +19,6 @@ export interface Anuncio {
   autor_rol: string;
   creado_por_usuario_id: number;
   creado_en: string;
+  total_archivos?: number;   // viene en el listado
+  archivos?: AnuncioArchivo[]; // viene en el detalle
 }

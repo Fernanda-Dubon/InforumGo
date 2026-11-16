@@ -46,6 +46,18 @@
       <p *ngFor="let parrafo of anuncio.contenido.split('\n')">{{ parrafo }}</p>
     </div>
 
+    <div class="anuncio-adjuntos" *ngIf="anuncio.archivos && anuncio.archivos.length > 0">
+      <h3 class="anuncio-adjuntos-titulo"><i class="bi bi-paperclip" aria-hidden="true"></i> Archivos adjuntos</h3>
+      <ul class="anuncio-adjuntos-lista">
+        <li *ngFor="let archivo of anuncio.archivos">
+          <button type="button" class="adjunto-enlace" (click)="verArchivo(archivo)">
+            <i class="bi" [ngClass]="iconoArchivo(archivo.mime)" aria-hidden="true"></i>
+            <span>{{ archivo.nombre }}</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
     <p class="anuncio-post-cerrado">Este tema está cerrado para comentarios.</p>
   </div>
 </div>

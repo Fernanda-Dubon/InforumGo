@@ -35,6 +35,37 @@
       <textarea id="anuncio-contenido" class="form-control" rows="8" placeholder="Escribe el mensaje del anuncio..." [(ngModel)]="contenido" name="contenido" required></textarea>
     </div>
 
+    <div class="mb-3">
+      <label class="form-label" for="anuncio-archivos">Archivos adjuntos <span class="text-muted fw-normal">(opcional)</span></label>
+
+      <ul class="archivos-lista" *ngIf="archivosExistentesVisibles.length > 0 || archivosNuevos.length > 0">
+        <li *ngFor="let a of archivosExistentesVisibles">
+          <i class="bi bi-paperclip" aria-hidden="true"></i>
+          <span class="archivo-nombre">{{ a.nombre }}</span>
+          <button type="button" class="icon-btn icon-btn-eliminar" title="Quitar archivo" aria-label="Quitar archivo" (click)="quitarArchivoExistente(a.id)">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li *ngFor="let f of archivosNuevos; let i = index">
+          <i class="bi bi-paperclip" aria-hidden="true"></i>
+          <span class="archivo-nombre">{{ f.name }}</span>
+          <span class="badge-tz info">Nuevo</span>
+          <button type="button" class="icon-btn icon-btn-eliminar" title="Quitar archivo" aria-label="Quitar archivo" (click)="quitarArchivoNuevo(i)">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </li>
+      </ul>
+
+      <input id="anuncio-archivos" type="file" class="form-control" multiple
+             [attr.accept]="extensionesPermitidas"
+             [disabled]="totalArchivos >= maxArchivos"
+             (change)="onArchivosSeleccionados($event)">
+      <small class="text-muted">
+        Hasta {{ maxArchivos }} archivos (PDF, JPG, PNG, Word o Excel), máximo {{ maxMb }} MB cada uno.
+        Llevas {{ totalArchivos }} de {{ maxArchivos }}.
+      </small>
+    </div>
+
     <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
 
     <div class="d-flex gap-2">
