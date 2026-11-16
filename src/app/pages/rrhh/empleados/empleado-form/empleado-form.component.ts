@@ -131,18 +131,15 @@ export class EmpleadoFormComponent implements OnInit {
       return;
     }
 
-    const soloDigitosIdentidad = this.identidad.replace(/\D/g, '');
-    if (!/^[0-9\s-]+$/.test(this.identidad) || soloDigitosIdentidad.length < 13) {
-      this.errorMensaje = 'La identidad debe contener solo números, con al menos 13 dígitos';
+    // Formatos estandarizados: identidad 1111-2222-33333 y teléfono +504 9999-8888
+    if (!/^\d{4}-\d{4}-\d{5}$/.test(this.identidad.trim())) {
+      this.alertDialog.alerta('La identidad debe tener el formato 1111-2222-33333');
       return;
     }
 
-    if (this.telefono.trim()) {
-      const soloDigitosTelefono = this.telefono.replace(/\D/g, '');
-      if (!/^[0-9\s-]+$/.test(this.telefono) || soloDigitosTelefono.length < 8) {
-        this.errorMensaje = 'El teléfono debe contener solo números, con al menos 8 dígitos';
-        return;
-      }
+    if (this.telefono.trim() && !/^\+504 \d{4}-\d{4}$/.test(this.telefono.trim())) {
+      this.alertDialog.alerta('El teléfono debe tener el formato +504 9999-8888');
+      return;
     }
 
     if (this.correo.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.correo.trim())) {
