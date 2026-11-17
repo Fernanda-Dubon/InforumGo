@@ -16,6 +16,7 @@ export class LoginComponent {
   password = '';
   recuerdame = false;
   showPassword = false;
+  anio = new Date().getFullYear(); // año del copyright
   errorMensaje = '';
   cargando = false;
 

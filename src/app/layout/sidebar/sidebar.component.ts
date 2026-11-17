@@ -62,6 +62,7 @@ export class SidebarComponent implements OnInit {
   sections: NavSection[] = [];
   currentUser = { name: '', email: '', rol: '' };
   fotoUrl: string | null = null;
+  anio = new Date().getFullYear(); // año del copyright
 
   constructor(
     private auth: AuthService,

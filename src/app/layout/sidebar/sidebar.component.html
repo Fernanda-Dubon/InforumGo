@@ -1,6 +1,6 @@
 <aside id="menu-principal" class="tz-sidebar" [class.abierto]="layout.sidebarAbierto()" aria-label="Menú principal">
   <a routerLink="/dashboard" class="tz-brand" (click)="onLinkClick()">
-    <img src="assets/img/final.png" alt="InforumGo" class="tz-brand-mark">
+    <img src="assets/img/logo-inforumgo-blanco.png" alt="InforumGo" class="tz-brand-mark">
     <div class="tz-brand-text">
       <span class="tz-brand-name">Inforum<span class="brand-accent">Go</span></span>
       <span class="tz-brand-tag">Gestión RRHH &amp; Comercial</span>
@@ -49,4 +49,5 @@
   <button type="button" class="tz-logout" (click)="cerrarSesion()" aria-label="Cerrar sesión">
     <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión
   </button>
+  <p class="tz-copyright">&copy; {{ anio }} Fernanda Dubón.<br>Todos los derechos reservados.</p>
 </aside>

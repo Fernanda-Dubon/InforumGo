@@ -63,7 +63,7 @@
 .tz-brand-mark {
   width: 42px;
   height: 42px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: var(--tz-radius-sm);
   flex-shrink: 0;
 }
@@ -99,7 +99,7 @@
 
   &.active {
     background: var(--tz-yellow-500);
-    color: var(--tz-blue-900);
+    color: var(--tz-navy);
   }
 }
 
@@ -111,7 +111,7 @@
   font-size: .68rem;
   letter-spacing: .08em;
   font-weight: 700;
-  color: rgba(255,255,255,.42);
+  color: rgba(255,255,255,.6);
   padding: 10px 14px 6px;
 }
 .tz-dot {
@@ -136,7 +136,7 @@
   &:hover { background: rgba(255,255,255,.06); color: var(--tz-white); }
 
   &.active {
-    background: #f5b92e24;
+    background: #f59f1124;
     color: var(--tz-white);
     font-weight: 600;
 
@@ -193,5 +193,13 @@
   cursor: pointer;
   transition: background .15s ease;
 
-  &:hover { background: #F5B92E; color: var(--tz-white); }
+  &:hover { background: #F59F11; color: var(--tz-white); }
+}
+
+.tz-copyright {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: .66rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,.5);
 }

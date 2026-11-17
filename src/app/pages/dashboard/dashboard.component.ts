@@ -73,20 +73,20 @@ interface PuntoMes {
   y: number;
 }
 
-const COLORES_DONA = ['#1B4E85', '#F5B92E', '#2FAE6E', '#E15B5B', '#8A94A6'];
+const COLORES_DONA = ['#1B4E85', '#F59F11', '#2FAE6E', '#E15B5B', '#8A94A6'];
 
 const COLORES_ESTADO_CLIENTE: Record<string, string> = {
   'Nuevo': '#88e271',
   'Contactado': '#2563EB',
   'Interesado': '#2FAE6E',
   'Reunión Agendada': '#1B4E85',
-  'Seguimiento Pendiente': '#F5B92E',
+  'Seguimiento Pendiente': '#F59F11',
   'No Interesado': '#b82c2cc2'
 };
 
 const COLORES_TIPO_INCAPACIDAD: Record<string, string> = {
-  'Enfermedad': '#0e2a47',
-  'Accidente laboral': '#F5B92E',
+  'Enfermedad': '#082A49',
+  'Accidente laboral': '#F59F11',
   'Accidente externo': '#E76F51',
   'Maternidad': '#E88BAA'
 };
@@ -273,7 +273,7 @@ export class DashboardComponent implements OnInit {
     this.generoPlantilla = this.aSegmentos([
       { etiqueta: 'Femenino', valor: activos.filter(e => e.genero === 'Femenino').length },
       { etiqueta: 'Masculino', valor: activos.filter(e => e.genero === 'Masculino').length }
-    ], ['#F5B92E', '#0e2a47']);
+    ], ['#F59F11', '#082A49']);
 
     this.calcularContrataciones(empleados);
 

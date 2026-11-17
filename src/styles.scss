@@ -4,16 +4,16 @@
    ============================================================ */
 :root {
   /* Azules */
-  --tz-blue-900: #0E2A47; /* sidebar / fondo oscuro */
+  --tz-blue-900: #082A49; /* títulos y textos fuertes */
   --tz-blue-800: #123A63; /* hover sidebar */
   --tz-blue-700: #1B4E85; /* primario */
   --tz-blue-600: #2563EB; /* primario acciones */
-  --tz-blue-100: #E8F0FB; /* fondos suaves */
+  --tz-blue-100: #E8EFFF; /* fondos suaves */
 
   /* Amarillo (acento) */
-  --tz-yellow-500: #F5B92E;
-  --tz-yellow-400: #FFCB47;
-  --tz-yellow-100: #FFF4DA;
+  --tz-yellow-500: #F59F11; /* naranja de la marca (el nombre "yellow" se conserva por compatibilidad) */
+  --tz-yellow-400: #FFB43A;
+  --tz-yellow-100: #FEF0D9;
 
   /* Grises */
   --tz-gray-900: #1F2937;
@@ -27,7 +27,7 @@
 
   /* Semánticos (cambian en modo oscuro). --tz-white se queda siempre blanco: es el texto sobre fondos oscuros. */
   --tz-surface: #FFFFFF;        /* tarjetas, ventanas emergentes, listas desplegables */
-  --tz-navy: #0E2A47;           /* fondos azul oscuro fijos (menú, botón al pasar el mouse) */
+  --tz-navy: #061C2D;           /* fondos azul oscuro fijos (menú, botón al pasar el mouse) y texto sobre naranja */
   --tz-primary: #1B4E85;        /* fondo de botones primarios (texto blanco encima) */
   --tz-warning-text: #8A6410;   /* texto sobre fondos amarillos suaves */
 
@@ -36,7 +36,7 @@
   --tz-warning: #E8A93A;
   --tz-danger: #E15B5B;
 
-  --tz-font-display: 'Sora', sans-serif;
+  --tz-font-display: 'Montserrat', sans-serif;
   --tz-font-body: 'Inter', sans-serif;
 
   --tz-radius: 12px;
@@ -51,21 +51,21 @@
    oscuros y viceversa), así que casi todo se adapta solo.
    ============================================================ */
 :root[data-bs-theme="dark"] {
-  --tz-blue-900: #DCE8F7;   /* títulos y textos fuertes (el fondo azul oscuro usa --tz-navy) */
+  --tz-blue-900: #FFFFFF;   /* títulos y textos fuertes (el fondo azul oscuro usa --tz-navy) */
   --tz-blue-700: #7FB0EA;
   --tz-blue-600: #6C9BFA;
-  --tz-blue-100: #1B3350;
+  --tz-blue-100: #15304D;
 
-  --tz-yellow-100: #3A2F12;
+  --tz-yellow-100: #3A2A0E;
   --tz-warning-text: #F0C466;
 
   --tz-gray-900: #E8ECF2;
-  --tz-gray-700: #C4CCD9;
-  --tz-gray-500: #98A4B8;
-  --tz-gray-300: #2B3C55;
-  --tz-gray-100: #0F1B2D;
+  --tz-gray-700: #E3E8F0;
+  --tz-gray-500: #C3CCDA;
+  --tz-gray-300: #24405A;
+  --tz-gray-100: #071623;
 
-  --tz-surface: #16263B;
+  --tz-surface: #0F2438;
 
   --tz-success: #3FC184;
   --tz-danger: #EE7676;
@@ -73,10 +73,10 @@
   --tz-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 
   /* Bootstrap: que sus componentes usen la misma paleta */
-  --bs-body-bg: #16263B;
+  --bs-body-bg: #0F2438;
   --bs-body-color: #E8ECF2;
-  --bs-border-color: #2B3C55;
-  --bs-secondary-color: #98A4B8;
+  --bs-border-color: #24405A;
+  --bs-secondary-color: #C3CCDA;
   --bs-emphasis-color: #FFFFFF;
 }
 
@@ -148,7 +148,7 @@ a { text-decoration: none; }
 .btn-tz-primary {
   background: var(--tz-yellow-500);
   border: none;
-  color: var(--tz-gray-900);
+  color: var(--tz-navy);
   font-weight: 600;
   border-radius: var(--tz-radius-sm);
   padding: .55rem 1.1rem;
@@ -159,13 +159,19 @@ a { text-decoration: none; }
 .btn-tz-accent {
   background: var(--tz-yellow-500);
   border: none;
-  color: var(--tz-blue-900);
+  color: var(--tz-navy);
   font-weight: 700;
   border-radius: var(--tz-radius-sm);
   padding: .55rem 1.1rem;
   transition: filter .15s ease;
 }
-.btn-tz-accent:hover { filter: brightness(0.95); color: var(--tz-blue-900); }
+.btn-tz-accent:hover { filter: brightness(0.95); color: var(--tz-navy); }
+
+/* Botones con Montserrat, como el sitio web de la marca */
+.btn, .btn-tz-primary, .btn-tz-accent, .btn-tz-ghost, .btn-tz-ghost-importar, .btn-volver,
+.confirm-botones button, .tz-logout {
+  font-family: var(--tz-font-display);
+}
 
 .btn-tz-ghost {
   background: transparent;
@@ -335,12 +341,13 @@ a { text-decoration: none; }
   }
 //Letra de paginación del DT
   .dt-paging .page-link {
-    color:cornflowerblue;
+    color: var(--tz-blue-700);
   }
 
   .dt-paging .page-item.active .page-link {
     background-color: var(--tz-primary);
     border-color: var(--tz-primary);
+    color: #fff;
   }
 
   .dt-info {
@@ -558,4 +565,18 @@ textarea:focus-visible,
 
   // Calendario: la etiqueta verde de vacaciones (verde fosforescente con texto oscuro) pasa a un verde suave
   .cal-tag.warning { background: rgba(63, 193, 132, .22); color: #8FE3B6; }
+}
+
+/* ---------- Modo oscuro: etiquetas y enlaces pequeños en blanco ---------- */
+:root[data-bs-theme="dark"] {
+  .page-eyebrow,
+  .see-all { color: #FFFFFF; }
+}
+
+/* ---------- Logo: en modo oscuro se usa la versión blanca ---------- */
+/* Cada lugar tiene dos <img>: .logo-claro (a color) y .logo-oscuro (blanco). */
+.logo-oscuro { display: none !important; object-fit: contain !important; }
+:root[data-bs-theme="dark"] {
+  .logo-claro { display: none !important; }
+  .logo-oscuro { display: block !important; }
 }
