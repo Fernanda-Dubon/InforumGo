@@ -10,7 +10,7 @@
 }
 
 .confirm-box {
-  background: #fff;
+  background: var(--tz-surface);
   border-radius: 16px;
   padding: 36px 32px 28px;
   width: 100%;
@@ -71,14 +71,14 @@
 }
 
 .btn-confirmar {
-  background: var(--tz-blue-700);
+  background: var(--tz-primary);
   color: #fff;
 
   &.peligro { background: var(--tz-danger, #e15b5b); }
 }
 
 .btn-cancelar {
-  background: var(--tz-blue-900, #38455c);
+  background: var(--tz-navy, #38455c);
   color: #fff;
 }
 

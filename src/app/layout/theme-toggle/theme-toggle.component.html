@@ -1,0 +1,5 @@
+<button type="button" class="tz-tema" role="switch" [attr.aria-checked]="tema.oscuro()" (click)="tema.alternar()">
+  <i class="bi" [ngClass]="tema.oscuro() ? 'bi-moon-stars-fill' : 'bi-moon-stars'" aria-hidden="true"></i>
+  <span class="tz-tema-texto">Modo oscuro</span>
+  <span class="tz-switch" [class.activo]="tema.oscuro()" aria-hidden="true"><span class="tz-switch-bola"></span></span>
+</button>

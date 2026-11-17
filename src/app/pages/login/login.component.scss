@@ -1,7 +1,7 @@
 .login-screen {
   min-height: 100vh;
   display: flex;
-  background: var(--tz-white);
+  background: var(--tz-surface);
 }
 
 .login-panel {
@@ -86,7 +86,7 @@
   padding: 60px;
   background:
     radial-gradient(circle at 20% 20%, rgba(245,185,46,.18), transparent 45%),
-    linear-gradient(160deg, var(--tz-blue-900) 0%, #0A2038 100%);
+    linear-gradient(160deg, var(--tz-navy) 0%, #0A2038 100%);
   color: var(--tz-white);
 }
 

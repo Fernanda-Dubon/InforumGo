@@ -27,7 +27,7 @@
   font-size: 1.15rem;
   flex-shrink: 0;
 
-  &.accent { background: var(--tz-yellow-100); color: #8A6410; }
+  &.accent { background: var(--tz-yellow-100); color: var(--tz-warning-text); }
 }
 
 .kpi-value { font-family: var(--tz-font-display); font-size: 1.4rem; color: var(--tz-blue-900); font-weight: 800; }

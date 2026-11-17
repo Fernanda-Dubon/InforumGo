@@ -5,6 +5,15 @@
   <meta charset="utf-8">
   <title>InforumGo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Tema guardado (claro por defecto). Se aplica antes de cargar los estilos para evitar un parpadeo.
+    try {
+      if (localStorage.getItem('inforumgo-tema') === 'oscuro') {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    } catch (e) {}
+  </script>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 
   <!-- Google Fonts -->

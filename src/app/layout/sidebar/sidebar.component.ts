@@ -5,6 +5,7 @@ import { AuthService } from '../../core/auth.service';
 import { PerfilService } from '../../core/perfil.service';
 import { ConfirmDialogService } from '../../core/confirm-dialog.service';
 import { LayoutService } from '../../core/layout.service';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
 interface NavLink { label: string; path: string; icon: string; permiso?: string; }
 interface NavSection { title: string; links: NavLink[]; }
@@ -12,7 +13,7 @@ interface NavSection { title: string; links: NavLink[]; }
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, ThemeToggleComponent],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })

@@ -60,7 +60,7 @@
 .cal-feriado-label {
   font-size: .64rem;
   font-weight: 700;
-  color: #8A6410;
+  color: var(--tz-warning-text);
   display: flex;
   align-items: center;
   gap: 3px;
@@ -104,7 +104,7 @@
   z-index: 1000;
 }
 .modal-box {
-  background: #fff;
+  background: var(--tz-surface);
   border-radius: 12px;
   padding: 24px;
   width: 100%;

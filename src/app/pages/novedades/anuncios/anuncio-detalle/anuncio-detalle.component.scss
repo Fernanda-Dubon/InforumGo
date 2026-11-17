@@ -1,5 +1,5 @@
 .anuncio-post {
-  background: #fff;
+  background: var(--tz-surface);
   border: 1px solid var(--tz-gray-200);
   border-radius: 12px;
   padding: 24px;
@@ -61,7 +61,7 @@
   margin-top: 2px;
 }
 
-.text-programado { color: #8A6410; font-weight: 600; }
+.text-programado { color: var(--tz-warning-text); font-weight: 600; }
 
 .anuncio-post-acciones {
   display: flex;

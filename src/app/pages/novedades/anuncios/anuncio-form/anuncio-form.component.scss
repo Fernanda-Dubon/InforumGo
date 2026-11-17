@@ -48,7 +48,7 @@
   margin-top: 2px;
   max-height: 240px;
   overflow-y: auto;
-  background: #fff;
+  background: var(--tz-surface);
   border: 1px solid var(--tz-border, #e3e7ee);
   border-radius: 8px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .12);

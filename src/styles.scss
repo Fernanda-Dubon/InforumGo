@@ -25,6 +25,12 @@
   /* Blanco */
   --tz-white: #FFFFFF;
 
+  /* Semánticos (cambian en modo oscuro). --tz-white se queda siempre blanco: es el texto sobre fondos oscuros. */
+  --tz-surface: #FFFFFF;        /* tarjetas, ventanas emergentes, listas desplegables */
+  --tz-navy: #0E2A47;           /* fondos azul oscuro fijos (menú, botón al pasar el mouse) */
+  --tz-primary: #1B4E85;        /* fondo de botones primarios (texto blanco encima) */
+  --tz-warning-text: #8A6410;   /* texto sobre fondos amarillos suaves */
+
   /* Estados */
   --tz-success: #2FAE6E;
   --tz-warning: #E8A93A;
@@ -36,6 +42,42 @@
   --tz-radius: 12px;
   --tz-radius-sm: 8px;
   --tz-shadow: 0 8px 24px rgba(14, 42, 71, 0.08);
+}
+
+/* ============================================================
+   Modo oscuro (data-bs-theme="dark" en <html>, ver ThemeService)
+   Bootstrap 5.3 oscurece sus propios componentes; aquí se redefinen
+   los tokens propios. Los grises se invierten (los "claros" pasan a
+   oscuros y viceversa), así que casi todo se adapta solo.
+   ============================================================ */
+:root[data-bs-theme="dark"] {
+  --tz-blue-900: #DCE8F7;   /* títulos y textos fuertes (el fondo azul oscuro usa --tz-navy) */
+  --tz-blue-700: #7FB0EA;
+  --tz-blue-600: #6C9BFA;
+  --tz-blue-100: #1B3350;
+
+  --tz-yellow-100: #3A2F12;
+  --tz-warning-text: #F0C466;
+
+  --tz-gray-900: #E8ECF2;
+  --tz-gray-700: #C4CCD9;
+  --tz-gray-500: #98A4B8;
+  --tz-gray-300: #2B3C55;
+  --tz-gray-100: #0F1B2D;
+
+  --tz-surface: #16263B;
+
+  --tz-success: #3FC184;
+  --tz-danger: #EE7676;
+
+  --tz-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Bootstrap: que sus componentes usen la misma paleta */
+  --bs-body-bg: #16263B;
+  --bs-body-color: #E8ECF2;
+  --bs-border-color: #2B3C55;
+  --bs-secondary-color: #98A4B8;
+  --bs-emphasis-color: #FFFFFF;
 }
 
 * { box-sizing: border-box; }
@@ -95,7 +137,7 @@ a { text-decoration: none; }
 }
 
 .tz-card {
-  background: var(--tz-white);
+  background: var(--tz-surface);
   border: 1px solid var(--tz-gray-300);
   border-radius: var(--tz-radius);
   box-shadow: var(--tz-shadow);
@@ -112,7 +154,7 @@ a { text-decoration: none; }
   padding: .55rem 1.1rem;
   transition: background .15s ease;
 }
-.btn-tz-primary:hover { background: var(--tz-blue-900); color: var(--tz-white); }
+.btn-tz-primary:hover { background: var(--tz-navy); color: var(--tz-white); }
 
 .btn-tz-accent {
   background: var(--tz-yellow-500);
@@ -142,7 +184,7 @@ a { text-decoration: none; }
   font-weight: 600;
 }
 .btn-tz-ghost-importar:hover{
-  background: var(--tz-blue-700);
+  background: var(--tz-primary);
   color: rgb(254, 254, 254);
 }
 
@@ -222,7 +264,7 @@ a { text-decoration: none; }
   border-radius: 999px;
 }
 .badge-tz.success { background: rgba(47,174,110,.12); color: var(--tz-success); }
-.badge-tz.warning { background: rgba(232,169,58,.15); color: #8A6410; }
+.badge-tz.warning { background: rgba(232,169,58,.15); color: var(--tz-warning-text); }
 .badge-tz.danger  { background: rgba(225,91,91,.12); color: var(--tz-danger); }
 .badge-tz.info    { background: var(--tz-blue-100); color: var(--tz-blue-700); }
 .badge-tz.neutral { background: var(--tz-gray-100); color: var(--tz-gray-700); }
@@ -297,8 +339,8 @@ a { text-decoration: none; }
   }
 
   .dt-paging .page-item.active .page-link {
-    background-color: var(--tz-blue-700);
-    border-color: var(--tz-blue-700);
+    background-color: var(--tz-primary);
+    border-color: var(--tz-primary);
   }
 
   .dt-info {
@@ -446,7 +488,7 @@ textarea:focus-visible,
       border: 1px solid var(--tz-gray-300);
       border-radius: var(--tz-radius-sm, 10px);
       padding: 12px 14px;
-      background: #fff;
+      background: var(--tz-surface);
     }
 
     td {
@@ -496,4 +538,24 @@ textarea:focus-visible,
   .tz-card-body {
     overflow-x: visible;
   }
+}
+
+/* ---------- Ajustes específicos del modo oscuro ---------- */
+:root[data-bs-theme="dark"] {
+  // Botones de acción: los azul marino casi no se verían sobre una tarjeta oscura
+  .icon-btn:nth-child(1),
+  .icon-btn-ver { background-color: #3B4E6B; }
+  .icon-btn:nth-child(4) { background-color: #3B4E6B; }
+  .icon-btn:nth-child(2),
+  .icon-btn:nth-child(5) { background-color: #6B84A6; }
+
+  .btn-tz-ghost-importar { background: #2B3D58; }
+  .btn-tz-ghost:hover { background: #2B3D58; }
+  .btn-tz-ghost.btn-sm:hover { background-color: #2B3D58; }
+
+  // Botón "Cancelar" de las ventanas de confirmación (el azul marino se perdería sobre el fondo oscuro)
+  .btn-cancelar { background: #2B3D58; }
+
+  // Calendario: la etiqueta verde de vacaciones (verde fosforescente con texto oscuro) pasa a un verde suave
+  .cal-tag.warning { background: rgba(63, 193, 132, .22); color: #8FE3B6; }
 }
