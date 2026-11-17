@@ -7,6 +7,7 @@ import 'datatables.net-buttons-bs5';
 import 'datatables.net-buttons/js/buttons.html5';
 import 'datatables.net-buttons/js/buttons.print';
 
+import JSZip from 'jszip';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 
@@ -17,3 +18,6 @@ const vfs: any = (pdfFonts as any)?.default ?? pdfFonts;
 (pdfMake as any).addVirtualFileSystem(vfs);
 
 (window as any).pdfMake = pdfMake;
+
+// El botón de Excel (excelHtml5) arma el archivo .xlsx con JSZip, que lee de window.
+(window as any).JSZip = JSZip;

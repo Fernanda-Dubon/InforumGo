@@ -19,7 +19,7 @@ function limpiarCelda(data: any): any {
 }
 
 export interface OpcionesTabla {
-  /** Título que encabeza el PDF exportado. */
+  /** Título que encabeza el PDF y el Excel exportados (también es el nombre de la hoja de Excel). */
   titulo: string;
   /** Orden inicial. Por defecto: primera columna ascendente. */
   orden?: any[][];
@@ -44,6 +44,11 @@ export interface OpcionesTabla {
  * espera la respuesta del CDN antes de leer las filas del <tbody> y la tabla
  * puede quedar vacía; ver el comentario de datatables-lang.ts.
  */
+// Excel limita el nombre de la hoja a 31 caracteres y no admite  [ ] : * ? / \
+function nombreHoja(titulo: string): string {
+  return titulo.replace(/[\[\]:*?/\\]/g, ' ').trim().slice(0, 31) || 'Datos';
+}
+
 export function crearDtOptions(op: OpcionesTabla): any {
   const acciones = op.ultimaColumnaEsAcciones !== false;
 
@@ -71,6 +76,14 @@ export function crearDtOptions(op: OpcionesTabla): any {
         extend: 'copyHtml5',
         text: '<i class="bi bi-clipboard"></i> Copiar',
         className: 'btn-tz-ghost btn-sm',
+        exportOptions
+      },
+      {
+        extend: 'excelHtml5',
+        text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+        className: 'btn-tz-ghost btn-sm',
+        title: op.titulo,
+        sheetName: nombreHoja(op.titulo),
         exportOptions
       },
       {
