@@ -108,9 +108,9 @@ export class IncapacidadFormComponent implements OnInit {
   guardar(): void {
     this.errorMensaje = '';
 
-    if (!this.tipoIncapacidad || !this.numeroIncapacidad.trim() || !this.fechaInicio ||
-        !this.fechaFin || !this.diagnostico.trim()) {
-      this.errorMensaje = 'Todos los campos son obligatorios';
+    // El N.º de incapacidad es opcional
+    if (!this.tipoIncapacidad || !this.fechaInicio || !this.fechaFin || !this.diagnostico.trim()) {
+      this.errorMensaje = 'Todos los campos son obligatorios, excepto el N.º de incapacidad';
       return;
     }
     if (this.fechaInicio < this.hoy) {
