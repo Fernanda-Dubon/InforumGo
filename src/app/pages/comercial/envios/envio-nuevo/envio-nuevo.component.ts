@@ -18,6 +18,11 @@ export class EnvioNuevoComponent implements OnInit {
   plantillas: Plantilla[] = [];
   plantillaId: number | null = null;
 
+  /** La plantilla elegida (para avisar si lleva archivos adjuntos). */
+  get plantillaSeleccionada(): Plantilla | undefined {
+    return this.plantillas.find(p => p.id === this.plantillaId);
+  }
+
   destinatarios: DestinatarioDisponible[] = [];
   seleccionados = new Set<number>();
   cargandoDestinatarios = false;

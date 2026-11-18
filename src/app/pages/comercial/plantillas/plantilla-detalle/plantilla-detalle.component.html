@@ -1,0 +1,63 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Comercial</span>
+      <h1 class="page-title">Plantilla de Correo</h1>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a routerLink="/comercial/plantillas" class="btn-tz-ghost"><i class="bi bi-arrow-left"></i> Volver</a>
+      <button *ngIf="plantilla" type="button" class="btn-tz-ghost" (click)="descargarPdf()">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+      </button>
+      <a *ngIf="plantilla && puedeEditar" [routerLink]="['/comercial/plantillas', plantilla.id, 'editar']" class="btn-tz-primary">
+        <i class="bi bi-pencil"></i> Editar
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+  <div *ngIf="!cargando && !plantilla" class="alert alert-danger">No se pudo cargar la plantilla.</div>
+
+  <div class="tz-card tz-card-body" *ngIf="!cargando && plantilla as p">
+    <div class="plantilla-titulo-fila">
+      <h2 class="plantilla-nombre">{{ p.nombre }}</h2>
+      <span class="badge-tz" [ngClass]="p.activa ? 'success' : 'neutral'">{{ p.activa ? 'Activa' : 'Inactiva' }}</span>
+    </div>
+
+    <dl class="plantilla-datos">
+      <div>
+        <dt>Asunto</dt>
+        <dd>{{ p.asunto }}</dd>
+      </div>
+      <div>
+        <dt>Creada por</dt>
+        <dd>{{ p.creado_por_nombre || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Fecha de creación</dt>
+        <dd>{{ p.creado_en | date:'dd/MM/yyyy, HH:mm' }}</dd>
+      </div>
+    </dl>
+
+    <h3 class="plantilla-seccion">Cuerpo del correo</h3>
+    <div class="plantilla-cuerpo">{{ p.cuerpo }}</div>
+    <p class="plantilla-nota">
+      Los campos <code>{{ '{{nombre_empresa}}' }}</code> y <code>{{ '{{nombre_contacto}}' }}</code> se reemplazan
+      por los datos de cada cliente al enviarse.
+    </p>
+
+    <h3 class="plantilla-seccion">Archivos adjuntos</h3>
+    <p class="text-muted mb-0" *ngIf="!p.archivos || p.archivos.length === 0">Esta plantilla no tiene archivos adjuntos.</p>
+    <ul class="plantilla-archivos" *ngIf="p.archivos && p.archivos.length > 0">
+      <li *ngFor="let a of p.archivos">
+        <button type="button" class="archivo-enlace" (click)="verArchivo(a)">
+          <i class="bi" [ngClass]="iconoArchivo(a.mime)" aria-hidden="true"></i>
+          <span>{{ a.nombre }}</span>
+        </button>
+      </li>
+    </ul>
+    <p class="plantilla-nota" *ngIf="p.archivos && p.archivos.length > 0">
+      Estos archivos se adjuntan a cada correo que se envía con esta plantilla.
+    </p>
+  </div>
+</div>

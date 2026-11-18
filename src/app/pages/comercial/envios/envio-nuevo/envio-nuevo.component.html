@@ -16,6 +16,10 @@
         <option *ngFor="let p of plantillas" [ngValue]="p.id">{{ p.nombre }}</option>
       </select>
       <small class="text-muted">Solo se muestran las plantillas activas.</small>
+      <small class="d-block mt-1 text-info-emphasis" *ngIf="plantillaSeleccionada?.total_archivos">
+        <i class="bi bi-paperclip" aria-hidden="true"></i>
+        Esta plantilla incluye {{ plantillaSeleccionada?.total_archivos }} archivo(s) adjunto(s): se enviarán con cada correo.
+      </small>
     </div>
   </div>
 

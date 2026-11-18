@@ -43,6 +43,7 @@ import { AgendaSeguimientosComponent } from './pages/comercial/agenda-seguimient
 import { ConfiguracionComercialComponent } from './pages/comercial/configuracion-comercial/configuracion-comercial.component';
 import { PlantillasComponent } from './pages/comercial/plantillas/plantillas.component';
 import { PlantillaFormComponent } from './pages/comercial/plantillas/plantilla-form/plantilla-form.component';
+import { PlantillaDetalleComponent } from './pages/comercial/plantillas/plantilla-detalle/plantilla-detalle.component';
 import { EnviosComponent } from './pages/comercial/envios/envios.component';
 import { EnvioNuevoComponent } from './pages/comercial/envios/envio-nuevo/envio-nuevo.component';
 
@@ -118,6 +119,7 @@ export const routes: Routes = [
 
       { path: 'comercial/plantillas', component: PlantillasComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.ver' } },
       { path: 'comercial/plantillas/nueva', component: PlantillaFormComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.crear' } },
+      { path: 'comercial/plantillas/:id', component: PlantillaDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.ver' } },
       { path: 'comercial/plantillas/:id/editar', component: PlantillaFormComponent, canActivate: [permisoGuard], data: { permiso: 'plantillas.editar' } },
       { path: 'comercial/envios', component: EnviosComponent, canActivate: [permisoGuard], data: { permiso: 'envios.ver' } },
       { path: 'comercial/envios/nuevo', component: EnvioNuevoComponent, canActivate: [permisoGuard], data: { permiso: 'envios.crear' } },

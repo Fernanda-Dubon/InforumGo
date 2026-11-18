@@ -25,7 +25,12 @@
       </thead>
       <tbody>
         <tr *ngFor="let p of plantillas">
-          <td class="card-titulo">{{ p.nombre }}</td>
+          <td class="card-titulo">
+            <a [routerLink]="['/comercial/plantillas', p.id]" class="plantilla-enlace">{{ p.nombre }}</a>
+            <span class="adjunto-mini" *ngIf="p.total_archivos" [title]="p.total_archivos + ' archivo(s) adjunto(s)'">
+              <i class="bi bi-paperclip" aria-hidden="true"></i> {{ p.total_archivos }}
+            </span>
+          </td>
           <td data-label="Asunto">{{ p.asunto }}</td>
           <td data-label="Estado">
             <span class="badge-tz" [ngClass]="p.activa ? 'success' : 'neutral'">
@@ -34,15 +39,18 @@
           </td>
           <td class="col-actions">
             <div class="row-actions">
-              <a *ngIf="puedeEditar" [routerLink]="['/comercial/plantillas', p.id, 'editar']" class="icon-btn" title="Editar" aria-label="Editar">
+              <a [routerLink]="['/comercial/plantillas', p.id]" class="icon-btn accion-ver" title="Ver" aria-label="Ver">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </a>
+              <a *ngIf="puedeEditar" [routerLink]="['/comercial/plantillas', p.id, 'editar']" class="icon-btn accion-editar" title="Editar" aria-label="Editar">
                 <i class="bi bi-pencil" aria-hidden="true"></i>
               </a>
-              <button *ngIf="puedeCambiarEstado" class="icon-btn" (click)="alternarEstado(p)"
+              <button *ngIf="puedeCambiarEstado" class="icon-btn accion-estado" (click)="alternarEstado(p)"
                       [title]="p.activa ? 'Desactivar' : 'Activar'"
                       [attr.aria-label]="p.activa ? 'Desactivar' : 'Activar'">
                 <i class="bi" [ngClass]="p.activa ? 'bi-toggle-on' : 'bi-toggle-off'" aria-hidden="true"></i>
               </button>
-              <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(p)">
+              <button *ngIf="puedeEliminar" class="icon-btn icon-btn-eliminar accion-eliminar" title="Eliminar" aria-label="Eliminar" (click)="eliminar(p)">
                 <i class="bi bi-trash" aria-hidden="true"></i>
               </button>
             </div>

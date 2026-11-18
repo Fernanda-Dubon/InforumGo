@@ -1,0 +1,55 @@
+.plantilla-titulo-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.plantilla-nombre { font-size: 1.35rem; margin: 0; }
+
+.plantilla-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 24px;
+  margin: 0 0 22px;
+
+  dt { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--tz-gray-500); }
+  dd { margin: 2px 0 0; color: var(--tz-gray-900); }
+}
+
+.plantilla-seccion { font-size: 1rem; margin: 6px 0 10px; }
+
+.plantilla-cuerpo {
+  white-space: pre-wrap;
+  background: var(--tz-gray-100);
+  border: 1px solid var(--tz-gray-300);
+  border-radius: var(--tz-radius-sm);
+  padding: 14px 16px;
+  line-height: 1.55;
+}
+
+.plantilla-nota { font-size: .8rem; color: var(--tz-gray-500); margin: 8px 0 22px; }
+
+.plantilla-archivos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.archivo-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--tz-blue-600);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover span { text-decoration: underline; }
+}
