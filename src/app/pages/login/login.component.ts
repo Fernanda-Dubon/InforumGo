@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 
 @Component({
@@ -20,7 +20,15 @@ export class LoginComponent {
   errorMensaje = '';
   cargando = false;
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private auth: AuthService, private router: Router, private route: ActivatedRoute) {}
+
+  /** Pantalla a la que quería entrar antes de iniciar sesión (solo rutas internas de la aplicación). */
+  private destinoDespuesDeLogin(): string {
+    const pedido = this.route.snapshot.queryParamMap.get('redirigir');
+    const esRutaInterna = !!pedido && pedido.startsWith('/') && !pedido.startsWith('//') && !pedido.includes('\\')
+      && !pedido.startsWith('/login') && !pedido.includes('://');
+    return esRutaInterna ? pedido! : '/dashboard';
+  }
 
   onSubmit(): void {
     this.errorMensaje = '';
@@ -29,7 +37,7 @@ export class LoginComponent {
     this.auth.login(this.email, this.password, this.recuerdame).subscribe({
       next: () => {
         this.cargando = false;
-        this.router.navigate(['/dashboard']);
+        this.router.navigateByUrl(this.destinoDespuesDeLogin());
       },
       error: (err) => {
         this.cargando = false;

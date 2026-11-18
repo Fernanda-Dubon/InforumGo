@@ -54,6 +54,26 @@ export class AuthService {
     return !!this.getToken();
   }
 
+  /** ¿El token guardado ya venció? (lee su fecha de expiración; sin token o ilegible = no se considera vencido). */
+  tokenVencido(): boolean {
+    const token = this.getToken();
+    if (!token) return false;
+    try {
+      const carga = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return typeof carga.exp === 'number' && carga.exp * 1000 <= Date.now();
+    } catch {
+      return false;
+    }
+  }
+
+  /** Borra la sesión guardada sin navegar (la usa la guardia cuando el token ya venció). */
+  limpiarSesion(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('usuario');
+  }
+
   getUsuario(): UsuarioSesion | null {
     const data = localStorage.getItem('usuario') || sessionStorage.getItem('usuario');
     return data ? JSON.parse(data) : null;
