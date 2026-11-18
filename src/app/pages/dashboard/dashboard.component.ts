@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
@@ -24,6 +24,10 @@ interface Kpi {
   icon: string;
   detalle?: string;
   acento?: boolean;
+  /** Pantalla de donde sale el dato: al pulsar la tarjeta se navega ahí. */
+  ruta?: string;
+  /** Permiso que exige esa pantalla (si falta, la tarjeta no es clicable). */
+  permiso?: string;
 }
 
 /** Un bloque completo de "Ausencias y Solicitudes" ya listo para pintar —
@@ -191,6 +195,16 @@ export class DashboardComponent implements OnInit {
     return this.auth.tienePermiso('dashboard.ver_comercial');
   }
 
+  /** ¿Puede entrar a la pantalla de destino? Sin permiso, la tarjeta no se vuelve clicable. */
+  puedeIr(permiso?: string): boolean {
+    return !permiso || this.auth.tienePermiso(permiso);
+  }
+
+  /** Navega a la pantalla de donde sale el dato (los gráficos usan esto al pulsarlos). */
+  irA(ruta: string, permiso?: string): void {
+    if (this.puedeIr(permiso)) this.router.navigateByUrl(ruta);
+  }
+
   constructor(
     private auth: AuthService,
     private empleadosService: EmpleadosService,
@@ -199,7 +213,8 @@ export class DashboardComponent implements OnInit {
     private usuariosService: UsuariosService,
     private dashboardComercialService: DashboardComercialService,
     private dashboardRrhhExtraService: DashboardRrhhExtraService,
-    private dashboardEmpleadoService: DashboardEmpleadoService
+    private dashboardEmpleadoService: DashboardEmpleadoService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -239,26 +254,34 @@ export class DashboardComponent implements OnInit {
         label: 'Colaboradores activos',
         value: String(activos.length),
         icon: 'bi-people',
-        detalle: `${empleados.length} en total`
+        detalle: `${empleados.length} en total`,
+        ruta: '/rrhh/empleados',
+        permiso: 'empleados.ver'
       },
       {
         label: 'Departamentos',
         value: String(departamentos.length),
         icon: 'bi-diagram-3',
-        detalle: `${puestos.length} puestos definidos`
+        detalle: `${puestos.length} puestos definidos`,
+        ruta: '/rrhh/departamentos',
+        permiso: 'departamentos.ver'
       },
       {
         label: 'Antigüedad promedio',
         value: this.antiguedadPromedio(activos),
         icon: 'bi-hourglass-split',
-        detalle: 'de la plantilla activa'
+        detalle: 'de la plantilla activa',
+        ruta: '/rrhh/empleados',
+        permiso: 'empleados.ver'
       },
       ...(this.puedeVerUsuarios ? [{
         label: 'Usuarios del sistema',
         value: String(usuarios.length),
         icon: 'bi-person-gear',
         detalle: `${usuarios.filter(u => u.activo === 1).length} con acceso activo`,
-        acento: true
+        acento: true,
+        ruta: '/configuracion/usuarios',
+        permiso: 'usuarios.ver'
       }] : [])
     ];
 
@@ -296,10 +319,10 @@ export class DashboardComponent implements OnInit {
     const t = data.tarjetas;
 
     this.kpisComercial = [
-      { label: 'Empresas contactadas', value: String(t.empresasContactadas), icon: 'bi-building' },
-      { label: 'Llamadas realizadas', value: String(t.llamadasRealizadas), icon: 'bi-telephone' },
-      { label: 'Reuniones agendadas', value: String(t.reunionesAgendadas), icon: 'bi-calendar-check' },
-      { label: 'Clientes interesados', value: String(t.clientesInteresados), icon: 'bi-star', acento: true }
+      { label: 'Empresas contactadas', value: String(t.empresasContactadas), icon: 'bi-building', ruta: '/comercial/clientes', permiso: 'clientes.ver' },
+      { label: 'Llamadas realizadas', value: String(t.llamadasRealizadas), icon: 'bi-telephone', ruta: '/comercial/clientes', permiso: 'clientes.ver' },
+      { label: 'Reuniones agendadas', value: String(t.reunionesAgendadas), icon: 'bi-calendar-check', ruta: '/comercial/agenda', permiso: 'seguimientos.ver' },
+      { label: 'Clientes interesados', value: String(t.clientesInteresados), icon: 'bi-star', acento: true, ruta: '/comercial/clientes', permiso: 'clientes.ver' }
     ];
 
     this.clientesPorEstado = this.aSegmentos(
@@ -320,8 +343,8 @@ export class DashboardComponent implements OnInit {
 
     return {
       kpis: [
-        { label: 'Ausentes hoy', value: String(data.ausentesHoy.length), icon: 'bi-person-dash', acento: true },
-        { label: 'Solicitudes pendientes de aprobar', value: String(data.totalPendientes), icon: 'bi-hourglass-split' }
+        { label: 'Ausentes hoy', value: String(data.ausentesHoy.length), icon: 'bi-person-dash', acento: true, ruta: '/novedades/calendario-ausencias', permiso: 'calendario.ver' },
+        { label: 'Solicitudes pendientes de aprobar', value: String(data.totalPendientes), icon: 'bi-hourglass-split', ruta: '/rrhh/permisos', permiso: 'permisos.ver' }
       ],
       ausentesHoy: data.ausentesHoy,
       proximosRegresos: data.proximosRegresos,

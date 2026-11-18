@@ -1,4 +1,5 @@
 export interface AnuncioResumen {
+  id: number;
   titulo: string;
   contenido: string;
   fecha_publicacion: string;
