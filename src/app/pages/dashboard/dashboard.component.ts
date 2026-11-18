@@ -18,7 +18,7 @@ import { DashboardComercial } from '../../core/models/dashboard-comercial.model'
 import { DashboardRrhhExtra, AusenteHoy, ProximoRegreso } from '../../core/models/dashboard-jefe.model';
 import { DashboardEmpleado, AnuncioResumen, CumpleanosSemana } from '../../core/models/dashboard-empleado.model';
 import { AlertDialogService } from '../../core/alert-dialog.service';
-import { Celda, Reporte, descargarExcel, descargarPdf } from '../../core/reporte-dashboard';
+import { Celda, Reporte, descargarExcel, descargarPdf } from '../../core/reporte-exportar';
 
 /** Los cuatro paneles del dashboard; cada uno se descarga por separado. */
 export type PanelDashboard = 'mi-espacio' | 'rrhh' | 'jefe' | 'comercial';

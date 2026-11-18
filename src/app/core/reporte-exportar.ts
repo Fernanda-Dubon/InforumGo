@@ -1,9 +1,9 @@
 import JSZip from 'jszip';
 
 /**
- * Exportación de un panel (dashboard) a PDF y Excel.
+ * Exportación de reportes a PDF y Excel (paneles del dashboard, listados de envíos, etc.).
  *
- * Cada panel se describe como un "reporte": un título y una lista de bloques; cada bloque es una tabla
+ * Cada reporte se describe como un "reporte": un título y una lista de bloques; cada bloque es una tabla
  * (indicadores, datos de un gráfico, una lista...). Aquí solo hay lógica de archivos, sin Angular, para
  * poder probarla por separado.
  */

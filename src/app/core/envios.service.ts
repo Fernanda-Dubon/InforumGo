@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Envio, DestinatarioDisponible } from './models/envio.model';
+import { Envio, DestinatarioDisponible, ClienteEnviado } from './models/envio.model';
 
 export interface EnvioPayload {
   plantillaId: number;
@@ -23,6 +23,12 @@ export class EnviosService {
 
   obtener(id: number): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/${id}`);
+  }
+
+  /** A quién ya se le envió la plantilla (todas las plantillas si no se indica). */
+  clientesEnviados(plantillaId: number | null): Observable<ClienteEnviado[]> {
+    const url = plantillaId ? `${this.apiUrl}/clientes-enviados?plantillaId=${plantillaId}` : `${this.apiUrl}/clientes-enviados`;
+    return this.http.get<ClienteEnviado[]>(url);
   }
 
   destinatariosDisponibles(plantillaId: number): Observable<DestinatarioDisponible[]> {

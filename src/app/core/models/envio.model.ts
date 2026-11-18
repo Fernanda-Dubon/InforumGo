@@ -11,6 +11,18 @@ export interface Envio {
   total_fallidos: number;
 }
 
+/** Cliente a quien ya se le envió una plantilla (uno por cliente y plantilla). */
+export interface ClienteEnviado {
+  plantilla_id: number;
+  plantilla_nombre: string;
+  cliente_id: number;
+  nombre_empresa: string;
+  nombre_contacto: string;
+  correo: string | null;
+  ultimo_envio: string;
+  veces: number;
+}
+
 export interface DestinatarioDisponible {
   id: number;
   nombreEmpresa: string;

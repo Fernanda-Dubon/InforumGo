@@ -13,6 +13,25 @@
   <div class="tz-card tz-card-body">
     <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
 
+    <!-- Listado de clientes a quienes ya se les envió una plantilla -->
+    <div *ngIf="!cargando && plantillasConEnvios.length > 0" class="d-flex flex-wrap align-items-end gap-3 pb-3 mb-3 border-bottom">
+      <div>
+        <label class="form-label" for="listado-plantilla">Descargar clientes a quienes ya se envió</label>
+        <select id="listado-plantilla" class="form-select" style="min-width: 260px" [(ngModel)]="plantillaDescarga" name="plantillaDescarga">
+          <option [ngValue]="null">Todas las plantillas</option>
+          <option *ngFor="let p of plantillasConEnvios" [ngValue]="p.id">{{ p.nombre }}</option>
+        </select>
+      </div>
+      <div class="d-flex gap-2" role="group" aria-label="Descargar listado">
+        <button type="button" class="btn btn-tz-ghost btn-sm" [disabled]="descargando" (click)="descargarListado('pdf')">
+          <i class="bi bi-file-earmark-pdf"></i> PDF
+        </button>
+        <button type="button" class="btn btn-tz-ghost btn-sm" [disabled]="descargando" (click)="descargarListado('excel')">
+          <i class="bi bi-file-earmark-excel"></i> Excel
+        </button>
+      </div>
+    </div>
+
     <table *ngIf="mostrarTabla" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger"
            class="tz-table table w-100">
       <thead>
