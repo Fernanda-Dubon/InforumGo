@@ -1,3 +1,4 @@
+import { ConOtroPipe } from '../../../../core/con-otro.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -14,7 +15,7 @@ import { AuthService } from '../../../../core/auth.service';
 @Component({
   selector: 'app-empleado-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, ConOtroPipe],
   templateUrl: './empleado-detalle.component.html',
   styleUrl: './empleado-detalle.component.scss'
 })

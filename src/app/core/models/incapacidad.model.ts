@@ -1,5 +1,5 @@
 //Define los tipos
-export type TipoIncapacidad = 'Enfermedad' | 'Accidente laboral' | 'Accidente externo' | 'Maternidad';
+export type TipoIncapacidad = 'Enfermedad' | 'Accidente laboral' | 'Accidente externo' | 'Maternidad' | 'Otro';
 
 //Define la estructura del objeto 
 export interface Incapacidad {
@@ -11,6 +11,7 @@ export interface Incapacidad {
   departamento_nombre: string;
   puesto_nombre: string;
   tipo_incapacidad: TipoIncapacidad;
+  tipo_otro?: string | null; // texto cuando el tipo es "Otro"
   numero_incapacidad: string;
   fecha_inicio: string;
   fecha_fin: string;
@@ -25,6 +26,7 @@ export interface Incapacidad {
 
 export interface IncapacidadPayload {
   tipoIncapacidad: TipoIncapacidad;
+  tipoOtro?: string;
   numeroIncapacidad: string;
   fechaInicio: string;
   fechaFin: string;

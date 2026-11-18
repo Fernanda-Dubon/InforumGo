@@ -33,7 +33,7 @@
           <td data-label="Departamento">{{ s.departamento_nombre }}</td>
           <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
-          <td data-label="Motivo">{{ s.motivo }}</td>
+          <td data-label="Motivo">{{ s.motivo | conOtro: s.motivo_otro }}</td>
           <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
           <td data-label="Revisado Por">{{ s.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">

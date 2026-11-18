@@ -110,7 +110,7 @@
         <tr *ngFor="let p of permisos">
           <td>{{ p.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
           <td>{{ p.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
-          <td>{{ p.motivo }}</td>
+          <td>{{ p.motivo | conOtro: p.motivo_otro }}</td>
           <td><span class="badge-tz" [ngClass]="badgeClass(p.estado)">{{ p.estado }}</span></td>
           <td>{{ p.revisado_por_nombre || '—' }}</td>
         </tr>
@@ -141,7 +141,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let inc of incapacidades">
-          <td>{{ inc.tipo_incapacidad }}</td>
+          <td>{{ inc.tipo_incapacidad | conOtro: inc.tipo_otro }}</td>
           <td>{{ inc.numero_incapacidad || '—' }}</td>
           <td>{{ inc.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
           <td>{{ inc.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>

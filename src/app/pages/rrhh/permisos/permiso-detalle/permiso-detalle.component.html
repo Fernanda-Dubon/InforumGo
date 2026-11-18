@@ -41,7 +41,7 @@
       </div>
       <div class="col-12">
         <span class="form-label d-block">Motivo</span>
-        <span class="detalle-valor">{{ solicitud.motivo }}</span>
+        <span class="detalle-valor">{{ solicitud.motivo | conOtro: solicitud.motivo_otro }}</span>
       </div>
       <div class="col-12" *ngIf="solicitud.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>

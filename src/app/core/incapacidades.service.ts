@@ -27,6 +27,7 @@ export class IncapacidadesService {
   private armarFormData(payload: IncapacidadPayload): FormData {
     const formData = new FormData();
     formData.append('tipoIncapacidad', payload.tipoIncapacidad);
+    if (payload.tipoOtro) formData.append('tipoOtro', payload.tipoOtro);
     formData.append('numeroIncapacidad', payload.numeroIncapacidad);
     formData.append('fechaInicio', payload.fechaInicio);
     formData.append('fechaFin', payload.fechaFin);

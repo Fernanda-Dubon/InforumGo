@@ -20,9 +20,10 @@ export class PermisoFormComponent implements OnInit {
   fechaFin = '';
   horario = '';
   motivo = '';
+  motivoOtro = '';   // se escribe cuando el motivo es "Otro"
   comentario = '';
 
-  readonly MOTIVOS = ['Enfermedad', 'Familiar o Personal', 'Home Office', 'Especial', 'Sin Justificación', 'Sin goce de sueldo'];
+  readonly MOTIVOS = ['Enfermedad', 'Familiar o Personal', 'Home Office', 'Especial', 'Sin Justificación', 'Sin goce de sueldo', 'Otro'];
 
   // Fecha mínima seleccionable en los inputs type="date" (hoy, formato YYYY-MM-DD)
   hoy = new Date().toISOString().substring(0, 10);
@@ -58,6 +59,7 @@ export class PermisoFormComponent implements OnInit {
           this.fechaFin = s.fecha_fin.substring(0, 10);
           this.horario = s.horario;
           this.motivo = s.motivo;
+          this.motivoOtro = s.motivo_otro || '';
           this.comentario = s.comentario || '';
           this.cargando = false;
         },
@@ -74,11 +76,19 @@ export class PermisoFormComponent implements OnInit {
     }
   }
 
+  onMotivoChange(): void {
+    if (this.motivo !== 'Otro') this.motivoOtro = ''; // el texto solo aplica con "Otro"
+  }
+
   guardar(): void {
     this.errorMensaje = '';
 
     if (!this.fechaInicio || !this.fechaFin || !this.horario.trim() || !this.motivo) {
       this.errorMensaje = 'Todos los campos son obligatorios';
+      return;
+    }
+    if (this.motivo === 'Otro' && !this.motivoOtro.trim()) {
+      this.errorMensaje = 'Especifica el motivo del permiso';
       return;
     }
     if (this.fechaInicio < this.hoy) {
@@ -96,6 +106,7 @@ export class PermisoFormComponent implements OnInit {
       fechaFin: this.fechaFin,
       horario: this.horario.trim(),
       motivo: this.motivo,
+      motivoOtro: this.motivo === 'Otro' ? this.motivoOtro.trim() : undefined,
       comentario: this.comentario.trim() || undefined
     };
 

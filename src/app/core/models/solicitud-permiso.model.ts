@@ -22,6 +22,7 @@ export interface SolicitudPermiso {
   fecha_fin: string;
   horario: string;
   motivo: string;
+  motivo_otro?: string | null; // texto cuando el motivo es "Otro"
   comentario: string | null;
   estado: 'Pendiente' | 'Aprobado' | 'Rechazado';
   comentario_revision: string | null;
@@ -34,4 +35,6 @@ export interface SolicitudPermisoPayload {
   fechaFin: string;
   horario: string;
   motivo: string;
+  motivoOtro?: string;
+  comentario?: string;
 }

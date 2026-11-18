@@ -53,10 +53,21 @@
       <div class="col-md-4">
       <div class="col-12">
         <label class="form-label" for="permiso-motivo">Motivo</label>
-        <select id="permiso-motivo" class="form-select" [(ngModel)]= "motivo" name="motivo" required>
+        <select id="permiso-motivo" class="form-select" [(ngModel)]="motivo" (ngModelChange)="onMotivoChange()" name="motivo" required>
           <option value="" disabled>Selecciona un motivo</option>
           <option *ngFor="let m of MOTIVOS" [value]="m">{{m}}</option>
         </select>
+
+        <input
+          *ngIf="motivo === 'Otro'"
+          type="text"
+          class="form-control mt-2"
+          placeholder="Especifica el motivo"
+          maxlength="100"
+          [(ngModel)]="motivoOtro"
+          name="motivoOtro"
+          aria-label="Especifica el motivo"
+          required>
       </div>
       </div>
       <div class="col-md-8">

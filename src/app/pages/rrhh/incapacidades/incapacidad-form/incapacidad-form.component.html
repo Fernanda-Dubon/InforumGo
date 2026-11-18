@@ -36,10 +36,21 @@
     <div class="row g-3 mb-3">
       <div class="col-md-6">
         <label class="form-label" for="incapacidad-tipoIncapacidad">Tipo de incapacidad</label>
-        <select id="incapacidad-tipoIncapacidad" class="form-select" [(ngModel)]="tipoIncapacidad" name="tipoIncapacidad" required>
+        <select id="incapacidad-tipoIncapacidad" class="form-select" [(ngModel)]="tipoIncapacidad" (ngModelChange)="onTipoChange()" name="tipoIncapacidad" required>
           <option value="" disabled>Selecciona un tipo</option>
           <option *ngFor="let t of tiposIncapacidad" [value]="t">{{ t }}</option>
         </select>
+
+        <input
+          *ngIf="tipoIncapacidad === 'Otro'"
+          type="text"
+          class="form-control mt-2"
+          placeholder="Especifica el tipo de incapacidad"
+          maxlength="100"
+          [(ngModel)]="tipoOtro"
+          name="tipoOtro"
+          aria-label="Especifica el tipo de incapacidad"
+          required>
       </div>
       <div class="col-md-6">
         <label class="form-label" for="incapacidad-numeroIncapacidad">N.º de incapacidad <span class="text-muted fw-normal">(opcional)</span></label>

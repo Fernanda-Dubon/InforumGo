@@ -25,7 +25,7 @@
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Tipo de incapacidad</span>
-        <span class="detalle-valor">{{ incapacidad.tipo_incapacidad }}</span>
+        <span class="detalle-valor">{{ incapacidad.tipo_incapacidad | conOtro: incapacidad.tipo_otro }}</span>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">N.º de incapacidad</span>

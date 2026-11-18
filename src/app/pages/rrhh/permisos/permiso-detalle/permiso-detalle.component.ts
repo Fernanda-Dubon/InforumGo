@@ -1,3 +1,4 @@
+import { ConOtroPipe } from '../../../../core/con-otro.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,7 +8,7 @@ import { SolicitudPermiso } from '../../../../core/models/solicitud-permiso.mode
 @Component({
   selector: 'app-permiso-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, ConOtroPipe],
   templateUrl: './permiso-detalle.component.html',
   styleUrl: './permiso-detalle.component.scss'
 })

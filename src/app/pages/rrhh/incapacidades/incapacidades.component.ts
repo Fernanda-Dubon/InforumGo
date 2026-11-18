@@ -1,3 +1,4 @@
+import { ConOtroPipe } from '../../../core/con-otro.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ import { AlertDialogService } from '../../../core/alert-dialog.service';
 @Component({
   selector: 'app-incapacidades',
   standalone: true,
-  imports: [CommonModule, FormsModule, DataTablesModule, RouterLink],
+  imports: [CommonModule, FormsModule, DataTablesModule, RouterLink, ConOtroPipe],
   templateUrl: './incapacidades.component.html',
   styleUrls: ['./incapacidades.component.scss']
 })

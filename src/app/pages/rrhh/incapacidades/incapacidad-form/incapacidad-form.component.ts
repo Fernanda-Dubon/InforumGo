@@ -20,9 +20,10 @@ const TAMANO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, debe coincidir con el límite
 export class IncapacidadFormComponent implements OnInit {
   perfil: PerfilEmpleado | null = null;
 
-  tiposIncapacidad: TipoIncapacidad[] = ['Enfermedad', 'Accidente laboral', 'Accidente externo', 'Maternidad'];
+  tiposIncapacidad: TipoIncapacidad[] = ['Enfermedad', 'Accidente laboral', 'Accidente externo', 'Maternidad', 'Otro'];
 
   tipoIncapacidad: TipoIncapacidad | '' = '';
+  tipoOtro = '';   // se escribe cuando el tipo es "Otro"
   numeroIncapacidad = '';
   fechaInicio = '';
   fechaFin = '';
@@ -62,6 +63,7 @@ export class IncapacidadFormComponent implements OnInit {
             puesto_id: 0, puesto_nombre: i.puesto_nombre
           };
           this.tipoIncapacidad = i.tipo_incapacidad;
+          this.tipoOtro = i.tipo_otro || '';
           this.numeroIncapacidad = i.numero_incapacidad;
           this.fechaInicio = i.fecha_inicio.substring(0, 10);
           this.fechaFin = i.fecha_fin.substring(0, 10);
@@ -105,12 +107,20 @@ export class IncapacidadFormComponent implements OnInit {
     this.archivoSeleccionado = archivo;
   }
 
+  onTipoChange(): void {
+    if (this.tipoIncapacidad !== 'Otro') this.tipoOtro = ''; // el texto solo aplica con "Otro"
+  }
+
   guardar(): void {
     this.errorMensaje = '';
 
     // El N.º de incapacidad es opcional
     if (!this.tipoIncapacidad || !this.fechaInicio || !this.fechaFin || !this.diagnostico.trim()) {
       this.errorMensaje = 'Todos los campos son obligatorios, excepto el N.º de incapacidad';
+      return;
+    }
+    if (this.tipoIncapacidad === 'Otro' && !this.tipoOtro.trim()) {
+      this.errorMensaje = 'Especifica el tipo de incapacidad';
       return;
     }
     if (this.fechaInicio < this.hoy) {
@@ -130,6 +140,7 @@ export class IncapacidadFormComponent implements OnInit {
     this.guardando = true;
     const payload = {
       tipoIncapacidad: this.tipoIncapacidad,
+      tipoOtro: this.tipoIncapacidad === 'Otro' ? this.tipoOtro.trim() : undefined,
       numeroIncapacidad: this.numeroIncapacidad.trim(),
       fechaInicio: this.fechaInicio,
       fechaFin: this.fechaFin,

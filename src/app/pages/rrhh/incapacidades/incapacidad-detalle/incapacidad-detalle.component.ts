@@ -1,3 +1,4 @@
+import { ConOtroPipe } from '../../../../core/con-otro.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,7 +8,7 @@ import { Incapacidad } from '../../../../core/models/incapacidad.model';
 @Component({
   selector: 'app-incapacidad-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, ConOtroPipe],
   templateUrl: './incapacidad-detalle.component.html',
   styleUrl: './incapacidad-detalle.component.scss'
 })
