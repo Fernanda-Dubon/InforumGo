@@ -4,6 +4,14 @@
       <span class="page-eyebrow">Panel Principal</span>
       <h1 class="page-title">Hola{{ nombreUsuario ? ', ' + nombreUsuario : '' }}</h1>
     </div>
+    <div *ngIf="!cargando && !error" class="d-flex gap-2 flex-wrap" role="group" aria-label="Descargar este panel">
+      <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('mi-espacio', 'pdf')">
+        <i class="bi bi-file-earmark-pdf"></i> PDF
+      </button>
+      <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('mi-espacio', 'excel')">
+        <i class="bi bi-file-earmark-excel"></i> Excel
+      </button>
+    </div>
   </div>
 
   <div *ngIf="cargando" class="text-center text-muted py-5">Cargando indicadores...</div>
@@ -40,10 +48,10 @@
     </div>
 
     <div class="chart-grid">
-      <div class="tz-card tz-card-body">
+      <div class="tz-card tz-card-body" [class.clickable]="puedeIr('anuncios.ver')">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h3 class="card-block-title">Últimos Anuncios</h3>
-          <a routerLink="/novedades/anuncios" class="see-all">Ver todos</a>
+          <a *ngIf="puedeIr('anuncios.ver')" routerLink="/novedades/anuncios" class="see-all stretched-link">Ver todos</a>
         </div>
 
         <div *ngIf="ultimosAnuncios.length === 0" class="chart-empty">No hay anuncios recientes.</div>
@@ -79,6 +87,14 @@
         <div>
           <span class="page-eyebrow">Recursos Humanos</span>
           <h2 class="card-block-title" style="font-size: 1.15rem; margin: 0;">Resumen actual de RRHH</h2>
+        </div>
+        <div class="d-flex gap-2 flex-wrap" role="group" aria-label="Descargar este panel">
+          <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('rrhh', 'pdf')">
+            <i class="bi bi-file-earmark-pdf"></i> PDF
+          </button>
+          <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('rrhh', 'excel')">
+            <i class="bi bi-file-earmark-excel"></i> Excel
+          </button>
         </div>
       </div>
 
@@ -197,10 +213,10 @@
 
       <!-- Últimas contrataciones y composición por género -->
       <div class="chart-grid">
-        <div class="tz-card tz-card-body">
+        <div class="tz-card tz-card-body" [class.clickable]="puedeIr('empleados.ver')">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h3 class="card-block-title">Últimas contrataciones</h3>
-            <a routerLink="/rrhh/empleados" class="see-all">Ver todo</a>
+            <a *ngIf="puedeIr('empleados.ver')" routerLink="/rrhh/empleados" class="see-all stretched-link">Ver todo</a>
           </div>
 
           <div *ngIf="ultimasContrataciones.length === 0" class="chart-empty">Sin contrataciones registradas.</div>
@@ -257,6 +273,14 @@
         <div>
           <span class="page-eyebrow">Jefes de área</span>
           <h2 class="card-block-title" style="font-size: 1.15rem; margin: 0;">Ausencias y Solicitudes</h2>
+        </div>
+        <div class="d-flex gap-2 flex-wrap" role="group" aria-label="Descargar este panel">
+          <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('jefe', 'pdf')">
+            <i class="bi bi-file-earmark-pdf"></i> PDF
+          </button>
+          <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('jefe', 'excel')">
+            <i class="bi bi-file-earmark-excel"></i> Excel
+          </button>
         </div>
       </div>
 
@@ -393,6 +417,14 @@
         <div>
           <span class="page-eyebrow">Comercial</span>
           <h2 class="card-block-title" style="font-size: 1.15rem; margin: 0;">Resumen de Ventas y Clientes</h2>
+        </div>
+        <div class="d-flex gap-2 flex-wrap" role="group" aria-label="Descargar este panel">
+          <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('comercial', 'pdf')">
+            <i class="bi bi-file-earmark-pdf"></i> PDF
+          </button>
+          <button type="button" class="btn btn-tz-ghost btn-sm" (click)="descargar('comercial', 'excel')">
+            <i class="bi bi-file-earmark-excel"></i> Excel
+          </button>
         </div>
       </div>
 

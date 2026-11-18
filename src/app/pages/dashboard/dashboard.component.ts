@@ -17,6 +17,11 @@ import { Usuario } from '../../core/models/usuario.model';
 import { DashboardComercial } from '../../core/models/dashboard-comercial.model';
 import { DashboardRrhhExtra, AusenteHoy, ProximoRegreso } from '../../core/models/dashboard-jefe.model';
 import { DashboardEmpleado, AnuncioResumen, CumpleanosSemana } from '../../core/models/dashboard-empleado.model';
+import { AlertDialogService } from '../../core/alert-dialog.service';
+import { Celda, Reporte, descargarExcel, descargarPdf } from '../../core/reporte-dashboard';
+
+/** Los cuatro paneles del dashboard; cada uno se descarga por separado. */
+export type PanelDashboard = 'mi-espacio' | 'rrhh' | 'jefe' | 'comercial';
 
 interface Kpi {
   label: string;
@@ -214,7 +219,8 @@ export class DashboardComponent implements OnInit {
     private dashboardComercialService: DashboardComercialService,
     private dashboardRrhhExtraService: DashboardRrhhExtraService,
     private dashboardEmpleadoService: DashboardEmpleadoService,
-    private router: Router
+    private router: Router,
+    private alertDialog: AlertDialogService
   ) {}
 
   ngOnInit(): void {
@@ -356,6 +362,163 @@ export class DashboardComponent implements OnInit {
       areaLineaPermisos: linea,
       areaRellenoPermisos: relleno
     };
+  }
+
+  // ====================== Descarga de cada panel (PDF / Excel) ======================
+
+  /** Descarga el panel indicado con los mismos datos que se ven en pantalla. */
+  async descargar(panel: PanelDashboard, formato: 'pdf' | 'excel'): Promise<void> {
+    try {
+      const reporte = this.armarReporte(panel);
+      const meta = { usuario: this.nombreUsuario || undefined, generado: this.fmtFechaHora(new Date()) };
+      const nombre = `InforumGo - ${reporte.titulo} - ${this.fmtFechaArchivo(new Date())}`;
+
+      if (formato === 'pdf') descargarPdf(reporte, meta, nombre);
+      else await descargarExcel(reporte, meta, nombre);
+    } catch (err) {
+      console.error(err);
+      this.alertDialog.alerta('No se pudo generar el archivo. Inténtalo de nuevo.');
+    }
+  }
+
+  private armarReporte(panel: PanelDashboard): Reporte {
+    switch (panel) {
+      case 'mi-espacio':
+        return {
+          titulo: 'Mi espacio',
+          subtitulo: 'Panel Principal',
+          bloques: [
+            {
+              nombre: 'Indicadores',
+              columnas: ['Indicador', 'Valor'],
+              filas: [
+                ['Días de vacaciones disponibles', this.saldoVacaciones ?? '—'],
+                ['Mis solicitudes pendientes', this.misPendientes],
+                ...(this.proximoFeriadoNombre ? [[`Días para ${this.proximoFeriadoNombre}`, this.proximoFeriadoDias] as Celda[]] : [])
+              ]
+            },
+            {
+              nombre: 'Últimos anuncios',
+              columnas: ['Título', 'Publicado', 'Contenido'],
+              filas: this.ultimosAnuncios.map(a => [a.titulo, this.fmtFecha(a.fecha_publicacion, false), this.resumirTexto(a.contenido)])
+            },
+            {
+              nombre: 'Cumpleaños de la semana',
+              columnas: ['Colaborador', 'Fecha'],
+              filas: this.cumpleanosSemana.map(c => [c.nombre_completo, this.fmtDiaMes(c.fecha_nacimiento)])
+            }
+          ]
+        };
+
+      case 'rrhh':
+        return {
+          titulo: 'Recursos Humanos',
+          subtitulo: 'Resumen actual de RRHH',
+          bloques: [
+            this.bloqueKpis(this.kpis),
+            { nombre: 'Contrataciones por año', columnas: ['Año', 'Contrataciones'], filas: this.contrataciones.map(p => [p.anio, p.total]) },
+            this.bloqueSegmentos('Estado de los empleados', 'Estado', 'Cantidad', this.estadoPlantilla),
+            { nombre: 'Colaboradores por departamento', columnas: ['Departamento', 'Colaboradores'], filas: this.porDepartamento.map(b => [b.etiqueta, b.valor]) },
+            { nombre: 'Puestos con más personal', columnas: ['Puesto', 'Colaboradores'], filas: this.porPuesto.map(b => [b.etiqueta, b.valor]) },
+            {
+              nombre: 'Últimas contrataciones',
+              columnas: ['Colaborador', 'Puesto', 'Departamento', 'Ingreso'],
+              filas: this.ultimasContrataciones.map(e => [e.nombre_completo, e.puesto_nombre, e.departamento_nombre, this.fmtFecha(e.fecha_ingreso, true)])
+            },
+            this.bloqueSegmentos('Composición por género', 'Género', 'Cantidad', this.generoPlantilla)
+          ]
+        };
+
+      case 'jefe': {
+        const b = this.rrhhJefe;
+        return {
+          titulo: 'Ausencias y Solicitudes',
+          subtitulo: 'Jefes de área',
+          bloques: [
+            this.bloqueKpis(b?.kpis ?? []),
+            { nombre: 'Solicitudes de permiso por mes', columnas: ['Mes', 'Solicitudes'], filas: (b?.permisosPorMes ?? []).map(p => [this.etiquetaMes(p.mes), p.total]) },
+            this.bloqueSegmentos('Incapacidades por tipo', 'Tipo', 'Cantidad', b?.incapacidadesPorTipo ?? []),
+            {
+              nombre: 'Ausentes hoy',
+              columnas: ['Colaborador', 'Tipo', 'Hasta'],
+              filas: (b?.ausentesHoy ?? []).map(a => [a.nombre_completo, a.tipo, this.fmtFecha(a.hasta, true)])
+            },
+            {
+              nombre: 'Próximos regresos de vacaciones',
+              columnas: ['Colaborador', 'Regresa'],
+              filas: (b?.proximosRegresos ?? []).map(r => [r.nombre_completo, this.fmtFecha(r.fecha_fin, true)])
+            }
+          ]
+        };
+      }
+
+      case 'comercial':
+        return {
+          titulo: 'Comercial',
+          subtitulo: 'Resumen de ventas y clientes',
+          bloques: [
+            this.bloqueKpis(this.kpisComercial),
+            { nombre: 'Clientes contactados por mes', columnas: ['Mes', 'Clientes'], filas: this.clientesPorMes.map(p => [this.etiquetaMes(p.mes), p.total]) },
+            this.bloqueSegmentos('Clientes por estado', 'Estado', 'Clientes', this.clientesPorEstado),
+            { nombre: 'Clientes por sector', columnas: ['Sector', 'Clientes'], filas: this.clientesPorSector.map(b => [b.etiqueta, b.valor]) }
+          ]
+        };
+    }
+  }
+
+  /** Indicadores: el valor numérico se guarda como número; "Detalle" solo si algún indicador lo trae. */
+  private bloqueKpis(kpis: Kpi[]) {
+    const conDetalle = kpis.some(k => !!k.detalle);
+    return {
+      nombre: 'Indicadores',
+      columnas: conDetalle ? ['Indicador', 'Valor', 'Detalle'] : ['Indicador', 'Valor'],
+      filas: kpis.map(k => {
+        const valor: Celda = /^\d+$/.test(k.value) ? Number(k.value) : k.value;
+        return conDetalle ? [k.label, valor, k.detalle ?? ''] : [k.label, valor];
+      })
+    };
+  }
+
+  /** Datos de una dona: etiqueta, cantidad y porcentaje. */
+  private bloqueSegmentos(nombre: string, columnaEtiqueta: string, columnaValor: string, segmentos: Segmento[]) {
+    return {
+      nombre,
+      columnas: [columnaEtiqueta, columnaValor, 'Porcentaje'],
+      filas: segmentos.map(s => [s.etiqueta, s.valor, `${s.pct}%`] as Celda[])
+    };
+  }
+
+  private resumirTexto(texto: string, max = 160): string {
+    const limpio = (texto || '').replace(/\s+/g, ' ').trim();
+    return limpio.length > max ? limpio.slice(0, max - 1) + '…' : limpio;
+  }
+
+  private dos(n: number): string {
+    return String(n).padStart(2, '0');
+  }
+
+  /** dd/MM/yyyy. `utc` para las fechas "solo día" (se muestran en UTC en las tablas). */
+  private fmtFecha(valor: string | null | undefined, utc: boolean): string {
+    if (!valor) return '';
+    const d = new Date(valor);
+    if (isNaN(d.getTime())) return String(valor);
+    return utc
+      ? `${this.dos(d.getUTCDate())}/${this.dos(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`
+      : `${this.dos(d.getDate())}/${this.dos(d.getMonth() + 1)}/${d.getFullYear()}`;
+  }
+
+  private fmtDiaMes(valor: string | null | undefined): string {
+    if (!valor) return '';
+    const d = new Date(valor);
+    return isNaN(d.getTime()) ? '' : `${this.dos(d.getUTCDate())}/${this.dos(d.getUTCMonth() + 1)}`;
+  }
+
+  private fmtFechaHora(d: Date): string {
+    return `${this.fmtFecha(d.toISOString(), false)} ${this.dos(d.getHours())}:${this.dos(d.getMinutes())}`;
+  }
+
+  private fmtFechaArchivo(d: Date): string {
+    return `${d.getFullYear()}-${this.dos(d.getMonth() + 1)}-${this.dos(d.getDate())}`;
   }
 
   colorTipoAusencia(tipo: string): string {
