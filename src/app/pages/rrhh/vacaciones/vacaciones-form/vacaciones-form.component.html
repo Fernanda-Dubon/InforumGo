@@ -34,11 +34,13 @@
             <label class="form-label" for="vacaciones-fechaInicio">Fecha Inicio</label>
             <input id="vacaciones-fechaInicio" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio"
                    (ngModelChange)="recalcularDias()" required>
+            <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaInicio)">Es fin de semana: no es un día laborable.</small>
           </div>
           <div class="col-md-4">
             <label class="form-label" for="vacaciones-fechaFin">Fecha Fin</label>
             <input id="vacaciones-fechaFin" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaFin" name="fechaFin"
                    (ngModelChange)="recalcularDias()" required>
+            <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaFin)">Es fin de semana: no es un día laborable.</small>
           </div>
           <div class="col-md-4">
             <label class="form-label" for="vacaciones-dias-calculados">Días laborables solicitados</label>

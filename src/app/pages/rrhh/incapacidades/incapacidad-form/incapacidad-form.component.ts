@@ -7,6 +7,7 @@ import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model'
 import { TipoIncapacidad } from '../../../../core/models/incapacidad.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
+import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA } from '../../../../core/dia-laboral';
 
 const TIPOS_ACEPTADOS = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
 const TAMANO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, debe coincidir con el límite del backend
@@ -40,6 +41,7 @@ export class IncapacidadFormComponent implements OnInit {
   cargando = true;
   guardando = false;
   errorMensaje = '';
+  readonly esFinDeSemana = esFinDeSemana; // para marcar las fechas de fin de semana en el formulario
 
   esEdicion = false;
   incapacidadId: number | null = null;
@@ -131,6 +133,10 @@ export class IncapacidadFormComponent implements OnInit {
     }
     if (this.fechaFin < this.fechaInicio) {
       this.errorMensaje = 'La fecha fin no puede ser anterior a la fecha inicio';
+      return;
+    }
+    if (esFinDeSemana(this.fechaInicio) || esFinDeSemana(this.fechaFin)) {
+      this.errorMensaje = MENSAJE_FIN_DE_SEMANA;
       return;
     }
     // En creación el archivo es obligatorio; en edición solo si quieres reemplazarlo.

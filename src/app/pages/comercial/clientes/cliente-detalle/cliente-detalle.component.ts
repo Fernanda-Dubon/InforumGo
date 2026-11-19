@@ -9,11 +9,12 @@ import { AuthService } from '../../../../core/auth.service';
 import { Cliente } from '../../../../core/models/cliente.model';
 import { Interaccion } from '../../../../core/models/interaccion.model';
 import { Seguimiento } from '../../../../core/models/seguimiento.model';
+import { FechaHora12Component } from '../../../../shared/fecha-hora-12/fecha-hora-12.component';
 
 @Component({
   selector: 'app-cliente-detalle',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, FechaHora12Component],
   templateUrl: './cliente-detalle.component.html',
   styleUrl: './cliente-detalle.component.scss'
 })

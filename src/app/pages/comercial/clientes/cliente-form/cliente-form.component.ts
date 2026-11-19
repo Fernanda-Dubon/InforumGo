@@ -134,12 +134,10 @@ export class ClienteFormComponent implements OnInit {
       return;
     }
 
-    if (this.telefono.trim()) {
-      const soloDigitosTelefono = this.telefono.replace(/\D/g, '');
-      if (!/^[0-9\s-]+$/.test(this.telefono) || soloDigitosTelefono.length < 8) {
-        this.errorMensaje = 'El teléfono debe contener solo números, con al menos 8 dígitos';
-        return;
-      }
+    // Formato estandarizado (igual que en empleados): +504 9999-8888
+    if (this.telefono.trim() && !/^\+504 \d{4}-\d{4}$/.test(this.telefono.trim())) {
+      this.errorMensaje = 'El teléfono debe tener el formato +504 9999-8888';
+      return;
     }
 
     if (this.correo.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.correo.trim())) {

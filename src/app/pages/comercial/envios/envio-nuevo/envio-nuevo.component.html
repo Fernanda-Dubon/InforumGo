@@ -78,7 +78,7 @@
 
     <div class="mb-3" *ngIf="programarEnvio">
       <label class="form-label" for="envio-fecha">Fecha y hora de envío</label>
-      <input type="datetime-local" class="form-control" id="envio-fecha" [min]="hoy" [(ngModel)]="fechaProgramada" name="fecha">
+      <app-fecha-hora-12 inputId="envio-fecha" [min]="hoy" [(ngModel)]="fechaProgramada" name="fecha"></app-fecha-hora-12>
     </div>
 
     <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>

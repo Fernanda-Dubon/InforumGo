@@ -19,6 +19,7 @@ import { DashboardRrhhExtra, AusenteHoy, ProximoRegreso } from '../../core/model
 import { DashboardEmpleado, AnuncioResumen, CumpleanosSemana } from '../../core/models/dashboard-empleado.model';
 import { AlertDialogService } from '../../core/alert-dialog.service';
 import { Celda, Reporte, descargarExcel, descargarPdf } from '../../core/reporte-exportar';
+import { horaAmPm } from '../../core/formato-hora';
 
 /** Los cuatro paneles del dashboard; cada uno se descarga por separado. */
 export type PanelDashboard = 'mi-espacio' | 'rrhh' | 'jefe' | 'comercial';
@@ -514,7 +515,7 @@ export class DashboardComponent implements OnInit {
   }
 
   private fmtFechaHora(d: Date): string {
-    return `${this.fmtFecha(d.toISOString(), false)} ${this.dos(d.getHours())}:${this.dos(d.getMinutes())}`;
+    return `${this.fmtFecha(d.toISOString(), false)} ${horaAmPm(d)}`;
   }
 
   private fmtFechaArchivo(d: Date): string {

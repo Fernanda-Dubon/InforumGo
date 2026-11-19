@@ -62,7 +62,7 @@
           <td data-label="Destinatarios">{{ e.total_destinatarios }}</td>
           <td data-label="Enviados">{{ e.total_enviados }}</td>
           <td data-label="Fallidos">{{ e.total_fallidos }}</td>
-          <td data-label="Programado para">{{ e.programado_para ? (e.programado_para | date:'dd/MM/yyyy, HH:mm') : 'Inmediato' }}</td>
+          <td data-label="Programado para">{{ e.programado_para ? (e.programado_para | date:'dd/MM/yyyy, h:mm a') : 'Inmediato' }}</td>
           <td class="col-actions">
             <button *ngIf="puedeCancelar && e.estado === 'Programado'" class="icon-btn icon-btn-eliminar" title="Cancelar" aria-label="Cancelar" (click)="cancelar(e)">
               <i class="bi bi-x-circle" aria-hidden="true"></i>

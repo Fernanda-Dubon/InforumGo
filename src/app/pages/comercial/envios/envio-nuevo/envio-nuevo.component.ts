@@ -6,11 +6,12 @@ import { PlantillasService } from '../../../../core/plantillas.service';
 import { EnviosService } from '../../../../core/envios.service';
 import { Plantilla } from '../../../../core/models/plantilla.model';
 import { DestinatarioDisponible } from '../../../../core/models/envio.model';
+import { FechaHora12Component } from '../../../../shared/fecha-hora-12/fecha-hora-12.component';
 
 @Component({
   selector: 'app-envio-nuevo',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, FechaHora12Component],
   templateUrl: './envio-nuevo.component.html',
   styleUrl: './envio-nuevo.component.scss'
 })

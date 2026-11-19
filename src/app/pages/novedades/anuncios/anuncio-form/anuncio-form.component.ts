@@ -8,11 +8,12 @@ import { CalendarioAusenciasService } from '../../../../core/calendario-ausencia
 import { AuthService } from '../../../../core/auth.service';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { DepartamentoVisible } from '../../../../core/models/calendario-ausencia.model';
+import { FechaHora12Component } from '../../../../shared/fecha-hora-12/fecha-hora-12.component';
 
 @Component({
   selector: 'app-anuncio-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, FechaHora12Component],
   templateUrl: './anuncio-form.component.html',
   styleUrl: './anuncio-form.component.scss'
 })

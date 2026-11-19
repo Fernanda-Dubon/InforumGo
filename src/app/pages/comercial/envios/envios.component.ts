@@ -11,6 +11,7 @@ import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 import { AlertDialogService } from '../../../core/alert-dialog.service';
 import { AuthService } from '../../../core/auth.service';
 import { Reporte, descargarExcel, descargarPdf } from '../../../core/reporte-exportar';
+import { horaAmPm } from '../../../core/formato-hora';
 
 @Component({
   selector: 'app-envios',
@@ -118,7 +119,7 @@ export class EnviosComponent extends TablaBaseComponent implements OnInit {
 
   private fmtFechaHora(d: Date): string {
     if (isNaN(d.getTime())) return '';
-    return `${this.dos(d.getDate())}/${this.dos(d.getMonth() + 1)}/${d.getFullYear()} ${this.dos(d.getHours())}:${this.dos(d.getMinutes())}`;
+    return `${this.dos(d.getDate())}/${this.dos(d.getMonth() + 1)}/${d.getFullYear()} ${horaAmPm(d)}`;
   }
 
   private fmtFechaArchivo(d: Date): string {

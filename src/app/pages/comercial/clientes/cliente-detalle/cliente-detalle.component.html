@@ -69,7 +69,7 @@
         <span class="page-eyebrow d-block mb-3">Seguimientos Programados</span>
         <div class="seguimiento-mini" *ngFor="let s of seguimientos">
           <i class="bi" [ngClass]="iconoTipo(s.tipo)" aria-hidden="true"></i>
-          <span>{{ s.tipo }} — {{ s.fecha_programada | date:'dd/MM/yyyy, HH:mm' }}</span>
+          <span>{{ s.tipo }} — {{ s.fecha_programada | date:'dd/MM/yyyy, h:mm a' }}</span>
           <span class="badge-tz" [ngClass]="s.estado === 'Pendiente' ? 'warning' : (s.estado === 'Completado' ? 'success' : 'neutral')">
             {{ s.estado }}
           </span>
@@ -98,7 +98,7 @@
               <span class="badge-tz" *ngIf="h.estado_resultante" [ngClass]="badgeClaseEstado(h.estado_resultante)">
                 {{ h.estado_resultante }}
               </span>
-              <span class="historial-fecha">{{ h.fecha | date:'dd/MM/yyyy, HH:mm' }}</span>
+              <span class="historial-fecha">{{ h.fecha | date:'dd/MM/yyyy, h:mm a' }}</span>
             </div>
             <p class="historial-nota" *ngIf="h.nota">{{ h.nota }}</p>
             <span class="historial-autor">Registrado por {{ h.registrado_por_nombre || '—' }}</span>
@@ -187,7 +187,7 @@
 
       <div class="mb-3">
         <label class="form-label" for="seguimiento-fecha">Fecha y hora</label>
-        <input type="datetime-local" class="form-control" id="seguimiento-fecha" [min]="hoy" [(ngModel)]="fechaSeguimiento" name="fecha" required>
+        <app-fecha-hora-12 inputId="seguimiento-fecha" [min]="hoy" [(ngModel)]="fechaSeguimiento" name="fecha" required></app-fecha-hora-12>
       </div>
 
       <div class="mb-3">

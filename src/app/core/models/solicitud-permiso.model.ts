@@ -36,7 +36,8 @@ export interface SolicitudPermiso {
 export interface SolicitudPermisoPayload {
   fechaInicio: string;
   fechaFin: string;
-  horario: string;
+  horaInicio: string; // 24 h "HH:MM", dentro del horario laboral (7:00 a 18:00)
+  horaFin: string;
   motivo: string;
   motivoOtro?: string;
   comentario?: string;

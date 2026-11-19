@@ -1,4 +1,5 @@
 import { Plantilla } from './models/plantilla.model';
+import { horaAmPm } from './formato-hora';
 
 /**
  * PDF de una plantilla de correo "como tal": nombre, asunto, estado, quién la creó, el cuerpo tal cual
@@ -30,7 +31,7 @@ export function fechaHora(valor: string | Date | null | undefined): string {
   if (!valor) return '';
   const d = valor instanceof Date ? valor : new Date(valor);
   if (isNaN(d.getTime())) return '';
-  return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()} ${dos(d.getHours())}:${dos(d.getMinutes())}`;
+  return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()} ${horaAmPm(d)}`;
 }
 
 /** Documento de pdfmake para la plantilla. */

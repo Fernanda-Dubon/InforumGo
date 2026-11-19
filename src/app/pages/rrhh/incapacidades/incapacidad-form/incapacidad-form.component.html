@@ -63,10 +63,12 @@
       <div class="col-md-3">
         <label class="form-label" for="incapacidad-fechaInicio">Fecha Inicio</label>
         <input id="incapacidad-fechaInicio" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+        <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaInicio)">Es fin de semana: no es un día laborable.</small>
       </div>
       <div class="col-md-3">
         <label class="form-label" for="incapacidad-fechaFin">Fecha Fin</label>
         <input id="incapacidad-fechaFin" type="date" class="form-control" [min]="hoy"  [(ngModel)]="fechaFin" name="fechaFin" required>
+        <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaFin)">Es fin de semana: no es un día laborable.</small>
       </div>
       <div class="col-md-6">
         <label class="form-label" for="incapacidad-diagnostico">Diagnóstico</label>

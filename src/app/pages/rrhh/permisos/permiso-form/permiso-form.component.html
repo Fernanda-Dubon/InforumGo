@@ -37,15 +37,21 @@
       <div class="col-md-3">
         <label class="form-label" for="permiso-fechaInicio">Fecha Inicio</label>
         <input id="permiso-fechaInicio" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+        <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaInicio)">Es fin de semana: no es un día laborable.</small>
       </div>
       <div class="col-md-3">
         <label class="form-label" for="permiso-fechaFin">Fecha Fin</label>
         <input id="permiso-fechaFin" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaFin" name="fechaFin" required>
+        <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaFin)">Es fin de semana: no es un día laborable.</small>
       </div>
-      <div class="col-md-6">
-        <label class="form-label" for="permiso-horario">Horario</label>
-        <input id="permiso-horario" type="text" class="form-control" placeholder="Ej: 8:00 AM - 5:00 PM"
-               [(ngModel)]="horario" name="horario" required>
+      <div class="col-md-3">
+        <label class="form-label" for="permiso-horaInicio">Hora desde</label>
+        <app-hora-12 inputId="permiso-horaInicio" [(ngModel)]="horaInicio" name="horaInicio" required></app-hora-12>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="permiso-horaFin">Hora hasta</label>
+        <app-hora-12 inputId="permiso-horaFin" [(ngModel)]="horaFin" name="horaFin" required></app-hora-12>
+        <small class="text-muted d-block mt-1">Horario laboral: 7:00 a. m. a 6:00 p. m.</small>
       </div>
     </div>
 
