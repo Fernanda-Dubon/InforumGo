@@ -9,6 +9,13 @@
 
   <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
 
+  <app-acciones-revision *ngIf="solicitud"
+    modulo="vacaciones" etiqueta="solicitud"
+    [estado]="solicitud.estado" [creadoPorUsuarioId]="solicitud.creado_por_usuario_id"
+    [nombre]="solicitud.nombre_completo" [fechaInicio]="solicitud.fecha_inicio" [fechaFin]="solicitud.fecha_fin"
+    [revisar]="revisar" (revisada)="cargar()">
+  </app-acciones-revision>
+
   <div class="tz-card tz-card-body" *ngIf="!cargando && solicitud">
     <div class="row g-4">
       <div class="col-md-4">

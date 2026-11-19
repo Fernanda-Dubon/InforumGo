@@ -1,0 +1,55 @@
+<div class="alert alert-success" *ngIf="mensajeExito" role="status">{{ mensajeExito }}</div>
+
+<section class="revision-caja" *ngIf="visible" aria-labelledby="revision-titulo">
+  <div class="revision-texto">
+    <span class="revision-icono" aria-hidden="true"><i class="bi bi-hourglass-split"></i></span>
+    <div>
+      <h2 class="revision-titulo" id="revision-titulo">Pendiente de tu revisión</h2>
+      <p class="revision-ayuda">Revisa los datos y decide si la {{ etiqueta }} se aprueba o se rechaza.</p>
+    </div>
+  </div>
+
+  <div class="revision-botones">
+    <button type="button" class="btn-tz-primary" *ngIf="puedeAprobar" (click)="abrir('Aprobado')">
+      <i class="bi bi-check-lg"></i> Aprobar
+    </button>
+    <button type="button" class="btn-rechazar" *ngIf="puedeRechazar" (click)="abrir('Rechazado')">
+      <i class="bi bi-x-lg"></i> Rechazar
+    </button>
+  </div>
+</section>
+
+<!-- Ventana: confirmar con un comentario opcional -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrar()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-revision">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-revision">
+        {{ estadoSeleccionado === 'Aprobado' ? 'Aprobar' : 'Rechazar' }} {{ etiqueta === 'incapacidad' ? 'Incapacidad' : 'Solicitud' }}
+      </h2>
+      <button type="button" class="icon-btn" (click)="cerrar()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="text-muted">
+      {{ etiqueta === 'incapacidad' ? 'Incapacidad' : 'Solicitud' }} de <strong>{{ nombre }}</strong>, {{ rango }}.
+    </p>
+
+    <form (ngSubmit)="confirmar()">
+      <div class="mb-3">
+        <label class="form-label" for="revision-comentario">Comentario (opcional)</label>
+        <textarea id="revision-comentario" class="form-control" rows="3"
+                  placeholder="Agrega una nota, si aplica" [(ngModel)]="comentario" name="comentario"></textarea>
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorModal">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : (estadoSeleccionado === 'Aprobado' ? 'Confirmar Aprobación' : 'Confirmar Rechazo') }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrar()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
