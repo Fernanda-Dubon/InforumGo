@@ -15,6 +15,8 @@ export interface Puesto {
 //Definir valores
 export type Genero = 'Masculino' | 'Femenino';
 export type EstadoCivil = 'Soltero' | 'Casado' | 'Divorciado' | 'Viudo' | 'Unión libre';
+// planilla: vacaciones según el Código del Trabajo · servicio: 15 días de vacaciones
+export type TipoEmpleado = 'planilla' | 'servicio';
 
 //Define la estructura del objeto
 export interface Empleado {
@@ -35,6 +37,7 @@ export interface Empleado {
   departamento_nombre: string;
   puesto_id: number;
   puesto_nombre: string;
+  tipo_empleado: TipoEmpleado;
   puesto_perfil?: string | null; // perfil del puesto, solo viene en el detalle del empleado
 }
 
@@ -50,6 +53,7 @@ export interface EmpleadoPayload {
   estadoCivil: EstadoCivil;
   departamentoId: number;
   puestoId: number;
+  tipoEmpleado: TipoEmpleado;
   fechaIngreso: string;
   direccion?: string;
 }

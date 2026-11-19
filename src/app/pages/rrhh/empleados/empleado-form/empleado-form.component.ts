@@ -5,7 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EmpleadosService } from '../../../../core/empleados.service';
 import { DepartamentosService } from '../../../../core/departamentos.service';
 import { PuestosService } from '../../../../core/puestos.service';
-import { Departamento, Puesto, Genero, EstadoCivil } from '../../../../core/models/empleado.model';
+import { Departamento, Puesto, Genero, EstadoCivil, TipoEmpleado } from '../../../../core/models/empleado.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { AuthService } from '../../../../core/auth.service';
 
@@ -31,6 +31,7 @@ export class EmpleadoFormComponent implements OnInit {
   estadoCivil: EstadoCivil | '' = '';
   departamentoId: number | null = null; //Guarda el id del departamento
   puestoId: number | null = null; //Guarda el id del puesto
+  tipoEmpleado: TipoEmpleado | '' = ''; // planilla o servicio (define sus días de vacaciones)
   fechaIngreso = '';
   direccion = '';
   activo = true;
@@ -46,6 +47,10 @@ export class EmpleadoFormComponent implements OnInit {
 
   //readonly significa que la referencia no debe modificarse
   readonly generos: Genero[] = ['Masculino', 'Femenino']; // crea una lista de opciones
+  readonly tiposEmpleado: { valor: TipoEmpleado; texto: string }[] = [
+    { valor: 'planilla', texto: 'Planilla' },
+    { valor: 'servicio', texto: 'Servicio' }
+  ];
   readonly estadosCiviles: EstadoCivil[] = ['Soltero', 'Casado', 'Divorciado', 'Viudo', 'Unión libre'];
 
   constructor( //Constructor que recibe los servicios que el componente requiere
@@ -92,6 +97,7 @@ export class EmpleadoFormComponent implements OnInit {
         this.genero = emp.genero;
         this.estadoCivil = emp.estado_civil;
         this.departamentoId = emp.departamento_id;
+        this.tipoEmpleado = emp.tipo_empleado;
         this.fechaIngreso = emp.fecha_ingreso.substring(0, 10);
         this.direccion = emp.direccion || '';
         this.activo = !!emp.activo;
@@ -126,7 +132,7 @@ export class EmpleadoFormComponent implements OnInit {
     this.errorMensaje = '';
 
     if (!this.nombreCompleto.trim() || !this.identidad.trim() ||
-        !this.genero || !this.estadoCivil || !this.departamentoId || !this.puestoId || !this.fechaIngreso) {
+        !this.genero || !this.estadoCivil || !this.departamentoId || !this.puestoId || !this.tipoEmpleado || !this.fechaIngreso) {
       this.errorMensaje = 'Completa todos los campos obligatorios';
       return;
     }
@@ -159,6 +165,7 @@ export class EmpleadoFormComponent implements OnInit {
       estadoCivil: this.estadoCivil as EstadoCivil,
       departamentoId: this.departamentoId,
       puestoId: this.puestoId,
+      tipoEmpleado: this.tipoEmpleado as TipoEmpleado,
       fechaIngreso: this.fechaIngreso,
       direccion: this.direccion.trim() || undefined
     };

@@ -106,7 +106,8 @@ export const MOCK_EMPLEADOS: Empleado[] = SEMILLA.map((s, i) => {
     departamento_id: puesto.departamento_id,
     departamento_nombre: puesto.departamento_nombre!,
     puesto_id: puesto.id,
-    puesto_nombre: puesto.nombre
+    puesto_nombre: puesto.nombre,
+    tipo_empleado: 'planilla'
   };
 });
 

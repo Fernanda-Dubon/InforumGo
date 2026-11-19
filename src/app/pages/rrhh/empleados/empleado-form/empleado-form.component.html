@@ -69,7 +69,7 @@
     </div>
 
     <div class="row g-3 mb-3">
-      <div class="col-md-6">
+      <div class="col-md-4">
         <label class="form-label" for="empleado-departamentoId">Departamento</label>
         <select id="empleado-departamentoId" class="form-select" [(ngModel)]="departamentoId" name="departamentoId"
                 (ngModelChange)="onDepartamentoChange()" required>
@@ -77,12 +77,22 @@
           <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
         </select>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-4">
         <label class="form-label" for="empleado-puestoId">Puesto o Posición</label>
         <select id="empleado-puestoId" class="form-select" [(ngModel)]="puestoId" name="puestoId" required [disabled]="!departamentoId">
           <option [ngValue]="null" disabled>Seleccione primero un departamento</option>
           <option *ngFor="let p of puestosFiltrados" [ngValue]="p.id">{{ p.nombre }}</option>
         </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="empleado-tipoEmpleado">Tipo de Empleado</label>
+        <select id="empleado-tipoEmpleado" class="form-select" [(ngModel)]="tipoEmpleado" name="tipoEmpleado" required>
+          <option value="" disabled>Seleccione el tipo</option>
+          <option *ngFor="let t of tiposEmpleado" [value]="t.valor">{{ t.texto }}</option>
+        </select>
+        <small class="text-muted d-block mt-1">
+          Planilla: vacaciones según la ley. Servicio: 15 días de vacaciones.
+        </small>
       </div>
     </div>
 

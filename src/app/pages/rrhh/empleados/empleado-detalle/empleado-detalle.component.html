@@ -49,6 +49,10 @@
           <span class="detalle-valor">{{ empleado.fecha_ingreso | date:'dd/MM/yyyy':'UTC' }}</span>
         </div>
         <div class="col-md-6">
+          <span class="form-label d-block">Tipo de Empleado</span>
+          <span class="detalle-valor">{{ empleado.tipo_empleado === 'servicio' ? 'Servicio (15 días de vacaciones)' : 'Planilla (vacaciones según la ley)' }}</span>
+        </div>
+        <div class="col-md-6">
           <span class="form-label d-block">Estado</span>
           <span class="badge-tz" [ngClass]="empleado.activo ? 'success' : 'neutral'">
             {{ empleado.activo ? 'Activo' : 'Inactivo' }}
