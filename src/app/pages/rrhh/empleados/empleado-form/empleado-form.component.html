@@ -21,7 +21,7 @@
       </div>
       <div class="col-md-4">
         <label class="form-label" for="empleado-identidad">Identidad</label>
-        <input id="empleado-identidad" type="text" class="form-control" [(ngModel)]="identidad" name="identidad" placeholder="1111-2222-33333" required>
+        <input id="empleado-identidad" type="text" inputmode="numeric" class="form-control" appMascara="identidad" [(ngModel)]="identidad" name="identidad" placeholder="1111-2222-33333" required>
       </div>
     </div>
 
@@ -32,7 +32,7 @@
       </div>
       <div class="col-md-4">
         <label class="form-label" for="empleado-telefono">Teléfono</label>
-        <input id="empleado-telefono" type="text" class="form-control" [(ngModel)]="telefono" name="telefono" placeholder="+504 9999-8888">
+        <input id="empleado-telefono" type="text" inputmode="tel" class="form-control" appMascara="telefono" [(ngModel)]="telefono" name="telefono" placeholder="+504 9999-8888">
       </div>
       <div class="col-md-4">
         <label class="form-label" for="empleado-fechaNacimiento">Fecha de Nacimiento</label>

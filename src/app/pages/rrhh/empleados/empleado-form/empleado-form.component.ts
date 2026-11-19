@@ -8,11 +8,12 @@ import { PuestosService } from '../../../../core/puestos.service';
 import { Departamento, Puesto, Genero, EstadoCivil, TipoEmpleado } from '../../../../core/models/empleado.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { AuthService } from '../../../../core/auth.service';
+import { MascaraDirective } from '../../../../shared/mascara/mascara.directive';
 
 @Component({
   selector: 'app-empleado-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, MascaraDirective],
   templateUrl: './empleado-form.component.html',
   styleUrl: './empleado-form.component.scss'
 })

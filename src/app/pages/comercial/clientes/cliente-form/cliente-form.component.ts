@@ -7,11 +7,12 @@ import { SectoresService } from '../../../../core/sectores.service';
 import { Sector } from '../../../../core/models/sector.model';
 import { AuthService } from '../../../../core/auth.service';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
+import { MascaraDirective } from '../../../../shared/mascara/mascara.directive';
 
 @Component({
   selector: 'app-cliente-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, MascaraDirective],
   templateUrl: './cliente-form.component.html',
   styleUrl: './cliente-form.component.scss'
 })
