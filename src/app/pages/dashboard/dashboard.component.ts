@@ -587,11 +587,9 @@ export class DashboardComponent implements OnInit {
       return;
     }
 
-    // Se rellenan los anios sin contrataciones para que la linea no dé saltos.
-    const serie: { anio: number; total: number }[] = [];
-    for (let a = anios[0]; a <= anios[anios.length - 1]; a++) {
-      serie.push({ anio: a, total: porAnio.get(a) ?? 0 });
-    }
+    // Solo se muestran los años en que hubo contrataciones (sin rellenar los años intermedios sin datos,
+    // que llenaban el eje de números cuando hay ingresos de años muy distantes).
+    const serie: { anio: number; total: number }[] = anios.map(anio => ({ anio, total: porAnio.get(anio) ?? 0 }));
 
     const maximo = Math.max(1, ...serie.map(s => s.total));
     const paso = serie.length > 1 ? (AREA_W - AREA_PAD * 2) / (serie.length - 1) : 0;
