@@ -36,6 +36,9 @@
         <a routerLink="/olvide-password" class="forgot-link">¿Olvidaste tu contraseña?</a>
       </div>
 
+      <div class="alert alert-info" *ngIf="cerradaPorInactividad && !errorMensaje" role="status">
+        <i class="bi bi-clock-history"></i> Tu sesión se cerró por inactividad (15 minutos). Inicia sesión de nuevo para continuar.
+      </div>
       <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
 
       <button type="submit" class="btn-tz-accent w-100 login-submit" [disabled]="cargando">

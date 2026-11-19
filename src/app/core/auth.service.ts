@@ -39,11 +39,14 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('usuario');
-    sessionStorage.removeItem('token');
-    sessionStorage.removeItem('usuario');
+    this.limpiarSesion();
     this.router.navigate(['/login']);
+  }
+
+  /** Cierre automático por inactividad: igual que logout, pero el login avisa el motivo. */
+  cerrarPorInactividad(): void {
+    this.limpiarSesion();
+    this.router.navigate(['/login'], { queryParams: { motivo: 'inactividad' } });
   }
 
   getToken(): string | null {
@@ -70,6 +73,7 @@ export class AuthService {
   limpiarSesion(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
+    localStorage.removeItem('ultimaActividad');
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('usuario');
   }

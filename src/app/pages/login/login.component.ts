@@ -18,9 +18,13 @@ export class LoginComponent {
   showPassword = false;
   anio = new Date().getFullYear(); // año del copyright
   errorMensaje = '';
+  /** La sesión anterior se cerró sola por inactividad (el aviso llega en la URL: /login?motivo=inactividad). */
+  cerradaPorInactividad = false;
   cargando = false;
 
-  constructor(private auth: AuthService, private router: Router, private route: ActivatedRoute) {}
+  constructor(private auth: AuthService, private router: Router, private route: ActivatedRoute) {
+    this.cerradaPorInactividad = this.route.snapshot.queryParamMap.get('motivo') === 'inactividad';
+  }
 
   /** Pantalla a la que quería entrar antes de iniciar sesión (solo rutas internas de la aplicación). */
   private destinoDespuesDeLogin(): string {
