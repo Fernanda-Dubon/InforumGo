@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AlertDialogService } from '../../core/alert-dialog.service';
+import { AccionAlerta, AlertDialogService } from '../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-alert-dialog',
@@ -10,7 +10,18 @@ import { AlertDialogService } from '../../core/alert-dialog.service';
   styleUrl: './alert-dialog.component.scss'
 })
 export class AlertDialogComponent {
+  /** Posición del botón extra que acaba de funcionar (muestra "¡Listo!" un momento). */
+  hecha = signal<number | null>(null);
+
   constructor(public dialog: AlertDialogService) {}
+
+  async ejecutar(accion: AccionAlerta, i: number): Promise<void> {
+    const resultado = await accion.ejecutar();
+    if (resultado === true) {
+      this.hecha.set(i);
+      setTimeout(() => this.hecha.set(null), 2000);
+    }
+  }
 
   get icono(): string {
     switch (this.dialog.opciones().variante) {

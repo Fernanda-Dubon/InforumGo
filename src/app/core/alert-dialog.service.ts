@@ -1,10 +1,18 @@
 import { Injectable, signal } from '@angular/core';
 
+/** Botón extra del aviso (por ejemplo "Copiar"). Si `ejecutar` devuelve true, el botón muestra "¡Listo!" un momento. */
+export interface AccionAlerta {
+  texto: string;
+  icono: string; // clase de Bootstrap Icons, ej. 'bi-clipboard'
+  ejecutar: () => boolean | void | Promise<boolean | void>;
+}
+
 export interface AlertOptions {
   titulo?: string;
   mensaje: string;
   textoAceptar?: string;
   variante?: 'error' | 'exito' | 'info';
+  acciones?: AccionAlerta[];
 }
 
 // Servicio global: cualquier componente pide alerta() y espera la respuesta
@@ -25,6 +33,7 @@ export class AlertDialogService {
       titulo: 'Aviso',
       textoAceptar: 'Entendido',
       variante: 'error',
+      acciones: [],
       ...normalizado
     });
     this.visible.set(true);

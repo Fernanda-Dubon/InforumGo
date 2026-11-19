@@ -58,6 +58,30 @@
   line-height: 1.5;
 }
 
+.confirm-mensaje.con-acciones { margin-bottom: 14px; text-align: left; }
+
+/* Botones extra (copiar, compartir...) encima del botón principal */
+.confirm-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 18px;
+
+  button {
+    border: 1px solid var(--tz-gray-300);
+    background: transparent;
+    color: var(--tz-gray-900);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover { background: var(--tz-blue-100); }
+  }
+}
+
 .confirm-botones {
   display: flex;
   gap: 12px;

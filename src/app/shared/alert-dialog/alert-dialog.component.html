@@ -7,7 +7,13 @@
     </div>
 
     <h2 class="confirm-titulo">{{ dialog.opciones().titulo }}</h2>
-    <p class="confirm-mensaje">{{ dialog.opciones().mensaje }}</p>
+    <p class="confirm-mensaje" [class.con-acciones]="dialog.opciones().acciones?.length">{{ dialog.opciones().mensaje }}</p>
+
+    <div class="confirm-acciones" *ngIf="dialog.opciones().acciones?.length">
+      <button type="button" *ngFor="let a of dialog.opciones().acciones; let i = index" (click)="ejecutar(a, i)">
+        <i class="bi" [ngClass]="hecha() === i ? 'bi-check-lg' : a.icono"></i> {{ hecha() === i ? '¡Listo!' : a.texto }}
+      </button>
+    </div>
 
     <div class="confirm-botones">
       <button class="btn-confirmar" [class.peligro]="dialog.opciones().variante === 'error'" (click)="dialog.cerrar()">

@@ -6,6 +6,7 @@ import { UsuariosService } from '../../../../core/usuarios.service';
 import { RolesService } from '../../../../core/roles.service';
 import { Rol } from '../../../../core/models/rol.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
+import { copiarTexto, enlaceWhatsApp, enlaceCorreo } from '../../../../core/compartir';
 
 @Component({
   selector: 'app-usuario-form',
@@ -128,10 +129,21 @@ export class UsuarioFormComponent implements OnInit {
 
   /** Muestra la contraseña temporal para compartirla con la persona (después ya no se puede ver). */
   private avisarContrasenaTemporal(inicio: string): Promise<void> {
+    // Mensaje listo para pegar o enviar a la persona
+    const correo = this.email.trim().toLowerCase();
+    const mensajeParaEnviar = `Hola ${this.nombre.trim()}, ya tienes acceso a InforumGo.\n\n`
+      + `Ingresa en: ${window.location.origin}/login\nCorreo: ${correo}\nContraseña temporal: ${this.password}\n\n`
+      + 'La primera vez que ingreses te pedirá crear una contraseña nueva.';
+
     return this.alertDialog.alerta({
       titulo: 'Comparte estos datos de acceso',
       variante: 'exito',
       textoAceptar: 'Listo',
+      acciones: [
+        { texto: 'Copiar', icono: 'bi-clipboard', ejecutar: () => copiarTexto(mensajeParaEnviar) },
+        { texto: 'WhatsApp', icono: 'bi-whatsapp', ejecutar: () => { window.open(enlaceWhatsApp(mensajeParaEnviar), '_blank'); } },
+        { texto: 'Correo', icono: 'bi-envelope', ejecutar: () => { window.location.href = enlaceCorreo(correo, 'Tu acceso a InforumGo', mensajeParaEnviar); } }
+      ],
       mensaje: `${inicio}\n\nCorreo: ${this.email.trim().toLowerCase()}\nContraseña temporal: ${this.password}\n\n`
         + 'La persona deberá cambiarla por una nueva la primera vez que ingrese.'
     });
