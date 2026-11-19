@@ -122,6 +122,7 @@ const DASHBOARD_COMERCIAL_VACIO: DashboardComercial = {
 const DASHBOARD_RRHH_EXTRA_VACIO: DashboardRrhhExtra = {
   ausentesHoy: [],
   totalPendientes: 0,
+  pendientesPorTipo: { permisos: 0, incapacidades: 0, vacaciones: 0 },
   incapacidadesPorTipo: [],
   proximosRegresos: [],
   permisosPorMes: []
@@ -347,11 +348,16 @@ export class DashboardComponent implements OnInit {
 
   private construirBloqueExtra(data: DashboardRrhhExtra): BloqueRrhhExtra {
     const { linea, relleno } = this.trazarArea(this.calcularSerieMensual(data.permisosPorMes));
+    // Si el servidor aún no envía el desglose por tipo, se muestra "—" en vez de un 0 engañoso
+    const pendientes = data.pendientesPorTipo;
+    const cantidad = (n?: number) => (pendientes ? String(n ?? 0) : '—');
 
     return {
       kpis: [
         { label: 'Ausentes hoy', value: String(data.ausentesHoy.length), icon: 'bi-person-dash', acento: true, ruta: '/novedades/calendario-ausencias', permiso: 'calendario.ver' },
-        { label: 'Solicitudes pendientes de aprobar', value: String(data.totalPendientes), icon: 'bi-hourglass-split', ruta: '/rrhh/permisos', permiso: 'permisos.ver' }
+        { label: 'Permisos pendientes de aprobar', value: cantidad(pendientes?.permisos), icon: 'bi-clipboard-check', ruta: '/rrhh/permisos', permiso: 'permisos.ver' },
+        { label: 'Incapacidades pendientes de aprobar', value: cantidad(pendientes?.incapacidades), icon: 'bi-bandaid', ruta: '/rrhh/incapacidades', permiso: 'incapacidades.ver' },
+        { label: 'Vacaciones pendientes de aprobar', value: cantidad(pendientes?.vacaciones), icon: 'bi-airplane', ruta: '/rrhh/vacaciones', permiso: 'vacaciones.ver' }
       ],
       ausentesHoy: data.ausentesHoy,
       proximosRegresos: data.proximosRegresos,
