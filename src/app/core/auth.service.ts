@@ -13,6 +13,8 @@ interface UsuarioSesion {
   fotoPerfil: string | null;
   permisos: string[];
   departamentosLiderados: number[];
+  /** true = entró con una contraseña temporal y debe elegir una nueva antes de usar la aplicación. */
+  debeCambiarPassword?: boolean;
 }
 
 interface LoginResponse {
@@ -28,12 +30,26 @@ export class AuthService {
 
   login(email: string, password: string): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { email, password }).pipe(
-      tap(res => {
-        // La sesión vive en sessionStorage: se borra al cerrar la pestaña/navegador.
-        // ("Recuérdame" del login solo recuerda el usuario y la contraseña; no alarga la sesión.)
-        sessionStorage.setItem('token', res.token);
-        sessionStorage.setItem('usuario', JSON.stringify(res.usuario));
-      })
+      tap(res => this.guardarSesion(res))
+    );
+  }
+
+  // La sesión vive en sessionStorage: se borra al cerrar la pestaña/navegador.
+  // ("Recuérdame" del login solo recuerda el usuario y la contraseña; no alarga la sesión.)
+  private guardarSesion(res: LoginResponse): void {
+    sessionStorage.setItem('token', res.token);
+    sessionStorage.setItem('usuario', JSON.stringify(res.usuario));
+  }
+
+  /** ¿Entró con una contraseña temporal y todavía debe cambiarla? */
+  debeCambiarPassword(): boolean {
+    return !!this.getUsuario()?.debeCambiarPassword;
+  }
+
+  /** Primer ingreso: elige la contraseña nueva (confirmada) y recibe una sesión nueva, ya sin la marca de cambio obligatorio. */
+  cambiarPasswordInicial(passwordNueva: string, confirmarPassword: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/cambiar-password-inicial`, { passwordNueva, confirmarPassword }).pipe(
+      tap(res => this.guardarSesion(res))
     );
   }
 

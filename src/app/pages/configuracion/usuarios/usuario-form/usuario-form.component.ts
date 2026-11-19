@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UsuariosService } from '../../../../core/usuarios.service';
 import { RolesService } from '../../../../core/roles.service';
 import { Rol } from '../../../../core/models/rol.model';
+import { AlertDialogService } from '../../../../core/alert-dialog.service';
 
 @Component({
   selector: 'app-usuario-form',
@@ -19,8 +20,7 @@ export class UsuarioFormComponent implements OnInit {
 
   nombre = '';
   email = '';
-  password = '';
-  confirmarPassword = '';
+  password = '';   // contraseña TEMPORAL: la persona la cambia en su primer ingreso (no se pide confirmación)
   rolId: number | null = null;
   empleadoId: number | null = null;
   activo = true;
@@ -35,7 +35,8 @@ export class UsuarioFormComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private usuariosService: UsuariosService,
-    private rolesService: RolesService
+    private rolesService: RolesService,
+    private alertDialog: AlertDialogService
   ) {}
 
   ngOnInit(): void {
@@ -49,6 +50,7 @@ export class UsuarioFormComponent implements OnInit {
         if (this.esEdicion && this.usuarioId) {
           this.cargarUsuarioExistente(this.usuarioId);
         } else {
+          this.generarPassword(); // propuesta de contraseña temporal (se puede cambiar)
           this.cargando = false;
         }
       },
@@ -99,10 +101,6 @@ export class UsuarioFormComponent implements OnInit {
         this.errorMensaje = 'La contraseña debe tener al menos 8 caracteres';
         return;
       }
-      if (this.password !== this.confirmarPassword) {
-        this.errorMensaje = 'Las contraseñas no coinciden';
-        return;
-      }
     }
 
     this.guardando = true;
@@ -122,9 +120,27 @@ export class UsuarioFormComponent implements OnInit {
       rolId: this.rolId!,
       empleadoId: this.empleadoId
     } as any).subscribe({
-      next: () => this.router.navigate(['/configuracion/usuarios']),
+      next: () => this.avisarContrasenaTemporal('Usuario creado correctamente.')
+        .then(() => this.router.navigate(['/configuracion/usuarios'])),
       error: (err) => this.manejarError(err)
     });
+  }
+
+  /** Muestra la contraseña temporal para compartirla con la persona (después ya no se puede ver). */
+  private avisarContrasenaTemporal(inicio: string): Promise<void> {
+    return this.alertDialog.alerta({
+      titulo: 'Comparte estos datos de acceso',
+      variante: 'exito',
+      textoAceptar: 'Listo',
+      mensaje: `${inicio}\n\nCorreo: ${this.email.trim().toLowerCase()}\nContraseña temporal: ${this.password}\n\n`
+        + 'La persona deberá cambiarla por una nueva la primera vez que ingrese.'
+    });
+  }
+
+  /** Propone una contraseña temporal fácil de dictar: "Inforum" + 4 números (ej. Inforum4821). */
+  generarPassword(): void {
+    const n = crypto.getRandomValues(new Uint32Array(1))[0] % 10000;
+    this.password = 'Inforum' + String(n).padStart(4, '0');
   }
 
   private guardarEdicion(id: number, quiereCambiarPassword: boolean): void {
@@ -139,7 +155,8 @@ export class UsuarioFormComponent implements OnInit {
 
         if (quiereCambiarPassword) {
           this.usuariosService.actualizarPassword(id, this.password).subscribe({
-            next: () => this.router.navigate(['/configuracion/usuarios']),
+            next: () => this.avisarContrasenaTemporal('Contraseña actualizada.')
+              .then(() => this.router.navigate(['/configuracion/usuarios'])),
             error: (err) => this.manejarError(err)
           });
         } else {

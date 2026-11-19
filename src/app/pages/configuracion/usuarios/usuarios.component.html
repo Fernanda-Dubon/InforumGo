@@ -35,6 +35,7 @@
             <span class="badge-tz" [ngClass]="usuario.activo ? 'success' : 'neutral'">
               {{ usuario.activo ? 'Activo' : 'Inactivo' }}
             </span>
+            <span class="badge-tz warning ms-1" *ngIf="usuario.debe_cambiar_password" title="Aún no cambia su contraseña temporal">Contraseña temporal</span>
           </td>
           <td class="col-actions">
             <div class="row-actions">

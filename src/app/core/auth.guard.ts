@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from './auth.service';
+import { rutaInterna } from './ruta-segura';
 
 export const authGuard: CanActivateFn = (_route, state) => {
   const auth = inject(AuthService);
@@ -12,6 +13,12 @@ export const authGuard: CanActivateFn = (_route, state) => {
   }
 
   if (auth.estaAutenticado()) {
+    // Con contraseña temporal no se puede usar la aplicación hasta elegir una nueva
+    if (auth.debeCambiarPassword() && !state.url.startsWith('/cambiar-password')) {
+      const destino = rutaInterna(state.url);
+      router.navigate(['/cambiar-password'], destino && destino !== '/dashboard' ? { queryParams: { redirigir: destino } } : {});
+      return false;
+    }
     return true;
   }
 

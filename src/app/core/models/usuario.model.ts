@@ -4,6 +4,7 @@ export interface Usuario {
   nombre: string;
   email: string;
   activo: number; // 1 = Activo o 0 = Inactivo
+  debe_cambiar_password?: number; // 1 = todavía no cambia su contraseña temporal
   creado_en: string;
   rol_id: number | null;
   rol_nombre: string | null;

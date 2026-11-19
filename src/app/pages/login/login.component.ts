@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { rutaInterna } from '../../core/ruta-segura';
 
 @Component({
   selector: 'app-login',
@@ -36,10 +37,7 @@ export class LoginComponent {
 
   /** Pantalla a la que quería entrar antes de iniciar sesión (solo rutas internas de la aplicación). */
   private destinoDespuesDeLogin(): string {
-    const pedido = this.route.snapshot.queryParamMap.get('redirigir');
-    const esRutaInterna = !!pedido && pedido.startsWith('/') && !pedido.startsWith('//') && !pedido.includes('\\')
-      && !pedido.startsWith('/login') && !pedido.includes('://');
-    return esRutaInterna ? pedido! : '/dashboard';
+    return rutaInterna(this.route.snapshot.queryParamMap.get('redirigir')) || '/dashboard';
   }
 
   /**
@@ -67,7 +65,13 @@ export class LoginComponent {
       next: () => {
         this.cargando = false;
         this.recordarCredenciales();
-        this.router.navigateByUrl(this.destinoDespuesDeLogin());
+        const destino = this.destinoDespuesDeLogin();
+        if (this.auth.debeCambiarPassword()) {
+          // Entró con la contraseña temporal: primero debe elegir una nueva
+          this.router.navigate(['/cambiar-password'], destino !== '/dashboard' ? { queryParams: { redirigir: destino } } : {});
+        } else {
+          this.router.navigateByUrl(destino);
+        }
       },
       error: (err) => {
         this.cargando = false;

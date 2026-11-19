@@ -3,6 +3,7 @@ import { MainComponent } from './layout/main/main.component';
 import { LoginComponent } from './pages/login/login.component';
 import { OlvidePasswordComponent } from './pages/olvide-password/olvide-password.component';
 import { RestablecerPasswordComponent } from './pages/restablecer-password/restablecer-password.component';
+import { CambiarPasswordComponent } from './pages/cambiar-password/cambiar-password.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { EmpleadosComponent } from './pages/rrhh/empleados/empleados.component';
 import { DepartamentosComponent } from './pages/rrhh/departamentos/departamentos.component';
@@ -51,6 +52,8 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'olvide-password', component: OlvidePasswordComponent },
   { path: 'restablecer-password', component: RestablecerPasswordComponent },
+  // Primer ingreso con contraseña temporal: elegir la contraseña nueva (requiere sesión)
+  { path: 'cambiar-password', component: CambiarPasswordComponent, canActivate: [authGuard] },
   
   {
     path: '',
