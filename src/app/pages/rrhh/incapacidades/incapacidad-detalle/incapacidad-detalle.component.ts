@@ -4,18 +4,20 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IncapacidadesService } from '../../../../core/incapacidades.service';
 import { Incapacidad } from '../../../../core/models/incapacidad.model';
+import { CopiadosInfoComponent } from '../../../../shared/copiados-info/copiados-info.component';
 import { AccionesRevisionComponent } from '../../../../shared/acciones-revision/acciones-revision.component';
 
 @Component({
   selector: 'app-incapacidad-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent],
+  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, CopiadosInfoComponent],
   templateUrl: './incapacidad-detalle.component.html',
   styleUrl: './incapacidad-detalle.component.scss'
 })
 export class IncapacidadDetalleComponent implements OnInit {
   incapacidad: Incapacidad | null = null;
   cargando = true;
+  errorMensaje = '';
 
   constructor(private route: ActivatedRoute, private incapacidadesService: IncapacidadesService) {}
 
@@ -27,7 +29,7 @@ export class IncapacidadDetalleComponent implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.incapacidadesService.obtener(id).subscribe({
       next: (data) => { this.incapacidad = data; this.cargando = false; },
-      error: () => { this.cargando = false; }
+      error: (err) => { this.cargando = false; this.errorMensaje = err?.error?.mensaje || 'No se pudo cargar la solicitud'; }
     });
   }
 

@@ -77,6 +77,16 @@
     </div>
 
 
+    <div class="alert alert-info py-2 mb-3" *ngIf="esEdicion" role="alert">
+      <i class="bi bi-info-circle"></i> La copia del correo ("Copiar a") solo se puede definir al crear la solicitud; no se puede cambiar al editarla.
+    </div>
+
+    <div class="row g-3 mb-3" *ngIf="!esEdicion">
+      <div class="col-12">
+        <app-copiar-a [(seleccion)]="copiarA"></app-copiar-a>
+      </div>
+    </div>
+
     <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
 
     <div class="d-flex gap-2">

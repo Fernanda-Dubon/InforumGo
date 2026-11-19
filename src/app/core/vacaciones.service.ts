@@ -35,7 +35,7 @@ export class VacacionesService {
     return this.http.get<SolicitudVacacion>(`${this.apiUrl}/${id}`);
   }
 
-  crear(payload: { fechaInicio: string; fechaFin: string; motivo?: string }): Observable<{ id: number; diasSolicitados: number; mensaje: string }> {
+  crear(payload: { fechaInicio: string; fechaFin: string; motivo?: string; copiarA?: number[] }): Observable<{ id: number; diasSolicitados: number; mensaje: string }> {
     return this.http.post<{ id: number; diasSolicitados: number; mensaje: string }>(this.apiUrl, payload);
   }
 

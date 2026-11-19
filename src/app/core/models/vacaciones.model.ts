@@ -1,3 +1,5 @@
+import { CopiadoSolicitud } from '../copias.service';
+
 //Define la estructura del objeto 
 export interface SolicitudVacacion {
   id: number;
@@ -15,6 +17,7 @@ export interface SolicitudVacacion {
   comentario_revision: string | null;
   revisado_por_nombre: string | null;
   creado_en: string;
+  copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
 }
 
 export interface SaldoVacaciones {

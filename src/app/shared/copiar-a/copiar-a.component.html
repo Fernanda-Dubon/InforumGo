@@ -1,0 +1,39 @@
+<div class="copiar-a">
+  <label class="form-label" for="copiar-a-busqueda">Copiar a (opcional)</label>
+
+  <div class="copiar-chips" *ngIf="elegidos.length > 0">
+    <span class="copiar-chip" *ngFor="let c of elegidos">
+      {{ c.nombre }}
+      <button type="button" class="copiar-quitar" (click)="quitar(c.id)" [attr.aria-label]="'Quitar a ' + c.nombre">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </span>
+  </div>
+
+  <input id="copiar-a-busqueda" type="text" class="form-control" autocomplete="off"
+         placeholder="Busca por nombre, departamento o puesto"
+         [(ngModel)]="busqueda" name="copiarABusqueda"
+         [disabled]="llegoAlMaximo || (cargando && !errorCarga)"
+         (focus)="abierto = true" (input)="abierto = true" (keydown.escape)="abierto = false">
+
+  <div class="copiar-lista" *ngIf="abierto && !llegoAlMaximo && !cargando && !errorCarga" role="listbox" aria-label="Personas a copiar">
+    <button type="button" class="copiar-opcion" role="option" *ngFor="let c of disponibles" (click)="agregar(c)">
+      <span class="copiar-nombre">{{ c.nombre }}</span>
+      <small class="text-muted" *ngIf="c.departamento_nombre || c.puesto_nombre">
+        {{ c.departamento_nombre }}<ng-container *ngIf="c.departamento_nombre && c.puesto_nombre"> · </ng-container>{{ c.puesto_nombre }}
+      </small>
+    </button>
+    <div class="copiar-vacio" *ngIf="disponibles.length === 0">
+      {{ busqueda.trim() ? 'No hay personas que coincidan.' : 'No hay más personas para elegir.' }}
+    </div>
+  </div>
+
+  <small class="text-muted d-block mt-1" *ngIf="errorCarga">No se pudo cargar la lista de personas; puedes enviar la solicitud sin copiar a nadie.</small>
+  <small class="text-muted d-block mt-1" *ngIf="llegoAlMaximo">Llegaste al máximo de {{ maximo }} personas.</small>
+  <small class="text-muted d-block mt-1" *ngIf="!errorCarga && !llegoAlMaximo">
+    Recibirán el correo en copia y podrán ver esta solicitud y su resultado (aprobada o rechazada), pero no aprobarla ni modificarla.
+  </small>
+  <div class="alert alert-warning py-2 mt-2 mb-0" role="alert">
+    <i class="bi bi-exclamation-triangle"></i> Solo puedes definir a quién copiar <strong>al crear</strong> la solicitud; después no se podrá cambiar.
+  </div>
+</div>

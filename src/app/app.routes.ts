@@ -63,7 +63,8 @@ export const routes: Routes = [
       { path: 'rrhh/vacaciones', component: VacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
       { path: 'rrhh/dias-compensatorios', component: DiasCompensatoriosComponent, canActivate: [permisoGuard], data: { permiso: 'compensatorios.ver' } },
       { path: 'rrhh/vacaciones/nuevo', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.crear' } },
-      { path: 'rrhh/vacaciones/:id', component: VacacionDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
+      // Sin permiso exigido en la ruta: quien fue copiado en la solicitud puede abrirla aunque su rol no tenga "vacaciones.ver". El backend decide si puede verla.
+      { path: 'rrhh/vacaciones/:id', component: VacacionDetalleComponent },
       { path: 'rrhh/vacaciones/:id/editar', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.editar' } },
 
       { path: 'comercial/clientes', component: ClientesComponent, canActivate: [permisoGuard], data: { permiso: 'clientes.ver' } },
@@ -105,12 +106,14 @@ export const routes: Routes = [
 
       { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
       { path: 'rrhh/permisos/nuevo', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.crear' } },
-      { path: 'rrhh/permisos/:id', component: PermisoDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
+      // Sin permiso exigido en la ruta: quien fue copiado en la solicitud puede abrirla aunque su rol no tenga "permisos.ver". El backend decide si puede verla.
+      { path: 'rrhh/permisos/:id', component: PermisoDetalleComponent },
       { path: 'rrhh/permisos/:id/editar', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.editar' } },
 
       { path: 'rrhh/incapacidades', component: IncapacidadesComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/incapacidades/nuevo', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.crear' } },
-      { path: 'rrhh/incapacidades/:id', component: IncapacidadDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
+      // Sin permiso exigido en la ruta: quien fue copiado en la solicitud puede abrirla aunque su rol no tenga "incapacidades.ver". El backend decide si puede verla.
+      { path: 'rrhh/incapacidades/:id', component: IncapacidadDetalleComponent },
       { path: 'rrhh/incapacidades/:id/editar', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.editar' } },
 
       { path: 'configuracion/feriados', component: FeriadosComponent },

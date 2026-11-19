@@ -7,11 +7,12 @@ import { FeriadosService } from '../../../../core/feriados.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
 import { SaldoVacaciones } from '../../../../core/models/vacaciones.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
+import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
 
 @Component({
   selector: 'app-vacacion-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, CopiarAComponent],
   templateUrl: './vacaciones-form.component.html',
   styleUrl: './vacaciones-form.component.scss'
 })
@@ -22,6 +23,7 @@ export class VacacionFormComponent implements OnInit {
   fechaInicio = '';
   fechaFin = '';
   motivo = '';
+  copiarA: number[] = [];   // personas a copiar en el correo (solo al crear)
 
   hoy = new Date().toISOString().substring(0, 10);
   diasCalculados = 0;
@@ -149,7 +151,10 @@ export class VacacionFormComponent implements OnInit {
     }
 
     this.guardando = true;
-    const payload = { fechaInicio: this.fechaInicio, fechaFin: this.fechaFin, motivo: this.motivo.trim() || undefined };
+    const payload = {
+      fechaInicio: this.fechaInicio, fechaFin: this.fechaFin, motivo: this.motivo.trim() || undefined,
+      copiarA: !this.esEdicion && this.copiarA.length > 0 ? this.copiarA : undefined
+    };
 
     const peticion = this.esEdicion && this.solicitudId
       ? this.vacacionesService.actualizar(this.solicitudId, payload)

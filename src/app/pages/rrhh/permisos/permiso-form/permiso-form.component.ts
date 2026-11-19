@@ -5,11 +5,12 @@ import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { SolicitudesPermisoService } from '../../../../core/solicitudes-permiso.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
+import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
 
 @Component({
   selector: 'app-permiso-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, CopiarAComponent],
   templateUrl: './permiso-form.component.html',
   styleUrl: './permiso-form.component.scss'
 })
@@ -22,6 +23,7 @@ export class PermisoFormComponent implements OnInit {
   motivo = '';
   motivoOtro = '';   // se escribe cuando el motivo es "Otro"
   comentario = '';
+  copiarA: number[] = [];   // personas a copiar en el correo (solo al crear)
 
   readonly MOTIVOS = ['Enfermedad', 'Familiar o Personal', 'Home Office', 'Especial', 'Sin Justificación', 'Sin goce de sueldo', 'Otro'];
 
@@ -107,7 +109,8 @@ export class PermisoFormComponent implements OnInit {
       horario: this.horario.trim(),
       motivo: this.motivo,
       motivoOtro: this.motivo === 'Otro' ? this.motivoOtro.trim() : undefined,
-      comentario: this.comentario.trim() || undefined
+      comentario: this.comentario.trim() || undefined,
+      copiarA: !this.esEdicion && this.copiarA.length > 0 ? this.copiarA : undefined
     };
 
     const peticion = this.esEdicion && this.solicitudId

@@ -8,6 +8,7 @@
   </div>
 
   <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+  <div class="alert alert-danger" *ngIf="!cargando && errorMensaje">{{ errorMensaje }}</div>
 
   <app-acciones-revision *ngIf="solicitud"
     modulo="vacaciones" etiqueta="solicitud"
@@ -57,6 +58,9 @@
       <div class="col-12" *ngIf="solicitud.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ solicitud.comentario_revision }}</span>
+      </div>
+      <div class="col-12" *ngIf="solicitud.copiados?.length">
+        <app-copiados-info [copiados]="solicitud.copiados"></app-copiados-info>
       </div>
     </div>
   </div>
