@@ -76,7 +76,7 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
   }
 
   verArchivo(i: Incapacidad): void {
-    this.incapacidadesService.verArchivo(i.id);
+    this.incapacidadesService.verArchivo(i.id, i.archivo_nombre, i.archivo_mime);
   }
 
   // ---- Modal: aprobar/rechazar ----

@@ -22,11 +22,11 @@ export class PuestosService {
     return this.http.get<Puesto>(`${this.apiUrl}/${id}`);
   }
 
-  crear(payload: { nombre: string; descripcion?: string; departamentoId: number }): Observable<{ id: number; mensaje: string }> {
+  crear(payload: { nombre: string; descripcion?: string; perfil?: string; departamentoId: number }): Observable<{ id: number; mensaje: string }> {
     return this.http.post<{ id: number; mensaje: string }>(this.apiUrl, payload);
   }
 
-  actualizar(id: number, payload: { nombre: string; descripcion?: string; departamentoId: number }): Observable<{ mensaje: string }> {
+  actualizar(id: number, payload: { nombre: string; descripcion?: string; perfil?: string; departamentoId: number }): Observable<{ mensaje: string }> {
     return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}`, payload);
   }
 

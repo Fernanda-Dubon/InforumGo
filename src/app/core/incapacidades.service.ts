@@ -5,6 +5,7 @@ import { PerfilEmpleado } from './models/solicitud-permiso.model';
 import { Incapacidad, IncapacidadPayload } from './models/incapacidad.model';
 import { environment } from '../../environments/environment';
 import { AlertDialogService } from './alert-dialog.service';
+import { prepararVentana, entregarArchivo, cancelarVentana } from './abrir-archivo';
 
 @Injectable({ providedIn: 'root' })
 export class IncapacidadesService {
@@ -60,15 +61,13 @@ export class IncapacidadesService {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
   }
 
-  // Descarga el archivo autenticado (el interceptor agrega el Bearer token)
-  // y lo abre en una pestaña nueva como blob.
-  verArchivo(id: number): void {
+  // Descarga el archivo autenticado (el interceptor agrega el Bearer token). PDF e imágenes se abren
+  // en una pestaña nueva; si el navegador no deja abrirla, se descarga con su nombre.
+  verArchivo(id: number, nombre: string, mime: string): void {
+    const ventana = prepararVentana(mime); // se abre en el toque: los celulares bloquean las que se abren tras la descarga
     this.http.get(`${this.apiUrl}/${id}/archivo`, { responseType: 'blob' }).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        window.open(url, '_blank');
-      },
-      error: (err) => this.alertDialog.alertaError(err, 'No se pudo abrir el archivo')
+      next: (blob) => entregarArchivo(blob, mime, nombre, ventana),
+      error: (err) => { cancelarVentana(ventana); this.alertDialog.alertaError(err, 'No se pudo abrir el archivo'); }
     });
   }
 }

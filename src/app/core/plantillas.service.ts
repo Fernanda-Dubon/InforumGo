@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Plantilla, PlantillaArchivo } from './models/plantilla.model';
 import { AlertDialogService } from './alert-dialog.service';
+import { prepararVentana, entregarArchivo, cancelarVentana } from './abrir-archivo';
 
 export interface PlantillaPayload {
   nombre: string;
@@ -57,23 +58,11 @@ export class PlantillasService {
   // Descarga el archivo con el token (el interceptor agrega el Bearer). PDF e imágenes se abren
   // en una pestaña nueva; Word y Excel se descargan con su nombre original.
   verArchivo(plantillaId: number, archivo: PlantillaArchivo): void {
+    // La pestaña se abre ya, en el toque (los celulares bloquean las que se abren tras la descarga)
+    const ventana = prepararVentana(archivo.mime);
     this.http.get(`${this.apiUrl}/${plantillaId}/archivos/${archivo.id}`, { responseType: 'blob' }).subscribe({
-      next: (blob) => {
-        const tipado = new Blob([blob], { type: archivo.mime });
-        const url = window.URL.createObjectURL(tipado);
-        const seAbre = archivo.mime === 'application/pdf' || archivo.mime.startsWith('image/');
-
-        if (seAbre) {
-          window.open(url, '_blank');
-        } else {
-          const enlace = document.createElement('a');
-          enlace.href = url;
-          enlace.download = archivo.nombre;
-          enlace.click();
-        }
-        setTimeout(() => window.URL.revokeObjectURL(url), 60000);
-      },
-      error: (err) => this.alertDialog.alertaError(err, 'No se pudo abrir el archivo')
+      next: (blob) => entregarArchivo(blob, archivo.mime, archivo.nombre, ventana),
+      error: (err) => { cancelarVentana(ventana); this.alertDialog.alertaError(err, 'No se pudo abrir el archivo'); }
     });
   }
 }

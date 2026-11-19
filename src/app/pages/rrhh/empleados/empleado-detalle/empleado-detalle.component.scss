@@ -48,3 +48,9 @@
 @media (max-width: 900px) {
   .detalle-grid { grid-template-columns: 1fr; }
 }
+
+.perfil-puesto-texto {
+  white-space: pre-line; /* respeta los saltos de línea que se escribieron en el perfil */
+  color: var(--tz-gray-900);
+  line-height: 1.6;
+}

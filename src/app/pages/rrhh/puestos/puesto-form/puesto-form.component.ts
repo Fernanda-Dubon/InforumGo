@@ -18,6 +18,8 @@ export class PuestoFormComponent implements OnInit {
   id: number | null = null;
   nombre = '';
   descripcion = '';
+  perfil = '';   // perfil del puesto: funciones, requisitos, etc.
+  readonly PERFIL_MAX = 5000;
   departamentoId: number | null = null;
 
   departamentos: Departamento[] = [];
@@ -55,6 +57,7 @@ export class PuestoFormComponent implements OnInit {
       next: (p) => {
         this.nombre = p.nombre;
         this.descripcion = p.descripcion || '';
+        this.perfil = p.perfil || '';
         this.departamentoId = p.departamento_id;
         this.cargando = false;
       },
@@ -73,6 +76,8 @@ export class PuestoFormComponent implements OnInit {
     const payload = {
       nombre: this.nombre.trim(),
       descripcion: this.descripcion.trim() || undefined,
+      // En edición se envía vacío para poder borrar el perfil; el backend lo guarda como nulo
+      perfil: this.perfil.trim() || (this.esEdicion ? '' : undefined),
       departamentoId: this.departamentoId
     };
 

@@ -8,6 +8,7 @@ export interface Puesto {
   id: number;
   nombre: string;
   descripcion: string | null;
+  perfil?: string | null; // perfil del puesto (texto libre)
   departamento_id: number;
   departamento_nombre?: string;
 }
@@ -35,6 +36,7 @@ export interface Empleado {
   departamento_nombre: string;
   puesto_id: number;
   puesto_nombre: string;
+  puesto_perfil?: string | null; // perfil del puesto, solo viene en el detalle del empleado
 }
 
 //? = Opcional

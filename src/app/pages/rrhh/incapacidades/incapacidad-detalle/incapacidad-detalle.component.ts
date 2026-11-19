@@ -44,6 +44,6 @@ export class IncapacidadDetalleComponent implements OnInit {
   }
 
   verArchivo(): void {
-    if (this.incapacidad) this.incapacidadesService.verArchivo(this.incapacidad.id);
+    if (this.incapacidad) this.incapacidadesService.verArchivo(this.incapacidad.id, this.incapacidad.archivo_nombre, this.incapacidad.archivo_mime);
   }
 }

@@ -86,6 +86,12 @@
     </div>
   </div>
 
+  <!-- Perfil del puesto (se define en Puestos) -->
+  <div class="tz-card tz-card-body mt-4" *ngIf="!cargando && empleado && empleado.puesto_perfil">
+    <span class="page-eyebrow d-block mb-3">Perfil del Puesto — {{ empleado.puesto_nombre }}</span>
+    <p class="perfil-puesto-texto mb-0">{{ empleado.puesto_perfil }}</p>
+  </div>
+
   <!-- Historial de Permisos -->
   <div class="tz-card tz-card-body mt-4" *ngIf="!cargando && empleado && puedeVerPermisos">
     <span class="page-eyebrow d-block mb-3">Historial de Permisos</span>
