@@ -129,8 +129,8 @@ export class ClienteFormComponent implements OnInit {
   guardar(): void {
     this.errorMensaje = '';
 
-    if (!this.nombreEmpresa.trim() || !this.nombreContacto.trim()) {
-      this.errorMensaje = 'El nombre de la empresa y el nombre del contacto son obligatorios';
+    if (!this.nombreEmpresa.trim() || !this.rubroId || !this.nombreContacto.trim() || !this.correo.trim()) {
+      this.errorMensaje = 'La empresa, el rubro, el nombre del contacto y el correo son obligatorios';
       return;
     }
 

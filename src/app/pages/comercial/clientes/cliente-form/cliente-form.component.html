@@ -17,8 +17,8 @@
       </div>
       <div class="col-md-6">
         <label class="form-label" for="cliente-rubroId">Rubro o Sector</label>
-        <select id="cliente-rubroId" class="form-select" [(ngModel)]="rubroId" name="rubroId">
-          <option [ngValue]="null">Sin especificar</option>
+        <select id="cliente-rubroId" class="form-select" [(ngModel)]="rubroId" name="rubroId" required>
+          <option [ngValue]="null" disabled>Selecciona un rubro</option>
           <option *ngFor="let s of sectores" [ngValue]="s.id">{{ s.nombre }}</option>
         </select>
       </div>
@@ -60,7 +60,7 @@
       </div>
       <div class="col-md-6">
         <label class="form-label" for="cliente-correo">Correo</label>
-        <input id="cliente-correo" type="email" class="form-control" placeholder="correo@empresa.com" [(ngModel)]="correo" name="correo">
+        <input id="cliente-correo" type="email" class="form-control" placeholder="correo@empresa.com" [(ngModel)]="correo" name="correo" required>
       </div>
     </div>
 
