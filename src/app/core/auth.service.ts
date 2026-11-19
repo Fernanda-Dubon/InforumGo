@@ -26,14 +26,13 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  login(email: string, password: string, recuerdame: boolean = false): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { email, password, recuerdame }).pipe(
+  login(email: string, password: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { email, password }).pipe(
       tap(res => {
-        // "Recuérdame" marcado -> localStorage (sobrevive a cerrar el navegador).
-        // Sin marcar -> sessionStorage (se borra al cerrar la pestaña/navegador).
-        const storage = recuerdame ? localStorage : sessionStorage;
-        storage.setItem('token', res.token);
-        storage.setItem('usuario', JSON.stringify(res.usuario));
+        // La sesión vive en sessionStorage: se borra al cerrar la pestaña/navegador.
+        // ("Recuérdame" del login solo recuerda el usuario y la contraseña; no alarga la sesión.)
+        sessionStorage.setItem('token', res.token);
+        sessionStorage.setItem('usuario', JSON.stringify(res.usuario));
       })
     );
   }

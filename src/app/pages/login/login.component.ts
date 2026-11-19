@@ -22,7 +22,15 @@ export class LoginComponent {
   cerradaPorInactividad = false;
   cargando = false;
 
+  // Solo se guarda el correo (no es secreto). La contraseña NUNCA se guarda en la aplicación: la recuerda el
+  // administrador de contraseñas del navegador (ver recordarCredenciales).
+  private readonly CLAVE_EMAIL = 'recordarEmail';
+
   constructor(private auth: AuthService, private router: Router, private route: ActivatedRoute) {
+    try {
+      const guardado = localStorage.getItem(this.CLAVE_EMAIL);
+      if (guardado) { this.email = guardado; this.recuerdame = true; }
+    } catch { /* sin almacenamiento: no se recuerda nada */ }
     this.cerradaPorInactividad = this.route.snapshot.queryParamMap.get('motivo') === 'inactividad';
   }
 
@@ -34,13 +42,31 @@ export class LoginComponent {
     return esRutaInterna ? pedido! : '/dashboard';
   }
 
+  /**
+   * "Recuérdame" marcado: se recuerda el correo para la próxima vez y se le pide al navegador que guarde la contraseña
+   * en su administrador de contraseñas (cifrado por el navegador). Sin marcar: se olvida el correo.
+   */
+  private recordarCredenciales(): void {
+    try {
+      if (!this.recuerdame) { localStorage.removeItem(this.CLAVE_EMAIL); return; }
+      localStorage.setItem(this.CLAVE_EMAIL, this.email.trim());
+
+      // API de credenciales (Chrome y Edge). En Firefox y Safari el navegador ofrece guardarla por su cuenta al iniciar sesión.
+      const w = window as unknown as { PasswordCredential?: new (datos: { id: string; password: string }) => Credential };
+      if (w.PasswordCredential && navigator.credentials?.store) {
+        navigator.credentials.store(new w.PasswordCredential({ id: this.email.trim(), password: this.password })).catch(() => {});
+      }
+    } catch { /* no es crítico: el inicio de sesión ya se hizo */ }
+  }
+
   onSubmit(): void {
     this.errorMensaje = '';
     this.cargando = true;
 
-    this.auth.login(this.email, this.password, this.recuerdame).subscribe({
+    this.auth.login(this.email, this.password).subscribe({
       next: () => {
         this.cargando = false;
+        this.recordarCredenciales();
         this.router.navigateByUrl(this.destinoDespuesDeLogin());
       },
       error: (err) => {

@@ -3,7 +3,7 @@ import { AuthService } from './auth.service';
 
 /**
  * Cierra la sesión cuando la persona lleva 15 minutos sin usar la aplicación (sin mover el mouse,
- * tocar la pantalla, escribir ni hacer scroll). Aplica también a las sesiones con "Recuérdame".
+ * tocar la pantalla, escribir ni hacer scroll).
  *
  * La última actividad se guarda en localStorage para que varias pestañas abiertas cuenten como una sola:
  * si se usa cualquiera de ellas, ninguna se cierra. Además se revisa al volver a la pestaña o despertar el
@@ -33,6 +33,15 @@ export class InactividadService {
   iniciar(): void {
     if (this.activo) return;
     this.activo = true;
+
+    // Sesión que quedó guardada de antes (con el navegador cerrado no hay temporizador): si ya pasó el tiempo, se cierra.
+    const guardada = this.leerGuardada();
+    if (guardada > 0 && Date.now() - guardada >= this.tiempoMs) {
+      this.detener();
+      this.zone.run(() => this.auth.cerrarPorInactividad());
+      return;
+    }
+
     this.registrarActividad(true);
 
     // Fuera de Angular: mover el mouse no debe disparar la detección de cambios cada vez.

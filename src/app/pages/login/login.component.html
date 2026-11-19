@@ -14,7 +14,7 @@
         <label class="form-label" for="login-email">Correo electrónico</label>
         <div class="input-icon">
           <i class="bi bi-envelope"></i>
-          <input id="login-email" type="email" class="form-control" placeholder="nombre@empresa.com" [(ngModel)]="email" name="email" required>
+          <input id="login-email" type="email" class="form-control" placeholder="nombre@empresa.com" [(ngModel)]="email" name="email" autocomplete="username" required>
         </div>
       </div>
 
@@ -22,7 +22,7 @@
         <label class="form-label" for="login-password">Contraseña</label>
         <div class="input-icon">
           <i class="bi bi-lock"></i>
-          <input id="login-password" [type]="showPassword ? 'text' : 'password'" class="form-control" placeholder="Password" [(ngModel)]="password" name="password" required>
+          <input id="login-password" [type]="showPassword ? 'text' : 'password'" class="form-control" placeholder="Password" [(ngModel)]="password" name="password" autocomplete="current-password" required>
           <button type="button" class="toggle-pass" (click)="showPassword = !showPassword">
             <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
           </button>
