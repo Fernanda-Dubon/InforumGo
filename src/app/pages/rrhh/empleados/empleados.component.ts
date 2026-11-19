@@ -11,6 +11,9 @@ import { ConfirmDialogService } from '../../../core/confirm-dialog.service';
 import { AuthService } from '../../../core/auth.service';
 import { AlertDialogService } from '../../../core/alert-dialog.service';
 
+// Nombre con el que se descarga la plantilla; el archivo que se sube debe llamarse igual
+const NOMBRE_PLANTILLA = 'plantilla_empleados.xlsx';
+
 @Component({
   selector: 'app-empleados',
   standalone: true,
@@ -111,7 +114,7 @@ export class EmpleadosComponent extends TablaBaseComponent implements OnInit {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'plantilla_empleados.xlsx';
+        a.download = NOMBRE_PLANTILLA;
         a.click();
         window.URL.revokeObjectURL(url);
       },
@@ -126,11 +129,24 @@ export class EmpleadosComponent extends TablaBaseComponent implements OnInit {
   onArchivoSeleccionado(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.archivoSeleccionado = input.files?.[0] || null;
+    this.errorImportar = this.archivoSeleccionado ? this.errorNombreArchivo(this.archivoSeleccionado) : '';
+  }
+
+  /** El archivo debe llamarse igual que la plantilla descargada; devuelve el mensaje de error o '' si el nombre está bien. */
+  private errorNombreArchivo(archivo: File): string {
+    return archivo.name.toLowerCase() === NOMBRE_PLANTILLA
+      ? ''
+      : `El archivo debe llamarse "${NOMBRE_PLANTILLA}", igual que la plantilla descargada. Descarga la plantilla, llénala y súbela sin cambiarle el nombre.`;
   }
 
   subirArchivo(): void {
     if (!this.archivoSeleccionado) {
       this.errorImportar = 'Debes seleccionar un archivo';
+      return;
+    }
+    const errorNombre = this.errorNombreArchivo(this.archivoSeleccionado);
+    if (errorNombre) {
+      this.errorImportar = errorNombre;
       return;
     }
 
