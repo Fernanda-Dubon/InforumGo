@@ -7,7 +7,6 @@ export interface Departamento {
 export interface Puesto {
   id: number;
   nombre: string;
-  descripcion: string | null;
   perfil?: string | null; // perfil del puesto (texto libre)
   departamento_id: number;
   departamento_nombre?: string;

@@ -47,13 +47,13 @@ export const MOCK_DEPARTAMENTOS: Departamento[] = [
 ];
 
 export const MOCK_PUESTOS: Puesto[] = [
-  { id: 1, nombre: 'Gerente de RRHH',       descripcion: null, departamento_id: 1, departamento_nombre: 'Recursos Humanos' },
-  { id: 2, nombre: 'Analista de Personal',  descripcion: null, departamento_id: 1, departamento_nombre: 'Recursos Humanos' },
-  { id: 3, nombre: 'Desarrollador Senior',  descripcion: null, departamento_id: 2, departamento_nombre: 'Tecnología' },
-  { id: 4, nombre: 'Soporte Técnico',       descripcion: null, departamento_id: 2, departamento_nombre: 'Tecnología' },
-  { id: 5, nombre: 'Ejecutivo de Ventas',   descripcion: null, departamento_id: 3, departamento_nombre: 'Comercial' },
-  { id: 6, nombre: 'Contador General',      descripcion: null, departamento_id: 4, departamento_nombre: 'Contabilidad' },
-  { id: 7, nombre: 'Coordinador Logístico', descripcion: null, departamento_id: 5, departamento_nombre: 'Operaciones' }
+  { id: 1, nombre: 'Gerente de RRHH',       departamento_id: 1, departamento_nombre: 'Recursos Humanos' },
+  { id: 2, nombre: 'Analista de Personal',  departamento_id: 1, departamento_nombre: 'Recursos Humanos' },
+  { id: 3, nombre: 'Desarrollador Senior',  departamento_id: 2, departamento_nombre: 'Tecnología' },
+  { id: 4, nombre: 'Soporte Técnico',       departamento_id: 2, departamento_nombre: 'Tecnología' },
+  { id: 5, nombre: 'Ejecutivo de Ventas',   departamento_id: 3, departamento_nombre: 'Comercial' },
+  { id: 6, nombre: 'Contador General',      departamento_id: 4, departamento_nombre: 'Contabilidad' },
+  { id: 7, nombre: 'Coordinador Logístico', departamento_id: 5, departamento_nombre: 'Operaciones' }
 ];
 
 /* ---------- Empleados ---------- */
