@@ -43,12 +43,14 @@
             <input id="vacaciones-fechaInicio" type="date" class="form-control" [min]="fechaMinima" [(ngModel)]="fechaInicio" name="fechaInicio"
                    (ngModelChange)="recalcularDias()" required>
             <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaInicio)">Es fin de semana: no es un día laborable.</small>
+            <small class="text-danger d-block mt-1" *ngIf="feriadosPorFecha.get(fechaInicio) as feriado">Es feriado nacional ({{ feriado }}): no se puede solicitar para ese día.</small>
           </div>
           <div class="col-md-4">
             <label class="form-label" for="vacaciones-fechaFin">Fecha Fin</label>
             <input id="vacaciones-fechaFin" type="date" class="form-control" [min]="fechaMinima" [(ngModel)]="fechaFin" name="fechaFin"
                    (ngModelChange)="recalcularDias()" required>
             <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaFin)">Es fin de semana: no es un día laborable.</small>
+            <small class="text-danger d-block mt-1" *ngIf="feriadosPorFecha.get(fechaFin) as feriado">Es feriado nacional ({{ feriado }}): no se puede solicitar para ese día.</small>
           </div>
           <div class="col-md-4">
             <label class="form-label" for="vacaciones-dias-calculados">Días laborables solicitados</label>

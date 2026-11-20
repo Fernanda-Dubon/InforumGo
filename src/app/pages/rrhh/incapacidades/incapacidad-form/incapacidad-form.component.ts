@@ -7,7 +7,8 @@ import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model'
 import { TipoIncapacidad } from '../../../../core/models/incapacidad.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
-import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA } from '../../../../core/dia-laboral';
+import { FeriadosService } from '../../../../core/feriados.service';
+import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA , errorFeriado, mapaFeriados, FeriadosPorFecha } from '../../../../core/dia-laboral';
 
 const TIPOS_ACEPTADOS = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
 const TAMANO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, debe coincidir con el límite del backend
@@ -41,6 +42,7 @@ export class IncapacidadFormComponent implements OnInit {
   cargando = true;
   guardando = false;
   errorMensaje = '';
+  feriadosPorFecha: FeriadosPorFecha = new Map(); // feriados registrados: no se puede solicitar para ellos
   readonly esFinDeSemana = esFinDeSemana; // para marcar las fechas de fin de semana en el formulario
 
   esEdicion = false;
@@ -50,10 +52,12 @@ export class IncapacidadFormComponent implements OnInit {
     private incapacidadesService: IncapacidadesService,
     private router: Router,
     private route: ActivatedRoute,
-    private alertDialog: AlertDialogService
+    private alertDialog: AlertDialogService,
+    private feriadosService: FeriadosService
   ) {}
 
   ngOnInit(): void {
+    this.feriadosService.listar().subscribe({ next: (d) => { this.feriadosPorFecha = mapaFeriados(d); }, error: () => {} });
     const idParam = this.route.snapshot.paramMap.get('id');
     this.esEdicion = !!idParam;
     this.incapacidadId = idParam ? Number(idParam) : null;
@@ -137,6 +141,11 @@ export class IncapacidadFormComponent implements OnInit {
     }
     if (esFinDeSemana(this.fechaInicio) || esFinDeSemana(this.fechaFin)) {
       this.errorMensaje = MENSAJE_FIN_DE_SEMANA;
+      return;
+    }
+    const errorDeFeriado = errorFeriado(this.fechaInicio, this.fechaFin, this.feriadosPorFecha);
+    if (errorDeFeriado) {
+      this.errorMensaje = errorDeFeriado;
       return;
     }
     // En creación el archivo es obligatorio; en edición solo si quieres reemplazarlo.

@@ -6,7 +6,8 @@ import { SolicitudesPermisoService } from '../../../../core/solicitudes-permiso.
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
-import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA, HORA_LABORAL_INICIO, HORA_LABORAL_FIN } from '../../../../core/dia-laboral';
+import { FeriadosService } from '../../../../core/feriados.service';
+import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA, HORA_LABORAL_INICIO, HORA_LABORAL_FIN , errorFeriado, mapaFeriados, FeriadosPorFecha } from '../../../../core/dia-laboral';
 import { Hora12Component } from '../../../../shared/hora-12/hora-12.component';
 
 @Component({
@@ -25,6 +26,7 @@ export class PermisoFormComponent implements OnInit {
   horaFin = '';
   readonly HORA_MIN = HORA_LABORAL_INICIO;
   readonly HORA_MAX = HORA_LABORAL_FIN;
+  feriadosPorFecha: FeriadosPorFecha = new Map(); // feriados registrados: no se puede solicitar para ellos
   readonly esFinDeSemana = esFinDeSemana; // para marcar las fechas de fin de semana en el formulario
   motivo = '';
   motivoOtro = '';   // se escribe cuando el motivo es "Otro"
@@ -47,10 +49,12 @@ export class PermisoFormComponent implements OnInit {
     private solicitudesService: SolicitudesPermisoService,
     private router: Router,
     private route: ActivatedRoute,
-    private alertDialog: AlertDialogService
+    private alertDialog: AlertDialogService,
+    private feriadosService: FeriadosService
   ) {}
 
   ngOnInit(): void {
+    this.feriadosService.listar().subscribe({ next: (d) => { this.feriadosPorFecha = mapaFeriados(d); }, error: () => {} });
     const idParam = this.route.snapshot.paramMap.get('id');
     this.esEdicion = !!idParam;
     this.solicitudId = idParam ? Number(idParam) : null;
@@ -121,6 +125,11 @@ export class PermisoFormComponent implements OnInit {
     }
     if (esFinDeSemana(this.fechaInicio) || esFinDeSemana(this.fechaFin)) {
       this.errorMensaje = MENSAJE_FIN_DE_SEMANA;
+      return;
+    }
+    const errorDeFeriado = errorFeriado(this.fechaInicio, this.fechaFin, this.feriadosPorFecha);
+    if (errorDeFeriado) {
+      this.errorMensaje = errorDeFeriado;
       return;
     }
     if (this.horaInicio < this.HORA_MIN || this.horaFin > this.HORA_MAX) {

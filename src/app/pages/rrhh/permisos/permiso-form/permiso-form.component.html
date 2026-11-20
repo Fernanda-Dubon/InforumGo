@@ -38,11 +38,13 @@
         <label class="form-label" for="permiso-fechaInicio">Fecha Inicio</label>
         <input id="permiso-fechaInicio" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio" required>
         <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaInicio)">Es fin de semana: no es un día laborable.</small>
+        <small class="text-danger d-block mt-1" *ngIf="feriadosPorFecha.get(fechaInicio) as feriado">Es feriado nacional ({{ feriado }}): no se puede solicitar para ese día.</small>
       </div>
       <div class="col-md-3">
         <label class="form-label" for="permiso-fechaFin">Fecha Fin</label>
         <input id="permiso-fechaFin" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaFin" name="fechaFin" required>
         <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaFin)">Es fin de semana: no es un día laborable.</small>
+        <small class="text-danger d-block mt-1" *ngIf="feriadosPorFecha.get(fechaFin) as feriado">Es feriado nacional ({{ feriado }}): no se puede solicitar para ese día.</small>
       </div>
       <div class="col-md-3">
         <label class="form-label" for="permiso-horaInicio">Hora desde</label>

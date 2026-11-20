@@ -8,7 +8,7 @@ import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model'
 import { SaldoVacaciones } from '../../../../core/models/vacaciones.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
-import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA } from '../../../../core/dia-laboral';
+import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA , errorFeriado, mapaFeriados, FeriadosPorFecha } from '../../../../core/dia-laboral';
 import { DIAS_ANTELACION_VACACIONES, errorAntelacionVacaciones, fechaCorta, fechaMinimaInicioVacaciones } from '../../../../core/antelacion-vacaciones';
 
 @Component({
@@ -35,6 +35,7 @@ export class VacacionFormComponent implements OnInit {
   fechaInicioOriginal = ''; // al editar: la antelación solo se exige si se cambia la fecha de inicio
   diasCalculados = 0;
   feriados = new Set<string>();
+  feriadosPorFecha: FeriadosPorFecha = new Map(); // con nombre: no se puede solicitar para un feriado
 
   cargando = true;
   guardando = false;
@@ -93,6 +94,7 @@ export class VacacionFormComponent implements OnInit {
     this.feriadosService.listar().subscribe({
       next: (data) => {
         this.feriados = new Set(data.map(f => f.fecha.substring(0, 10)));
+        this.feriadosPorFecha = mapaFeriados(data);
         this.recalcularDias();
       },
       error: () => {}
@@ -156,6 +158,11 @@ export class VacacionFormComponent implements OnInit {
     }
     if (esFinDeSemana(this.fechaInicio) || esFinDeSemana(this.fechaFin)) {
       this.errorMensaje = MENSAJE_FIN_DE_SEMANA;
+      return;
+    }
+    const errorDeFeriado = errorFeriado(this.fechaInicio, this.fechaFin, this.feriadosPorFecha);
+    if (errorDeFeriado) {
+      this.errorMensaje = errorDeFeriado;
       return;
     }
     // Antelación mínima de 2 días (al editar, solo si se cambió la fecha de inicio)
