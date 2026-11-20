@@ -1,0 +1,28 @@
+/* Lista de empleados con scroll propio para que la página no se haga eterna con muchos empleados */
+.cuenta-lista {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--tz-gray-300);
+  border-radius: 8px;
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--tz-surface);
+    z-index: 1;
+  }
+}
+
+.col-check { width: 40px; text-align: center; }
+
+.fila-elegida { background: var(--tz-blue-100); }
+.fila-sin-saldo { opacity: .6; }
+.fila-anulada td { opacity: .6; }
+
+.historial-busqueda { max-width: 380px; }
+
+/* En el celular cada fila es una tarjeta: la casilla se muestra junto al título */
+@media (max-width: 767.98px) {
+  .cuenta-lista { max-height: none; border: none; }
+  .col-check { width: auto; text-align: left; }
+}

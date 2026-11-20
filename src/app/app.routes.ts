@@ -47,6 +47,7 @@ import { PlantillaFormComponent } from './pages/comercial/plantillas/plantilla-f
 import { PlantillaDetalleComponent } from './pages/comercial/plantillas/plantilla-detalle/plantilla-detalle.component';
 import { EnviosComponent } from './pages/comercial/envios/envios.component';
 import { EnvioNuevoComponent } from './pages/comercial/envios/envio-nuevo/envio-nuevo.component';
+import { CuentaVacacionesComponent } from './pages/rrhh/cuenta-vacaciones/cuenta-vacaciones.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -64,6 +65,8 @@ export const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
 
       { path: 'rrhh/vacaciones', component: VacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
+      // Cuenta de vacaciones: rebajar días disponibles de los empleados (con registro). Solo quien tenga el permiso.
+      { path: 'rrhh/cuenta-vacaciones', component: CuentaVacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'cuenta_vacaciones.gestionar' } },
       { path: 'rrhh/dias-compensatorios', component: DiasCompensatoriosComponent, canActivate: [permisoGuard], data: { permiso: 'compensatorios.ver' } },
       { path: 'rrhh/vacaciones/nuevo', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.crear' } },
       // Sin permiso exigido en la ruta: quien fue copiado en la solicitud puede abrirla aunque su rol no tenga "vacaciones.ver". El backend decide si puede verla.

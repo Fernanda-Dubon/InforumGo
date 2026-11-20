@@ -1,0 +1,136 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">Cuenta de Vacaciones</h1>
+      <p class="page-subtitle">Rebaja días de los días disponibles de vacaciones de uno, varios o todos los empleados. Cada rebaja queda registrada.</p>
+    </div>
+  </div>
+
+  <!-- ============ Rebajar días ============ -->
+  <div class="tz-card tz-card-body mb-4">
+    <span class="page-eyebrow d-block mb-3">Rebajar días de vacaciones</span>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label" for="cuenta-dias">Días a rebajar</label>
+        <input id="cuenta-dias" type="number" min="1" step="1" class="form-control" placeholder="Ej: 3"
+               [(ngModel)]="dias" name="dias" (ngModelChange)="cuandoCambianLosDias()">
+        <small class="text-muted d-block mt-1">Se restan de los días disponibles de cada empleado seleccionado.</small>
+      </div>
+      <div class="col-md-9">
+        <label class="form-label" for="cuenta-comentario">Comentario</label>
+        <input id="cuenta-comentario" type="text" class="form-control" [maxlength]="MAX_COMENTARIO"
+               placeholder="Ej: Los días se los tomó en Semana Santa" [(ngModel)]="comentario" name="comentario">
+        <small class="text-muted d-block mt-1">Obligatorio. Queda guardado en el historial.</small>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <label class="form-label mb-0" for="cuenta-busqueda">Empleados</label>
+      <span class="text-muted small">{{ seleccionados.size }} seleccionado(s) de {{ empleados.length }}</span>
+    </div>
+    <input id="cuenta-busqueda" type="search" class="form-control mb-2" placeholder="Buscar por nombre, código, departamento o puesto"
+           [(ngModel)]="busqueda" name="busqueda">
+
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+    <div class="alert alert-danger" *ngIf="errorCarga">{{ errorCarga }}</div>
+
+    <div class="cuenta-lista" *ngIf="!cargando && !errorCarga">
+      <table class="tz-table table w-100 mb-0">
+        <thead>
+          <tr>
+            <th class="col-check">
+              <input type="checkbox" class="form-check-input" [checked]="todosSeleccionados" [disabled]="elegiblesVisibles.length === 0"
+                     (change)="alternarTodos()" aria-label="Seleccionar todos los empleados con saldo suficiente" title="Seleccionar todos los que tienen saldo">
+            </th>
+            <th>Empleado</th>
+            <th>Departamento</th>
+            <th>Tipo</th>
+            <th class="text-end">Días disponibles</th>
+            <th class="text-end">Quedaría con</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of visibles" [class.fila-sin-saldo]="!alcanza(e)" [class.fila-elegida]="seleccionados.has(e.id)">
+            <td class="col-check">
+              <input type="checkbox" class="form-check-input" [checked]="seleccionados.has(e.id)" [disabled]="!alcanza(e)"
+                     (change)="alternar(e)" [attr.aria-label]="'Seleccionar a ' + e.nombre_completo">
+            </td>
+            <td class="card-titulo">{{ e.nombre_completo }}<br><small class="text-muted">{{ e.codigo }} · {{ e.puesto_nombre }}</small></td>
+            <td data-label="Departamento">{{ e.departamento_nombre }}</td>
+            <td data-label="Tipo">{{ e.tipo_empleado === 'servicio' ? 'Servicio' : 'Planilla' }}</td>
+            <td data-label="Días disponibles" class="text-end">
+              <strong>{{ e.diasDisponibles }}</strong>
+              <small class="text-muted d-block" *ngIf="!alcanza(e)">Saldo insuficiente</small>
+            </td>
+            <td data-label="Quedaría con" class="text-end">{{ quedaria(e) !== null ? quedaria(e) : '—' }}</td>
+          </tr>
+          <tr *ngIf="visibles.length === 0">
+            <td colspan="6" class="text-center text-muted py-3">No hay empleados que coincidan con la búsqueda.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <small class="text-muted d-block mt-2" *ngIf="!cargando && sinSaldoVisibles > 0">
+      {{ sinSaldoVisibles }} empleado(s) no se pueden seleccionar porque no tienen {{ diasValidos ?? 1 }} día(s) disponibles. "Seleccionar todos" los omite.
+    </small>
+
+    <div class="alert alert-danger mt-3 mb-0" *ngIf="errorMensaje" role="alert">{{ errorMensaje }}</div>
+
+    <div class="mt-3">
+      <button type="button" class="btn-tz-primary" [disabled]="guardando || cargando" (click)="rebajar()">
+        <i class="bi bi-dash-circle me-1" aria-hidden="true"></i> {{ guardando ? 'Rebajando...' : 'Rebajar días' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ Historial ============ -->
+  <div class="tz-card tz-card-body">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <span class="page-eyebrow">Historial de rebajas</span>
+      <input type="search" class="form-control historial-busqueda" placeholder="Filtrar por empleado, comentario o quién la registró"
+             [(ngModel)]="busquedaHistorial" name="busquedaHistorial" aria-label="Filtrar el historial">
+    </div>
+
+    <div *ngIf="cargandoHistorial" class="text-center text-muted py-4">Cargando...</div>
+    <div *ngIf="!cargandoHistorial && historial.length === 0" class="text-center text-muted py-4">Todavía no se ha rebajado ningún día.</div>
+
+    <table *ngIf="!cargandoHistorial && historial.length > 0" class="tz-table table w-100">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Empleado</th>
+          <th class="text-end">Días</th>
+          <th>Comentario</th>
+          <th>Registrado por</th>
+          <th>Estado</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let h of historialVisible" [class.fila-anulada]="h.anulado">
+          <td data-label="Fecha">{{ h.creado_en | date:'dd/MM/yyyy h:mm a' }}</td>
+          <td class="card-titulo">{{ h.nombre_completo }}<br><small class="text-muted">{{ h.departamento_nombre }}</small></td>
+          <td data-label="Días" class="text-end"><strong>−{{ h.dias }}</strong></td>
+          <td data-label="Comentario">{{ h.comentario }}</td>
+          <td data-label="Registrado por">{{ h.registrado_por_nombre }}</td>
+          <td data-label="Estado">
+            <span class="badge-tz" [ngClass]="h.anulado ? 'neutral' : 'success'">{{ h.anulado ? 'Anulada' : 'Vigente' }}</span>
+            <small class="text-muted d-block" *ngIf="h.anulado">por {{ h.anulado_por_nombre }}, {{ h.anulado_en | date:'dd/MM/yyyy h:mm a' }}</small>
+          </td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <button *ngIf="!h.anulado" type="button" class="icon-btn icon-btn-eliminar" title="Anular rebaja" aria-label="Anular rebaja" (click)="anular(h)">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="historialVisible.length === 0">
+          <td colspan="7" class="text-center text-muted py-3">No hay rebajas que coincidan con el filtro.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

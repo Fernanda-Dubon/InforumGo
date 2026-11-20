@@ -24,6 +24,8 @@ export interface SaldoVacaciones {
   aniversariosCumplidos: number;
   diasCorrespondientes: number;
   diasTomados: number;
+  /** Días que RRHH rebajó del saldo (cuenta de vacaciones) en el período vigente. */
+  diasRebajados?: number;
   diasDisponibles: number;
   fechaProximoAniversario: string;
   diasQueGanaraProximoAniversario: number;

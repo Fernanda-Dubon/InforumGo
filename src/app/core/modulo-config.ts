@@ -11,6 +11,7 @@ export const MODULO_CONFIG: Record<string, ModuloConfig> = {
   permisos: { label: 'Permisos (solicitudes)', icon: 'bi-file-earmark-text' },
   incapacidades: { label: 'Incapacidades', icon: 'bi-file-medical' },
   vacaciones: { label: 'Vacaciones', icon: 'bi-sun' },
+  cuenta_vacaciones: { label: 'Cuenta de Vacaciones', icon: 'bi-wallet2' },
   clientes: { label: 'Clientes', icon: 'bi-building' },
   canal_msj: { label: 'Canal de Mensajería', icon: 'bi-signpost-split' },
   mensajes: { label: 'Mensajería', icon: 'bi-chat-dots' },

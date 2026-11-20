@@ -104,6 +104,7 @@
         <hr>
         <p class="text-muted mb-1">Correspondientes acumulados: <strong>{{ saldo.diasCorrespondientes }}</strong></p>
         <p class="text-muted mb-0">Ya tomados: <strong>{{ saldo.diasTomados }}</strong></p>
+        <p class="text-muted mb-0 mt-1" *ngIf="saldo.diasRebajados">Rebajados por RRHH: <strong>{{ saldo.diasRebajados }}</strong></p>
       </div>
     </div>
   </div>

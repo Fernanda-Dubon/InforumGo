@@ -26,6 +26,10 @@
         <span class="form-label d-block">Ya tomados</span>
         <span class="detalle-valor">{{ miSaldo.diasTomados }} días</span>
       </div>
+      <div class="col-md-3" *ngIf="miSaldo.diasRebajados">
+        <span class="form-label d-block">Rebajados por RRHH</span>
+        <span class="detalle-valor">{{ miSaldo.diasRebajados }} días</span>
+      </div>
       <div class="col-md-3">
         <span class="form-label d-block">Aniversarios cumplidos</span>
         <span class="detalle-valor">{{ miSaldo.aniversariosCumplidos }}</span>
