@@ -37,7 +37,7 @@
       <div class="anuncio-derecha">
         <div class="anuncio-fecha">
           <span class="anuncio-fecha-label">Publicado el:</span>
-          <span class="anuncio-fecha-valor">{{ a.fecha_publicacion | date:'d MMM y, h:mm a' }}</span>
+          <span class="anuncio-fecha-valor">{{ a.fecha_publicacion | date:'dd/MM/yyyy, h:mm a' }}</span>
         </div>
         <div class="anuncio-acciones" *ngIf="puedeEditarEste(a) || puedeEliminarEste(a)">
           <a *ngIf="puedeEditarEste(a)" [routerLink]="['/novedades/anuncios', a.id, 'editar']"

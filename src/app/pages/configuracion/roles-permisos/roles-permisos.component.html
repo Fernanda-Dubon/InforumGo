@@ -26,7 +26,7 @@
       <tbody>
         <tr *ngFor="let rol of roles">
           <td class="card-titulo">{{ rol.nombre }}</td>
-          <td data-label="Creado el" [attr.data-order]="rol.creado_en">{{ rol.creado_en | date:'yyyy-MM-dd h:mm a' }}</td>
+          <td data-label="Creado el" [attr.data-order]="rol.creado_en">{{ rol.creado_en | date:'dd/MM/yyyy h:mm a' }}</td>
           <td data-label="Descripción">{{ rol.descripcion || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">

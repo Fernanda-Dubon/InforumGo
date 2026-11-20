@@ -20,11 +20,11 @@
             <span class="badge-rol">{{ anuncio.autor_rol }}</span>
           </div>
           <div class="anuncio-fechas">
-            <span *ngIf="!estaProgramado">Publicado {{ anuncio.fecha_publicacion | date:'d \'de\' MMM h:mm a' }}</span>
+            <span *ngIf="!estaProgramado">Publicado {{ anuncio.fecha_publicacion | date:'dd/MM/yyyy h:mm a' }}</span>
             <span *ngIf="estaProgramado" class="text-programado">
-              <i class="bi bi-clock-history"></i> Programado para {{ anuncio.fecha_publicacion | date:'d \'de\' MMM h:mm a' }}
+              <i class="bi bi-clock-history"></i> Programado para {{ anuncio.fecha_publicacion | date:'dd/MM/yyyy h:mm a' }}
             </span>
-            <span *ngIf="anuncio.fecha_edicion"> | Última edición {{ anuncio.fecha_edicion | date:'d \'de\' MMM h:mm a' }}</span>
+            <span *ngIf="anuncio.fecha_edicion"> | Última edición {{ anuncio.fecha_edicion | date:'dd/MM/yyyy h:mm a' }}</span>
           </div>
         </div>
       </div>

@@ -13,6 +13,7 @@ import { AuthService } from '../../../core/auth.service';
 import { DiaCompensatorio } from '../../../core/models/dia-compensatorio.model';
 import { EmpleadoDisponible } from '../../../core/models/calendario-ausencia.model';
 import { Feriado } from '../../../core/models/feriado.model';
+import { fechaCorta } from '../../../core/formato-fecha';
 
 @Component({
   selector: 'app-dias-compensatorios',
@@ -180,7 +181,7 @@ export class DiasCompensatoriosComponent extends TablaBaseComponent implements O
 
   async eliminar(registro: DiaCompensatorio): Promise<void> {
     const confirmado = await this.confirmDialog.confirmar({
-      mensaje: `¿Está seguro que desea eliminar el registro de "${registro.nombre_completo}" (feriado del ${registro.fecha_feriado_trabajado})?`
+      mensaje: `¿Está seguro que desea eliminar el registro de "${registro.nombre_completo}" (feriado del ${fechaCorta(registro.fecha_feriado_trabajado)})?`
     });
     if (!confirmado) return;
 
