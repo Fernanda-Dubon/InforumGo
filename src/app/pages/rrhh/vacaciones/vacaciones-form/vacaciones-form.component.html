@@ -29,16 +29,24 @@
           </div>
         </div>
 
+        <div class="alert alert-info d-flex align-items-start gap-2 py-2 mb-3" role="note">
+          <i class="bi bi-info-circle mt-1" aria-hidden="true"></i>
+          <span>
+            Las vacaciones se deben solicitar con al menos <strong>{{ diasAntelacion }} días de anticipación</strong>.
+            La fecha de inicio mínima para solicitar hoy es el <strong>{{ fechaMinimaTexto }}</strong>.
+          </span>
+        </div>
+
         <div class="row g-3 mb-3">
           <div class="col-md-4">
             <label class="form-label" for="vacaciones-fechaInicio">Fecha Inicio</label>
-            <input id="vacaciones-fechaInicio" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio"
+            <input id="vacaciones-fechaInicio" type="date" class="form-control" [min]="fechaMinima" [(ngModel)]="fechaInicio" name="fechaInicio"
                    (ngModelChange)="recalcularDias()" required>
             <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaInicio)">Es fin de semana: no es un día laborable.</small>
           </div>
           <div class="col-md-4">
             <label class="form-label" for="vacaciones-fechaFin">Fecha Fin</label>
-            <input id="vacaciones-fechaFin" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaFin" name="fechaFin"
+            <input id="vacaciones-fechaFin" type="date" class="form-control" [min]="fechaMinima" [(ngModel)]="fechaFin" name="fechaFin"
                    (ngModelChange)="recalcularDias()" required>
             <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaFin)">Es fin de semana: no es un día laborable.</small>
           </div>

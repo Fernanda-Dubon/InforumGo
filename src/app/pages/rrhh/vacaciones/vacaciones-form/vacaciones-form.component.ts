@@ -9,6 +9,7 @@ import { SaldoVacaciones } from '../../../../core/models/vacaciones.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
 import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA } from '../../../../core/dia-laboral';
+import { DIAS_ANTELACION_VACACIONES, errorAntelacionVacaciones, fechaCorta, fechaMinimaInicioVacaciones } from '../../../../core/antelacion-vacaciones';
 
 @Component({
   selector: 'app-vacacion-form',
@@ -27,6 +28,11 @@ export class VacacionFormComponent implements OnInit {
   copiarA: number[] = [];   // personas a copiar en el correo (solo al crear)
 
   hoy = new Date().toISOString().substring(0, 10);
+  // Antelación mínima: la fecha de inicio debe ser 2 días después de hoy o más
+  readonly diasAntelacion = DIAS_ANTELACION_VACACIONES;
+  readonly fechaMinima = fechaMinimaInicioVacaciones();
+  readonly fechaMinimaTexto = fechaCorta(this.fechaMinima);
+  fechaInicioOriginal = ''; // al editar: la antelación solo se exige si se cambia la fecha de inicio
   diasCalculados = 0;
   feriados = new Set<string>();
 
@@ -61,6 +67,7 @@ export class VacacionFormComponent implements OnInit {
             fecha_nacimiento: (s as any).fecha_nacimiento
           };
           this.fechaInicio = s.fecha_inicio.substring(0, 10);
+          this.fechaInicioOriginal = this.fechaInicio;
           this.fechaFin = s.fecha_fin.substring(0, 10);
           this.motivo = s.motivo || '';
           this.recalcularDias();
@@ -150,6 +157,14 @@ export class VacacionFormComponent implements OnInit {
     if (esFinDeSemana(this.fechaInicio) || esFinDeSemana(this.fechaFin)) {
       this.errorMensaje = MENSAJE_FIN_DE_SEMANA;
       return;
+    }
+    // Antelación mínima de 2 días (al editar, solo si se cambió la fecha de inicio)
+    if (!this.esEdicion || this.fechaInicio !== this.fechaInicioOriginal) {
+      const errorAntelacion = errorAntelacionVacaciones(this.fechaInicio);
+      if (errorAntelacion) {
+        this.alertDialog.alerta(errorAntelacion);
+        return;
+      }
     }
     if (this.excedeSaldo) {
       this.errorMensaje = `Solo tienes ${this.saldo?.diasDisponibles} días disponibles y estás solicitando ${this.diasCalculados}`;
