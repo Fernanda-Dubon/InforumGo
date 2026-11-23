@@ -1,3 +1,5 @@
+import type { Pais } from '../formato-campos';
+
 export interface Departamento {
   id: number;
   nombre: string;
@@ -24,6 +26,7 @@ export interface Empleado {
   codigo: string;
   nombre_completo: string;
   identidad: string;
+  pais: Pais; // define el código del teléfono: Honduras (+504) o Guatemala (+502)
   correo: string | null;
   telefono: string | null;
   fecha_nacimiento: string | null;
@@ -46,6 +49,7 @@ export interface EmpleadoPayload {
   codigo: string;
   nombreCompleto: string;
   identidad: string;
+  pais: Pais;
   correo?: string;
   telefono?: string;
   fechaNacimiento?: string;

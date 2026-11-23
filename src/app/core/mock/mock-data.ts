@@ -94,6 +94,7 @@ export const MOCK_EMPLEADOS: Empleado[] = SEMILLA.map((s, i) => {
     codigo: `EMP-${String(i + 1).padStart(3, '0')}`,
     nombre_completo: s.nombre,
     identidad: s.identidad,
+    pais: 'Honduras',
     correo: s.correo,
     telefono: `+504 9${String(1000000 + i * 13457).slice(0, 7)}`,
     fecha_nacimiento: `199${i % 10}-0${(i % 9) + 1}-1${i % 10}`,

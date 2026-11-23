@@ -26,15 +26,21 @@
     </div>
 
     <div class="row g-3 mb-3">
-      <div class="col-md-4">
+      <div class="col-md-3">
+        <label class="form-label" for="empleado-pais">País</label>
+        <select id="empleado-pais" class="form-select" [ngModel]="pais" (ngModelChange)="cambiarPais($event)" name="pais" required>
+          <option *ngFor="let p of paises" [value]="p">{{ p }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
         <label class="form-label" for="empleado-correo">Correo Electrónico</label>
         <input id="empleado-correo" type="email" class="form-control" [(ngModel)]="correo" name="correo" placeholder="nombre@empresa.com">
       </div>
-      <div class="col-md-4">
+      <div class="col-md-3">
         <label class="form-label" for="empleado-telefono">Teléfono</label>
-        <input id="empleado-telefono" type="text" inputmode="tel" class="form-control" appMascara="telefono" [(ngModel)]="telefono" name="telefono" placeholder="+504 9999-8888">
+        <input id="empleado-telefono" type="text" inputmode="tel" class="form-control" appMascara="telefono" [appMascaraPais]="pais" [(ngModel)]="telefono" name="telefono" [placeholder]="ejemploTelefono">
       </div>
-      <div class="col-md-4">
+      <div class="col-md-3">
         <label class="form-label" for="empleado-fechaNacimiento">Fecha de Nacimiento</label>
         <input id="empleado-fechaNacimiento" type="date" class="form-control" [(ngModel)]="fechaNacimiento" name="fechaNacimiento" title="Fecha de nacimiento (dd/mm/aaaa)">
       </div>

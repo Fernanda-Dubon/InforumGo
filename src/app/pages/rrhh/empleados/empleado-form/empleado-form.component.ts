@@ -9,6 +9,7 @@ import { Departamento, Puesto, Genero, EstadoCivil, TipoEmpleado } from '../../.
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { AuthService } from '../../../../core/auth.service';
 import { MascaraDirective } from '../../../../shared/mascara/mascara.directive';
+import { cambiarPaisTelefono, ejemploTelefono, Pais, PAISES, PAIS_POR_DEFECTO, regexTelefono } from '../../../../core/formato-campos';
 
 @Component({
   selector: 'app-empleado-form',
@@ -25,6 +26,7 @@ export class EmpleadoFormComponent implements OnInit {
   codigo = '';
   nombreCompleto = '';
   identidad = '';
+  pais: Pais = PAIS_POR_DEFECTO; // define el código del teléfono: Honduras (+504) o Guatemala (+502)
   correo = '';
   telefono = '';
   fechaNacimiento = '';
@@ -47,6 +49,7 @@ export class EmpleadoFormComponent implements OnInit {
   codigoAsignado = '';
 
   //readonly significa que la referencia no debe modificarse
+  readonly paises: Pais[] = PAISES;
   readonly generos: Genero[] = ['Masculino', 'Femenino']; // crea una lista de opciones
   readonly tiposEmpleado: { valor: TipoEmpleado; texto: string }[] = [
     { valor: 'planilla', texto: 'Planilla' },
@@ -66,6 +69,17 @@ export class EmpleadoFormComponent implements OnInit {
 
   get puedeCambiarEstado(): boolean {
     return this.auth.tienePermiso('empleados.activar') || this.auth.tienePermiso('empleados.inactivar');
+  }
+
+  /** Ejemplo del teléfono según el país, p. ej. +504 9999-8888 o +502 9999-8888 */
+  get ejemploTelefono(): string {
+    return ejemploTelefono(this.pais);
+  }
+
+  /** Al cambiar de país, el teléfono que ya se escribió cambia su código (+504 <-> +502) y conserva los dígitos. */
+  cambiarPais(nuevo: Pais): void {
+    this.telefono = cambiarPaisTelefono(this.telefono, this.pais, nuevo);
+    this.pais = nuevo;
   }
 
   ngOnInit(): void {
@@ -92,6 +106,7 @@ export class EmpleadoFormComponent implements OnInit {
         this.codigo = emp.codigo;
         this.nombreCompleto = emp.nombre_completo;
         this.identidad = emp.identidad;
+        this.pais = emp.pais || PAIS_POR_DEFECTO;
         this.correo = emp.correo || '';
         this.telefono = emp.telefono || '';
         this.fechaNacimiento = emp.fecha_nacimiento ? emp.fecha_nacimiento.substring(0, 10) : '';
@@ -132,20 +147,21 @@ export class EmpleadoFormComponent implements OnInit {
     guardar(): void {
     this.errorMensaje = '';
 
-    if (!this.nombreCompleto.trim() || !this.identidad.trim() ||
+    if (!this.nombreCompleto.trim() || !this.identidad.trim() || !this.pais ||
         !this.genero || !this.estadoCivil || !this.departamentoId || !this.puestoId || !this.tipoEmpleado || !this.fechaIngreso) {
       this.errorMensaje = 'Completa todos los campos obligatorios';
       return;
     }
 
-    // Formatos estandarizados: identidad 1111-2222-33333 y teléfono +504 9999-8888
+    // Formatos estandarizados: identidad 1111-2222-33333 (igual en ambos países)
+    // y teléfono +504 9999-8888 (Honduras) o +502 9999-8888 (Guatemala)
     if (!/^\d{4}-\d{4}-\d{5}$/.test(this.identidad.trim())) {
       this.alertDialog.alerta('La identidad debe tener el formato 1111-2222-33333');
       return;
     }
 
-    if (this.telefono.trim() && !/^\+504 \d{4}-\d{4}$/.test(this.telefono.trim())) {
-      this.alertDialog.alerta('El teléfono debe tener el formato +504 9999-8888');
+    if (this.telefono.trim() && !regexTelefono(this.pais).test(this.telefono.trim())) {
+      this.alertDialog.alerta(`El teléfono debe tener el formato ${this.ejemploTelefono}`);
       return;
     }
 
@@ -159,6 +175,7 @@ export class EmpleadoFormComponent implements OnInit {
     const payload: any = {
       nombreCompleto: this.nombreCompleto.trim(),
       identidad: this.identidad.trim(),
+      pais: this.pais,
       correo: this.correo.trim() || undefined,
       telefono: this.telefono.trim() || undefined,
       fechaNacimiento: this.fechaNacimiento || undefined,
