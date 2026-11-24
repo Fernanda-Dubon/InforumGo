@@ -21,6 +21,7 @@
       <div class="col-md-3">
         <span class="form-label d-block">Correspondientes acumulados</span>
         <span class="detalle-valor">{{ miSaldo.diasCorrespondientes }} días</span>
+        <small class="text-muted d-block" *ngIf="miSaldo.diasAcumulados">Incluye {{ miSaldo.diasAcumulados }} del período anterior</small>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Ya tomados</span>
@@ -39,7 +40,12 @@
         <span class="form-label d-block">Proyección a futuro</span>
         <span class="detalle-valor">
           El <strong>{{ miSaldo.fechaProximoAniversario | date:'dd/MM/yyyy':'UTC' }}</strong> se generan <strong>{{ miSaldo.diasQueGanaraProximoAniversario }} días</strong> de vacaciones correspondientes al nuevo período.
-          Los días generados anteriormente deben utilizarse dentro de su período correspondiente y no se acumulan con estos <strong>{{ miSaldo.proyeccionDisponiblesProximoAniversario }} días</strong> nuevos.
+          <ng-container *ngIf="miSaldo.acumulable; else sinAcumular">
+            Tus vacaciones se pueden acumular por 2 períodos consecutivos: si no usas los días de este período, se suman a los nuevos y ese día tendrías <strong>{{ miSaldo.proyeccionDisponiblesProximoAniversario }} días</strong> (sin contar nuevas solicitudes). Los días de un período anterior a esos 2 ya no se acumulan.
+          </ng-container>
+          <ng-template #sinAcumular>
+            Los días generados anteriormente deben utilizarse dentro de su período correspondiente y no se acumulan con estos <strong>{{ miSaldo.proyeccionDisponiblesProximoAniversario }} días</strong> nuevos.
+          </ng-template>
         </span>
       </div>
     </div>

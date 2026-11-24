@@ -102,7 +102,8 @@
         <span class="form-label d-block">Días disponibles</span>
         <span class="saldo-numero">{{ saldo.diasDisponibles }}</span>
         <hr>
-        <p class="text-muted mb-1">Correspondientes acumulados: <strong>{{ saldo.diasCorrespondientes }}</strong></p>
+        <p class="text-muted mb-1">Correspondientes acumulados: <strong>{{ saldo.diasCorrespondientes }}</strong>
+          <span *ngIf="saldo.diasAcumulados"> (incluye {{ saldo.diasAcumulados }} del período anterior)</span></p>
         <p class="text-muted mb-0">Ya tomados: <strong>{{ saldo.diasTomados }}</strong></p>
         <p class="text-muted mb-0 mt-1" *ngIf="saldo.diasRebajados">Rebajados por RRHH: <strong>{{ saldo.diasRebajados }}</strong></p>
       </div>

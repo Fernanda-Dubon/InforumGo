@@ -178,6 +178,7 @@
       <div class="col-md-3">
         <span class="form-label d-block">Correspondientes acumulados</span>
         <span class="detalle-valor">{{ saldoVacaciones.diasCorrespondientes }}</span>
+        <small class="text-muted d-block" *ngIf="saldoVacaciones.diasAcumulados">Incluye {{ saldoVacaciones.diasAcumulados }} del período anterior</small>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Ya tomados</span>

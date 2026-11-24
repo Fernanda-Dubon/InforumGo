@@ -22,6 +22,13 @@ export interface SolicitudVacacion {
 
 export interface SaldoVacaciones {
   aniversariosCumplidos: number;
+  /** true = empleado de planilla: sus vacaciones se acumulan por 2 períodos consecutivos. */
+  acumulable?: boolean;
+  /** Días que corresponden al período vigente. */
+  diasPeriodoActual?: number;
+  /** Días del período anterior que se acumulan al saldo (solo planilla). */
+  diasAcumulados?: number;
+  /** Período vigente + acumulados del período anterior. */
   diasCorrespondientes: number;
   diasTomados: number;
   /** Días que RRHH rebajó del saldo (cuenta de vacaciones) en el período vigente. */
