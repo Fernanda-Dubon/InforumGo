@@ -1,0 +1,40 @@
+.gestion-caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--tz-blue-100);
+  border: 1px solid var(--tz-gray-300);
+  border-radius: var(--tz-radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.gestion-texto { display: flex; align-items: center; gap: 12px; }
+
+.gestion-icono {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--tz-blue-700);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.gestion-titulo { font-size: 1rem; margin: 0; }
+.gestion-ayuda { font-size: .85rem; color: var(--tz-gray-700); margin: 2px 0 0; }
+
+.gestion-botones { display: flex; gap: 10px; flex-wrap: wrap; }
+.gestion-nota { flex-basis: 100%; }
+
+.btn-cancelar-vac {
+  background: var(--tz-danger);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--tz-radius-sm);
+  padding: .55rem 1.1rem;
+}
+.btn-cancelar-vac:hover { filter: brightness(.92); }

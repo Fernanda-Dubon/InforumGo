@@ -19,10 +19,20 @@ export interface SolicitudVacacion {
   /** Si es medio día: 'AM' (mañana) o 'PM' (tarde). null = día(s) completo(s). */
   medio_dia?: MedioDia | null;
   motivo: string | null;
-  estado: 'Pendiente' | 'Aprobado' | 'Rechazado';
+  estado: 'Pendiente' | 'Aprobado' | 'Rechazado' | 'Cancelada';
   comentario_revision: string | null;
   revisado_por_nombre: string | null;
   creado_en: string;
+  /** Si se canceló una solicitud aprobada: quién, cuándo y por qué. Los días se devolvieron al saldo. */
+  cancelado_por_nombre?: string | null;
+  cancelado_en?: string | null;
+  motivo_cancelacion?: string | null;
+  /** Si se acortó una solicitud aprobada: cómo era originalmente y quién, cuándo y por qué se acortó. */
+  fecha_fin_original?: string | null;
+  dias_originales?: number | null;
+  acortado_por_nombre?: string | null;
+  acortado_en?: string | null;
+  motivo_acortamiento?: string | null;
   copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
 }
 

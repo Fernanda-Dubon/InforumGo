@@ -33,3 +33,20 @@ export function errorFeriado(fechaInicio: string, fechaFin: string, feriados: Fe
   }
   return '';
 }
+
+/** Días laborables (lunes a viernes, sin feriados) entre dos fechas AAAA-MM-DD, ambas incluidas. Es solo una vista previa: el servidor calcula el valor real. */
+export function contarDiasLaborables(fechaInicio: string, fechaFin: string, feriados: FeriadosPorFecha = new Map()): number {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaInicio || '') || !/^\d{4}-\d{2}-\d{2}$/.test(fechaFin || '') || fechaFin < fechaInicio) return 0;
+  let total = 0;
+  const [a, m, d] = fechaInicio.split('-').map(Number);
+  const cursor = new Date(a, m - 1, d);
+  const [fa, fm, fd] = fechaFin.split('-').map(Number);
+  const fin = new Date(fa, fm - 1, fd);
+  while (cursor <= fin) {
+    const iso = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+    const dia = cursor.getDay();
+    if (dia !== 0 && dia !== 6 && !feriados.has(iso)) total++;
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return total;
+}

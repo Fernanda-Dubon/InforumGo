@@ -52,6 +52,16 @@ export class VacacionesService {
     return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/estado`, { estado, comentario });
   }
 
+  /** Cancela unas vacaciones aprobadas que todavía no empiezan: los días vuelven al saldo del empleado. */
+  cancelar(id: number, motivo: string): Observable<{ mensaje: string; diasDevueltos: number }> {
+    return this.http.put<{ mensaje: string; diasDevueltos: number }>(`${this.apiUrl}/${id}/cancelar`, { motivo });
+  }
+
+  /** Acorta unas vacaciones aprobadas: `nuevaFechaFin` es el último día que sí se toma; el resto se devuelve al saldo. */
+  acortar(id: number, nuevaFechaFin: string, motivo: string): Observable<{ mensaje: string; diasDevueltos: number; diasTomados: number; fechaFin: string }> {
+    return this.http.put<{ mensaje: string; diasDevueltos: number; diasTomados: number; fechaFin: string }>(`${this.apiUrl}/${id}/acortar`, { nuevaFechaFin, motivo });
+  }
+
   eliminar(id: number): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
   }

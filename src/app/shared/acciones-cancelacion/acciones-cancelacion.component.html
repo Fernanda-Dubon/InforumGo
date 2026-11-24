@@ -1,0 +1,77 @@
+<div class="alert alert-success" *ngIf="mensajeExito" role="status">{{ mensajeExito }}</div>
+
+<section class="gestion-caja" *ngIf="visible" aria-labelledby="gestion-titulo">
+  <div class="gestion-texto">
+    <span class="gestion-icono" aria-hidden="true"><i class="bi bi-calendar-x"></i></span>
+    <div>
+      <h2 class="gestion-titulo" id="gestion-titulo">Vacaciones aprobadas</h2>
+      <p class="gestion-ayuda">
+        Si el empleado no va a tomar estas vacaciones, o las interrumpe, puedes devolver los días a su saldo.
+      </p>
+    </div>
+  </div>
+
+  <div class="gestion-botones">
+    <button type="button" class="btn-cancelar-vac" *ngIf="puedeCancelar" (click)="abrir('cancelar')">
+      <i class="bi bi-x-circle"></i> Cancelar vacaciones
+    </button>
+    <button type="button" class="btn-tz-ghost" *ngIf="puedeAcortar" (click)="abrir('acortar')">
+      <i class="bi bi-scissors"></i> Acortar vacaciones
+    </button>
+  </div>
+  <small class="gestion-nota text-muted" *ngIf="!puedeCancelar">
+    Ya empezaron: no se pueden cancelar completas; usa "Acortar" para devolver los días que no se tomarán.
+  </small>
+</section>
+
+<!-- Ventana: motivo (y, al acortar, el último día que sí se toma) -->
+<div class="modal-overlay" *ngIf="modo" (click)="cerrar()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-gestion">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-gestion">{{ modo === 'cancelar' ? 'Cancelar vacaciones' : 'Acortar vacaciones' }}</h2>
+      <button type="button" class="icon-btn" (click)="cerrar()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="text-muted">
+      Vacaciones de <strong>{{ solicitud.nombre_completo }}</strong> del
+      <strong>{{ solicitud.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</strong> al <strong>{{ solicitud.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</strong>
+      ({{ solicitud.dias_solicitados }} {{ solicitud.dias_solicitados === 1 ? 'día' : 'días' }}).
+    </p>
+
+    <form (ngSubmit)="confirmar()">
+      <div class="mb-3" *ngIf="modo === 'acortar'">
+        <label class="form-label" for="gestion-nueva-fin">Último día que sí se toma</label>
+        <input id="gestion-nueva-fin" type="date" class="form-control" [min]="inicio" [max]="maxNuevaFin"
+               [(ngModel)]="nuevaFechaFin" name="nuevaFechaFin" required>
+        <small class="text-danger d-block mt-1" *ngIf="errorFecha">{{ errorFecha }}</small>
+        <small class="text-muted d-block mt-1" *ngIf="!errorFecha && diasADevolver > 0" id="vista-previa">
+          Se tomarán <strong>{{ diasQueSeTomaran }}</strong> {{ diasQueSeTomaran === 1 ? 'día' : 'días' }} y se devolverán
+          <strong>{{ diasADevolver }}</strong> {{ diasADevolver === 1 ? 'día' : 'días' }} al saldo.
+        </small>
+      </div>
+
+      <p class="mb-3" *ngIf="modo === 'cancelar'">
+        Se devolverán <strong>{{ solicitud.dias_solicitados }}</strong> {{ solicitud.dias_solicitados === 1 ? 'día' : 'días' }} al saldo del empleado
+        y la solicitud quedará como <strong>Cancelada</strong> (el registro se conserva).
+      </p>
+
+      <div class="mb-3">
+        <label class="form-label" for="gestion-motivo">Motivo</label>
+        <textarea id="gestion-motivo" class="form-control" rows="3" [maxlength]="MAX_MOTIVO"
+                  placeholder="Ej: Tuvo un inconveniente familiar y no las tomará" [(ngModel)]="motivo" name="motivo" required></textarea>
+        <small class="text-muted d-block mt-1">Obligatorio. Queda guardado y se envía por correo al empleado, al jefe y a Recursos Humanos.</small>
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorModal" role="alert">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : (modo === 'cancelar' ? 'Confirmar cancelación' : 'Confirmar acortamiento') }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrar()">Volver</button>
+      </div>
+    </form>
+  </div>
+</div>

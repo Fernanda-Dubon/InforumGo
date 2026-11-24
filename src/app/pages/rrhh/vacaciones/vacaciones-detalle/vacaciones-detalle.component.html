@@ -17,6 +17,9 @@
     [revisar]="revisar" (revisada)="cargar()">
   </app-acciones-revision>
 
+  <!-- Cancelar o acortar vacaciones ya aprobadas (solo con el permiso, y mientras no hayan terminado) -->
+  <app-acciones-cancelacion *ngIf="solicitud" [solicitud]="solicitud" (cambiada)="cargar()"></app-acciones-cancelacion>
+
   <div class="tz-card tz-card-body" *ngIf="!cargando && solicitud">
     <div class="row g-4">
       <div class="col-md-4">
@@ -59,6 +62,23 @@
       <div class="col-12" *ngIf="solicitud.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ solicitud.comentario_revision }}</span>
+      </div>
+      <div class="col-12" *ngIf="solicitud.estado === 'Cancelada'" id="info-cancelacion">
+        <div class="alert alert-secondary mb-0">
+          <strong>Cancelada</strong> por {{ solicitud.cancelado_por_nombre || '—' }}
+          <ng-container *ngIf="solicitud.cancelado_en">el {{ solicitud.cancelado_en | date:'dd/MM/yyyy h:mm a' }}</ng-container>.
+          Los {{ solicitud.dias_solicitados }} {{ solicitud.dias_solicitados === 1 ? 'día' : 'días' }} se devolvieron al saldo del empleado.
+          <span class="d-block mt-1" *ngIf="solicitud.motivo_cancelacion"><strong>Motivo:</strong> {{ solicitud.motivo_cancelacion }}</span>
+        </div>
+      </div>
+      <div class="col-12" *ngIf="solicitud.fecha_fin_original" id="info-acortamiento">
+        <div class="alert alert-secondary mb-0">
+          <strong>Acortada</strong> por {{ solicitud.acortado_por_nombre || '—' }}
+          <ng-container *ngIf="solicitud.acortado_en">el {{ solicitud.acortado_en | date:'dd/MM/yyyy h:mm a' }}</ng-container>.
+          Originalmente era hasta el {{ solicitud.fecha_fin_original | date:'dd/MM/yyyy':'UTC' }}
+          ({{ solicitud.dias_originales }} {{ solicitud.dias_originales === 1 ? 'día' : 'días' }}); ahora son {{ solicitud.dias_solicitados }}.
+          <span class="d-block mt-1" *ngIf="solicitud.motivo_acortamiento"><strong>Motivo:</strong> {{ solicitud.motivo_acortamiento }}</span>
+        </div>
       </div>
       <div class="col-12" *ngIf="solicitud.copiados?.length">
         <app-copiados-info [copiados]="solicitud.copiados"></app-copiados-info>
