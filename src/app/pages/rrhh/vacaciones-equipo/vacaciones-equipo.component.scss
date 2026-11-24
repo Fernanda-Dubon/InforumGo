@@ -4,5 +4,16 @@
 /* Los días disponibles son el dato principal de cada fila */
 .disponibles { font-size: 1.15rem; }
 
+/* Pocos días (ámbar) y sin días (rojo): el número y el aviso llevan el mismo color para que se entienda de un vistazo */
+.disponibles-warning { color: var(--tz-warning-text); }
+.disponibles-danger { color: var(--tz-danger); }
+
+.aviso-dias {
+  display: inline-block;
+  margin-top: .2rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* Días que se pierden pronto: se resaltan para que se vean sin leer toda la tabla */
 .por-vencer-pronto { color: var(--tz-warning-text); }

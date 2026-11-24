@@ -92,6 +92,32 @@ describe('VacacionesEquipoComponent', () => {
     expect(comp.estado(emp({ diasDisponibles: 4 }))).toBeNull();
   });
 
+  it('"Pocos días" va en ámbar con ícono de advertencia y "Sin días" en rojo; el número lleva el mismo color', async () => {
+    await crear([
+      emp({ id: 1, nombre_completo: 'Ana', diasDisponibles: 3, diasCorrespondientes: 27 }),
+      emp({ id: 2, nombre_completo: 'Beto', diasDisponibles: 0, diasCorrespondientes: 15, diasAcumulados: 0 }),
+      emp({ id: 3, nombre_completo: 'Carla', diasDisponibles: 14, diasCorrespondientes: 15, diasAcumulados: 0 })
+    ]);
+    expect(comp.estado(emp({ diasDisponibles: 3 }))).toEqual({ texto: 'Pocos días', clase: 'warning', icono: 'bi-exclamation-triangle-fill' });
+    expect(comp.estado(emp({ diasDisponibles: 0 }))).toEqual({ texto: 'Sin días', clase: 'danger', icono: 'bi-x-circle-fill' });
+    const filas: HTMLTableRowElement[] = Array.from(fixture.nativeElement.querySelectorAll('tbody tr'));
+    expect(filas[0].querySelector('.aviso-dias.warning')?.textContent).toContain('Pocos días');
+    expect(filas[0].querySelector('.disponibles.disponibles-warning')).not.toBeNull();
+    expect(filas[1].querySelector('.aviso-dias.danger')?.textContent).toContain('Sin días');
+    expect(filas[1].querySelector('.disponibles.disponibles-danger')).not.toBeNull();
+    expect(filas[2].querySelector('.aviso-dias')).toBeNull();                       // con días suficientes no hay aviso
+    expect(filas[2].querySelector('.disponibles-warning, .disponibles-danger')).toBeNull();
+  });
+
+  it('las columnas Disponibles y Usados van centradas', async () => {
+    await crear([emp({ id: 1 })]);
+    const ths: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead th'));
+    const centrados = ths.filter(th => th.classList.contains('text-center')).map(th => th.textContent!.trim());
+    expect(centrados).toEqual(['Disponibles', 'Usados']);
+    const celdas: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('tbody td.text-center'));
+    expect(celdas.length).toBe(2);
+  });
+
   it('usados = tomados + rebajados', async () => {
     await crear([]);
     expect(comp.usados(emp({ diasTomados: 4, diasRebajados: 3 }))).toBe(7);

@@ -79,10 +79,13 @@ export class VacacionesEquipoComponent implements OnInit {
     return e.diasPorVencer > 0 && this.diasParaVencer(e) <= DIAS_AVISO_VENCIMIENTO;
   }
 
-  /** Etiqueta junto a los días disponibles: "Sin días", "Pocos días" o ninguna. */
-  estado(e: EmpleadoEquipoVacaciones): { texto: string; clase: 'danger' | 'warning' | 'neutral' | 'success' } | null {
-    if (e.diasDisponibles === 0) return { texto: 'Sin días', clase: 'neutral' };
-    if (e.diasDisponibles <= DIAS_POCOS) return { texto: 'Pocos días', clase: 'neutral' };
+  /**
+   * Aviso bajo los días disponibles: "Sin días" (rojo) o "Pocos días" (ámbar), con un ícono para que se entienda
+   * de un vistazo; ninguno si tiene días suficientes. El mismo color se usa en el número de días.
+   */
+  estado(e: EmpleadoEquipoVacaciones): { texto: string; clase: 'danger' | 'warning'; icono: string } | null {
+    if (e.diasDisponibles === 0) return { texto: 'Sin días', clase: 'danger', icono: 'bi-x-circle-fill' };
+    if (e.diasDisponibles <= DIAS_POCOS) return { texto: 'Pocos días', clase: 'warning', icono: 'bi-exclamation-triangle-fill' };
     return null;
   }
 

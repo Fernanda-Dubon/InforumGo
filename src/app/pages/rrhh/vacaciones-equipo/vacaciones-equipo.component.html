@@ -61,8 +61,8 @@
           <tr>
             <th>Empleado</th>
             <th *ngIf="mostrarDepartamento">Departamento</th>
-            <th class="text-end">Disponibles</th>
-            <th class="text-end">Usados</th>
+            <th class="text-center">Disponibles</th>
+            <th class="text-center">Usados</th>
             <th class="text-end">Por vencer</th>
           </tr>
         </thead>
@@ -73,13 +73,17 @@
               <small class="text-muted d-block">{{ e.codigo }} · {{ e.puesto_nombre }} · {{ e.tipo_empleado === 'servicio' ? 'Servicio' : 'Planilla' }}</small>
             </td>
             <td data-label="Departamento" *ngIf="mostrarDepartamento">{{ e.departamento_nombre }}</td>
-            <td data-label="Disponibles" class="text-end">
-              <strong class="disponibles">{{ e.diasDisponibles }}</strong>
-              <small class="text-muted"> de {{ e.diasCorrespondientes }}</small>
-              <span *ngIf="estado(e) as est" class="badge-tz ms-1" [ngClass]="est.clase">{{ est.texto }}</span>
+            <td data-label="Disponibles" class="text-center">
+              <div>
+                <strong class="disponibles" [ngClass]="estado(e) ? 'disponibles-' + estado(e)!.clase : ''">{{ e.diasDisponibles }}</strong>
+                <small class="text-muted"> de {{ e.diasCorrespondientes }}</small>
+              </div>
+              <span *ngIf="estado(e) as est" class="badge-tz aviso-dias" [ngClass]="est.clase">
+                <i class="bi" [ngClass]="est.icono" aria-hidden="true"></i> {{ est.texto }}
+              </span>
               <small class="text-muted d-block" *ngIf="e.diasAcumulados">Incluye {{ e.diasAcumulados }} del período anterior</small>
             </td>
-            <td data-label="Usados" class="text-end">{{ usados(e) }}</td>
+            <td data-label="Usados" class="text-center">{{ usados(e) }}</td>
             <td data-label="Por vencer" class="text-end">
               <ng-container *ngIf="mostrarPorVencer(e); else sinPorVencer">
                 <span [ngClass]="venceProntoLaPerdida(e) ? 'por-vencer-pronto' : ''"><strong>{{ e.diasPorVencer }}</strong></span>
