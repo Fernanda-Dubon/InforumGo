@@ -79,12 +79,36 @@ export class VacacionesEquipoComponent implements OnInit {
     return e.diasPorVencer > 0 && this.diasParaVencer(e) <= DIAS_AVISO_VENCIMIENTO;
   }
 
-  /** Etiqueta de estado: sin días, pocos días, días por perder pronto o nada especial. */
+  /** Etiqueta junto a los días disponibles: "Sin días", "Pocos días" o ninguna. */
   estado(e: EmpleadoEquipoVacaciones): { texto: string; clase: 'danger' | 'warning' | 'neutral' | 'success' } | null {
-    if (this.venceProntoLaPerdida(e)) return { texto: 'Días por vencer', clase: 'warning' };
     if (e.diasDisponibles === 0) return { texto: 'Sin días', clase: 'neutral' };
     if (e.diasDisponibles <= DIAS_POCOS) return { texto: 'Pocos días', clase: 'neutral' };
     return null;
+  }
+
+  /** Días ya usados: las vacaciones tomadas más las rebajas de Recursos Humanos. */
+  usados(e: EmpleadoEquipoVacaciones): number {
+    return e.diasTomados + e.diasRebajados;
+  }
+
+  /**
+   * Cuándo mostrar "Por vencer":
+   *  - planilla: siempre que tenga días del período anterior en riesgo;
+   *  - servicio: solo cuando se pierden pronto (en servicio todo lo disponible vence en el aniversario y siempre sería igual a "Disponibles").
+   */
+  mostrarPorVencer(e: EmpleadoEquipoVacaciones): boolean {
+    if (e.diasPorVencer <= 0) return false;
+    return e.tipo_empleado === 'planilla' || this.venceProntoLaPerdida(e);
+  }
+
+  /** La columna Departamento solo se muestra si se ven empleados de varios departamentos. */
+  get mostrarDepartamento(): boolean {
+    return this.departamentos.length > 1;
+  }
+
+  /** Cantidad de columnas de la tabla (para la fila de "sin resultados"). */
+  get columnas(): number {
+    return this.mostrarDepartamento ? 5 : 4;
   }
 
   // ---- Resumen ----

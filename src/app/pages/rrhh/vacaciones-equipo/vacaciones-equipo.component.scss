@@ -1,2 +1,8 @@
 .resumen-item { height: 100%; }
 .resumen-numero { font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+
+/* Los días disponibles son el dato principal de cada fila */
+.disponibles { font-size: 1.15rem; }
+
+/* Días que se pierden pronto: se resaltan para que se vean sin leer toda la tabla */
+.por-vencer-pronto { color: var(--tz-warning-text); }

@@ -60,43 +60,36 @@
         <thead>
           <tr>
             <th>Empleado</th>
-            <th>Departamento</th>
-            <th>Tipo</th>
-            <th>Ingreso</th>
-            <th class="text-end">Correspondientes</th>
-            <th class="text-end">Tomados</th>
-            <th class="text-end">Rebajados</th>
+            <th *ngIf="mostrarDepartamento">Departamento</th>
             <th class="text-end">Disponibles</th>
+            <th class="text-end">Usados</th>
             <th class="text-end">Por vencer</th>
-            <th>Estado</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let e of visibles">
-            <td class="card-titulo">{{ e.nombre_completo }}<br><small class="text-muted">{{ e.codigo }} · {{ e.puesto_nombre }}</small></td>
-            <td data-label="Departamento">{{ e.departamento_nombre }}</td>
-            <td data-label="Tipo">{{ e.tipo_empleado === 'servicio' ? 'Servicio' : 'Planilla' }}</td>
-            <td data-label="Ingreso">{{ e.fecha_ingreso | date:'dd/MM/yyyy':'UTC' }}</td>
-            <td data-label="Correspondientes" class="text-end">
-              {{ e.diasCorrespondientes }}
+            <td class="card-titulo">
+              {{ e.nombre_completo }}
+              <small class="text-muted d-block">{{ e.codigo }} · {{ e.puesto_nombre }} · {{ e.tipo_empleado === 'servicio' ? 'Servicio' : 'Planilla' }}</small>
+            </td>
+            <td data-label="Departamento" *ngIf="mostrarDepartamento">{{ e.departamento_nombre }}</td>
+            <td data-label="Disponibles" class="text-end">
+              <strong class="disponibles">{{ e.diasDisponibles }}</strong>
+              <small class="text-muted"> de {{ e.diasCorrespondientes }}</small>
+              <span *ngIf="estado(e) as est" class="badge-tz ms-1" [ngClass]="est.clase">{{ est.texto }}</span>
               <small class="text-muted d-block" *ngIf="e.diasAcumulados">Incluye {{ e.diasAcumulados }} del período anterior</small>
             </td>
-            <td data-label="Tomados" class="text-end">{{ e.diasTomados }}</td>
-            <td data-label="Rebajados" class="text-end">{{ e.diasRebajados }}</td>
-            <td data-label="Disponibles" class="text-end"><strong>{{ e.diasDisponibles }}</strong></td>
+            <td data-label="Usados" class="text-end">{{ usados(e) }}</td>
             <td data-label="Por vencer" class="text-end">
-              <ng-container *ngIf="e.diasPorVencer > 0; else sinPorVencer">
-                <strong>{{ e.diasPorVencer }}</strong>
+              <ng-container *ngIf="mostrarPorVencer(e); else sinPorVencer">
+                <span [ngClass]="venceProntoLaPerdida(e) ? 'por-vencer-pronto' : ''"><strong>{{ e.diasPorVencer }}</strong></span>
                 <small class="text-muted d-block">el {{ e.fechaVencimiento | date:'dd/MM/yyyy':'UTC' }}</small>
               </ng-container>
               <ng-template #sinPorVencer>—</ng-template>
             </td>
-            <td data-label="Estado">
-              <span *ngIf="estado(e) as est" class="badge-tz" [ngClass]="est.clase">{{ est.texto }}</span>
-            </td>
           </tr>
           <tr *ngIf="visibles.length === 0">
-            <td colspan="10" class="text-center text-muted py-3">
+            <td [attr.colspan]="columnas" class="text-center text-muted py-3">
               {{ empleados.length === 0 ? 'No tienes empleados a tu cargo.' : 'No hay empleados que coincidan con la búsqueda.' }}
             </td>
           </tr>
@@ -104,8 +97,8 @@
       </table>
 
       <small class="text-muted d-block mt-3">
-        <strong>Por vencer:</strong> días que se pierden en el próximo aniversario del empleado si no se toman antes.
-        En planilla, las vacaciones se acumulan por 2 períodos consecutivos y se pierden los del período más antiguo; en servicio, cada aniversario reinicia el saldo.
+        <strong>Usados:</strong> vacaciones tomadas más los días rebajados por Recursos Humanos.
+        <strong>Por vencer:</strong> días que se pierden en el próximo aniversario del empleado si no se toman antes. En planilla, las vacaciones se acumulan por 2 períodos consecutivos y se pierden las del período más antiguo; en servicio, cada aniversario reinicia el saldo, por eso solo se muestra cuando faltan {{ DIAS_AVISO_VENCIMIENTO }} días o menos.
       </small>
     </div>
   </ng-container>

@@ -80,18 +80,60 @@ describe('VacacionesEquipoComponent', () => {
     expect(comp.diasParaVencer(emp({ fechaVencimiento: '2027-03-10' }), hoy)).toBe(106);
   });
 
-  it('estado: "Días por vencer" si pierde días en 60 días o menos; "Sin días"; "Pocos días"; nada si está bien', async () => {
+  const en = (dias: number) => {
+    const f = new Date(); f.setDate(f.getDate() + dias);
+    return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
+  };
+
+  it('etiqueta junto a los disponibles: "Sin días", "Pocos días" o ninguna', async () => {
     await crear([]);
-    const en = (dias: number) => {
-      const f = new Date(); f.setDate(f.getDate() + dias);
-      return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
-    };
-    expect(comp.estado(emp({ diasDisponibles: 12, diasPorVencer: 5, fechaVencimiento: en(30) }))?.texto).toBe('Días por vencer');
-    expect(comp.estado(emp({ diasDisponibles: 12, diasPorVencer: 5, fechaVencimiento: en(200) }))).toBeNull();   // vence lejos
-    expect(comp.estado(emp({ diasDisponibles: 12, diasPorVencer: 0, fechaVencimiento: en(10) }))).toBeNull();    // nada por vencer
-    expect(comp.estado(emp({ diasDisponibles: 0, diasPorVencer: 0 }))?.texto).toBe('Sin días');
-    expect(comp.estado(emp({ diasDisponibles: 3, diasPorVencer: 0 }))?.texto).toBe('Pocos días');
-    expect(comp.estado(emp({ diasDisponibles: 4, diasPorVencer: 0 }))).toBeNull();
+    expect(comp.estado(emp({ diasDisponibles: 0 }))?.texto).toBe('Sin días');
+    expect(comp.estado(emp({ diasDisponibles: 3 }))?.texto).toBe('Pocos días');
+    expect(comp.estado(emp({ diasDisponibles: 4 }))).toBeNull();
+  });
+
+  it('usados = tomados + rebajados', async () => {
+    await crear([]);
+    expect(comp.usados(emp({ diasTomados: 4, diasRebajados: 3 }))).toBe(7);
+    expect(comp.usados(emp({ diasTomados: 0, diasRebajados: 0 }))).toBe(0);
+  });
+
+  it('"Por vencer": planilla lo muestra siempre que haya días en riesgo; servicio solo si se pierden en 60 días o menos', async () => {
+    await crear([]);
+    // planilla, vence lejos: se muestra
+    expect(comp.mostrarPorVencer(emp({ tipo_empleado: 'planilla', diasPorVencer: 10, fechaVencimiento: en(200) }))).toBeTrue();
+    // servicio, vence lejos: no se muestra (siempre sería igual a "Disponibles")
+    expect(comp.mostrarPorVencer(emp({ tipo_empleado: 'servicio', diasPorVencer: 15, fechaVencimiento: en(200) }))).toBeFalse();
+    // servicio, vence pronto: sí
+    expect(comp.mostrarPorVencer(emp({ tipo_empleado: 'servicio', diasPorVencer: 15, fechaVencimiento: en(30) }))).toBeTrue();
+    // sin días por vencer: nunca
+    expect(comp.mostrarPorVencer(emp({ tipo_empleado: 'planilla', diasPorVencer: 0, fechaVencimiento: en(10) }))).toBeFalse();
+    expect(comp.mostrarPorVencer(emp({ tipo_empleado: 'servicio', diasPorVencer: 0, fechaVencimiento: en(10) }))).toBeFalse();
+  });
+
+  it('la columna Departamento solo se muestra si hay varios departamentos', async () => {
+    await crear([emp({ id: 1, departamento_id: 10 }), emp({ id: 2, departamento_id: 10 })]);
+    expect(comp.mostrarDepartamento).toBeFalse();
+    expect(comp.columnas).toBe(4);
+    expect(fixture.nativeElement.querySelectorAll('thead th').length).toBe(4);
+    comp.empleados = [emp({ id: 1, departamento_id: 10 }), emp({ id: 2, departamento_id: 20, departamento_nombre: 'Comercial' })];
+    fixture.detectChanges();
+    expect(comp.mostrarDepartamento).toBeTrue();
+    expect(comp.columnas).toBe(5);
+    expect(fixture.nativeElement.querySelectorAll('thead th').length).toBe(5);
+  });
+
+  it('en la tabla: servicio con vencimiento lejano muestra "—" en Por vencer y planilla muestra los días y la fecha', async () => {
+    await crear([
+      emp({ id: 1, nombre_completo: 'Beto', tipo_empleado: 'servicio', diasDisponibles: 14, diasCorrespondientes: 15, diasAcumulados: 0, diasPorVencer: 14, fechaVencimiento: en(300) }),
+      emp({ id: 2, nombre_completo: 'Ana', tipo_empleado: 'planilla', diasDisponibles: 22, diasCorrespondientes: 22, diasAcumulados: 10, diasPorVencer: 10, fechaVencimiento: en(100) })
+    ]);
+    const filas: HTMLTableRowElement[] = Array.from(fixture.nativeElement.querySelectorAll('tbody tr'));
+    const ultima = (f: HTMLTableRowElement) => f.querySelector('td:last-child')!.textContent!.trim();
+    expect(ultima(filas[1])).toBe('—');          // Beto (orden alfabético: Ana, Beto)
+    expect(ultima(filas[0])).toContain('10');    // Ana
+    expect(filas[0].textContent).toContain('de 22');
+    expect(filas[0].textContent).toContain('Incluye 10 del período anterior');
   });
 
   it('resumen: cuántos hay, cuántos pierden días pronto y cuántos no tienen días', async () => {
