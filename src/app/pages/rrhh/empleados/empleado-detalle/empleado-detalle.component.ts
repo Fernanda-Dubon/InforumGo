@@ -11,6 +11,10 @@ import { SolicitudPermiso } from '../../../../core/models/solicitud-permiso.mode
 import { Incapacidad } from '../../../../core/models/incapacidad.model';
 import { SolicitudVacacion, SaldoVacaciones } from '../../../../core/models/vacaciones.model';
 import { AuthService } from '../../../../core/auth.service';
+import { CuentaVacacionesService } from '../../../../core/cuenta-vacaciones.service';
+import { DiasCompensatoriosService } from '../../../../core/dias-compensatorios.service';
+import { AjusteVacaciones } from '../../../../core/models/cuenta-vacaciones.model';
+import { DiaCompensatorio } from '../../../../core/models/dia-compensatorio.model';
 
 @Component({
   selector: 'app-empleado-detalle',
@@ -37,18 +41,38 @@ export class EmpleadoDetalleComponent implements OnInit {
   saldoVacaciones: SaldoVacaciones | null = null;
   cargandoSaldoVacaciones = true;
 
+  // Rebajas de la Cuenta de Vacaciones (solo las ve quien tiene el permiso de esa cuenta)
+  rebajas: AjusteVacaciones[] = [];
+  cargandoRebajas = true;
+  errorRebajas = '';
+
+  // Días compensatorios (solo los ve quien tiene el permiso de compensatorios)
+  compensatorios: DiaCompensatorio[] = [];
+  cargandoCompensatorios = true;
+  errorCompensatorios = '';
+
   constructor(
     private route: ActivatedRoute,
     private empleadosService: EmpleadosService,
     private solicitudesService: SolicitudesPermisoService,
     private incapacidadesService: IncapacidadesService,
     private vacacionesService: VacacionesService,
+    private cuentaVacacionesService: CuentaVacacionesService,
+    private compensatoriosService: DiasCompensatoriosService,
     private auth: AuthService
   ) {}
 
   get puedeVerPermisos(): boolean { return this.auth.tienePermiso('permisos.ver'); }
   get puedeVerIncapacidades(): boolean { return this.auth.tienePermiso('incapacidades.ver'); }
   get puedeVerVacaciones(): boolean { return this.auth.tienePermiso('vacaciones.ver'); }
+  /** Las rebajas llevan un comentario interno de RR. HH.: solo las ve quien gestiona la Cuenta de Vacaciones (dentro de la tarjeta de Vacaciones). */
+  get puedeVerRebajas(): boolean { return this.puedeVerVacaciones && this.auth.tienePermiso('cuenta_vacaciones.gestionar'); }
+  get puedeVerCompensatorios(): boolean { return this.auth.tienePermiso('compensatorios.ver'); }
+
+  /** Días compensatorios que el empleado todavía tiene disponibles (no canjeados). */
+  get compensatoriosDisponibles(): number {
+    return this.compensatorios.filter(c => c.estado === 'Disponible').length;
+  }
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -97,6 +121,30 @@ export class EmpleadoDetalleComponent implements OnInit {
     } else {
       this.cargandoVacaciones = false;
       this.cargandoSaldoVacaciones = false;
+    }
+
+    if (this.puedeVerRebajas) {
+      this.cuentaVacacionesService.historial(id).subscribe({
+        next: (data) => { this.rebajas = data; this.cargandoRebajas = false; },
+        error: (err) => {
+          this.cargandoRebajas = false;
+          this.errorRebajas = err?.error?.mensaje || 'No se pudo cargar el historial de rebajas';
+        }
+      });
+    } else {
+      this.cargandoRebajas = false;
+    }
+
+    if (this.puedeVerCompensatorios) {
+      this.compensatoriosService.listarPorEmpleado(id).subscribe({
+        next: (data) => { this.compensatorios = data; this.cargandoCompensatorios = false; },
+        error: (err) => {
+          this.cargandoCompensatorios = false;
+          this.errorCompensatorios = err?.error?.mensaje || 'No se pudo cargar los días compensatorios';
+        }
+      });
+    } else {
+      this.cargandoCompensatorios = false;
     }
   }
 

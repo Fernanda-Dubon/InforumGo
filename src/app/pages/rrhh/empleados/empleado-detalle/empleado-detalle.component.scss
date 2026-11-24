@@ -54,3 +54,6 @@
   color: var(--tz-gray-900);
   line-height: 1.6;
 }
+
+/* Rebaja anulada: el registro se conserva pero se ve atenuado */
+.fila-anulada td { opacity: .6; }

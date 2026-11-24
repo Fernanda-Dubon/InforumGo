@@ -20,8 +20,10 @@ export class CuentaVacacionesService {
     return this.http.post<{ lote: string; aplicados: number; mensaje: string }>(`${this.apiUrl}/rebajar`, { empleadoIds, dias, comentario });
   }
 
-  historial(): Observable<AjusteVacaciones[]> {
-    return this.http.get<AjusteVacaciones[]>(`${this.apiUrl}/historial`);
+  /** Historial de rebajas (más recientes primero). Con `empleadoId`, solo las de ese empleado. */
+  historial(empleadoId?: number): Observable<AjusteVacaciones[]> {
+    const url = empleadoId ? `${this.apiUrl}/historial?empleadoId=${empleadoId}` : `${this.apiUrl}/historial`;
+    return this.http.get<AjusteVacaciones[]>(url);
   }
 
   /** Deja sin efecto una rebaja: el registro se conserva pero los días vuelven al saldo. */

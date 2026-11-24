@@ -184,12 +184,17 @@
         <span class="form-label d-block">Ya tomados</span>
         <span class="detalle-valor">{{ saldoVacaciones.diasTomados }}</span>
       </div>
+      <div class="col-md-3" *ngIf="saldoVacaciones.diasRebajados">
+        <span class="form-label d-block">Rebajados por RRHH</span>
+        <span class="detalle-valor">{{ saldoVacaciones.diasRebajados }}</span>
+      </div>
       <div class="col-md-3">
         <span class="form-label d-block">Próximo aniversario</span>
         <span class="detalle-valor">{{ saldoVacaciones.fechaProximoAniversario | date:'dd/MM/yyyy':'UTC' }} (+{{ saldoVacaciones.diasQueGanaraProximoAniversario }} días)</span>
       </div>
     </div>
 
+    <span class="form-label d-block mb-2">Solicitudes de vacaciones</span>
     <div *ngIf="cargandoVacaciones" class="text-center text-muted py-3">Cargando...</div>
     <div class="alert alert-danger" *ngIf="errorVacaciones">{{ errorVacaciones }}</div>
     <p class="text-muted" *ngIf="!cargandoVacaciones && !errorVacaciones && vacaciones.length === 0">
@@ -213,6 +218,83 @@
           <td>{{ v.dias_solicitados }}<small class="text-muted d-block" *ngIf="v.medio_dia">Medio día ({{ v.medio_dia === 'AM' ? 'mañana' : 'tarde' }})</small></td>
           <td><span class="badge-tz" [ngClass]="badgeClass(v.estado)">{{ v.estado }}</span></td>
           <td>{{ v.revisado_por_nombre || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Rebajas de la Cuenta de Vacaciones: solo quien gestiona esa cuenta (el comentario es interno de RR. HH.) -->
+    <div class="mt-4" *ngIf="puedeVerRebajas" id="rebajas-vacaciones">
+      <span class="form-label d-block mb-2">Rebajas de la Cuenta de Vacaciones</span>
+      <div *ngIf="cargandoRebajas" class="text-center text-muted py-3">Cargando...</div>
+      <div class="alert alert-danger" *ngIf="errorRebajas">{{ errorRebajas }}</div>
+      <p class="text-muted" *ngIf="!cargandoRebajas && !errorRebajas && rebajas.length === 0">
+        A este empleado no se le ha rebajado ningún día.
+      </p>
+
+      <table class="tz-table table w-100" *ngIf="!cargandoRebajas && rebajas.length > 0">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th class="text-center">Días</th>
+            <th>Comentario</th>
+            <th>Registrado por</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of rebajas" [class.fila-anulada]="r.anulado">
+            <td>{{ r.creado_en | date:'dd/MM/yyyy h:mm a' }}</td>
+            <td class="text-center"><strong>−{{ r.dias }}</strong></td>
+            <td>{{ r.comentario }}</td>
+            <td>{{ r.registrado_por_nombre }}</td>
+            <td>
+              <span class="badge-tz" [ngClass]="r.anulado ? 'neutral' : 'success'">{{ r.anulado ? 'Anulada' : 'Vigente' }}</span>
+              <small class="text-muted d-block" *ngIf="r.anulado">por {{ r.anulado_por_nombre }}, {{ r.anulado_en | date:'dd/MM/yyyy h:mm a' }}</small>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Días compensatorios: contador de disponibles + historial -->
+  <div class="tz-card tz-card-body mt-4" *ngIf="!cargando && empleado && puedeVerCompensatorios" id="compensatorios-ficha">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <span class="page-eyebrow">Días Compensatorios</span>
+      <span class="badge-tz info" *ngIf="!cargandoCompensatorios && !errorCompensatorios">
+        {{ compensatoriosDisponibles }} {{ compensatoriosDisponibles === 1 ? 'disponible' : 'disponibles' }}
+      </span>
+    </div>
+
+    <div *ngIf="cargandoCompensatorios" class="text-center text-muted py-3">Cargando...</div>
+    <div class="alert alert-danger" *ngIf="errorCompensatorios">{{ errorCompensatorios }}</div>
+    <p class="text-muted mb-0" *ngIf="!cargandoCompensatorios && !errorCompensatorios && compensatorios.length === 0">
+      Este empleado no tiene días compensatorios registrados.
+    </p>
+
+    <table class="tz-table table w-100 mb-0" *ngIf="!cargandoCompensatorios && compensatorios.length > 0">
+      <thead>
+        <tr>
+          <th>Feriado trabajado</th>
+          <th>Nota</th>
+          <th>Registrado por</th>
+          <th>Estado</th>
+          <th>Descanso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of compensatorios">
+          <td>{{ c.fecha_feriado_trabajado | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td>{{ c.nota || '—' }}</td>
+          <td>{{ c.registrado_por_nombre || '—' }}</td>
+          <td><span class="badge-tz" [ngClass]="c.estado === 'Disponible' ? 'success' : 'neutral'">{{ c.estado === 'Disponible' ? 'Disponible' : 'Canjeado' }}</span></td>
+          <td>
+            <ng-container *ngIf="c.fecha_uso; else sinDescanso">
+              {{ c.fecha_uso | date:'dd/MM/yyyy':'UTC' }}
+              <small class="text-muted d-block" *ngIf="c.canjeado_por_nombre">canjeado por {{ c.canjeado_por_nombre }}</small>
+            </ng-container>
+            <ng-template #sinDescanso>—</ng-template>
+          </td>
         </tr>
       </tbody>
     </table>
