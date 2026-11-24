@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PerfilEmpleado } from './models/solicitud-permiso.model';
-import { SolicitudVacacion, SaldoVacaciones } from './models/vacaciones.model';
+import { SolicitudVacacion, SaldoVacaciones, EmpleadoEquipoVacaciones } from './models/vacaciones.model';
 import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -21,6 +21,11 @@ export class VacacionesService {
 
   saldoDeEmpleado(empleadoId: number): Observable<SaldoVacaciones> {
     return this.http.get<SaldoVacaciones>(`${this.apiUrl}/saldo/${empleadoId}`);
+  }
+
+  /** Equipo del jefe (o toda la empresa, según el permiso) con sus días de vacaciones disponibles. */
+  equipo(): Observable<EmpleadoEquipoVacaciones[]> {
+    return this.http.get<EmpleadoEquipoVacaciones[]>(`${this.apiUrl}/equipo`);
   }
 
   listar(): Observable<SolicitudVacacion[]> {

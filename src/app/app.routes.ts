@@ -48,6 +48,7 @@ import { PlantillaDetalleComponent } from './pages/comercial/plantillas/plantill
 import { EnviosComponent } from './pages/comercial/envios/envios.component';
 import { EnvioNuevoComponent } from './pages/comercial/envios/envio-nuevo/envio-nuevo.component';
 import { CuentaVacacionesComponent } from './pages/rrhh/cuenta-vacaciones/cuenta-vacaciones.component';
+import { VacacionesEquipoComponent } from './pages/rrhh/vacaciones-equipo/vacaciones-equipo.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -65,6 +66,8 @@ export const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
 
       { path: 'rrhh/vacaciones', component: VacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver' } },
+      // Vacaciones del equipo: lista de solo lectura con los días disponibles de los empleados a cargo del jefe.
+      { path: 'rrhh/vacaciones-equipo', component: VacacionesEquipoComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.ver_equipo' } },
       // Cuenta de vacaciones: rebajar días disponibles de los empleados (con registro). Solo quien tenga el permiso.
       { path: 'rrhh/cuenta-vacaciones', component: CuentaVacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'cuenta_vacaciones.gestionar' } },
       { path: 'rrhh/dias-compensatorios', component: DiasCompensatoriosComponent, canActivate: [permisoGuard], data: { permiso: 'compensatorios.ver' } },

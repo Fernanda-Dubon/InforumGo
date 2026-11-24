@@ -20,6 +20,29 @@ export interface SolicitudVacacion {
   copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
 }
 
+/** Una fila de la lista "Vacaciones del equipo" (solo lectura). */
+export interface EmpleadoEquipoVacaciones {
+  id: number;
+  codigo: string;
+  nombre_completo: string;
+  departamento_id: number;
+  departamento_nombre: string;
+  puesto_nombre: string;
+  tipo_empleado: 'planilla' | 'servicio';
+  fecha_ingreso: string;
+  aniversariosCumplidos: number;
+  diasCorrespondientes: number;
+  /** Días del período anterior que se acumulan (solo planilla). */
+  diasAcumulados: number;
+  diasTomados: number;
+  diasRebajados: number;
+  diasDisponibles: number;
+  /** De los disponibles, los que se pierden en el próximo aniversario si no se toman. */
+  diasPorVencer: number;
+  /** Fecha del próximo aniversario (AAAA-MM-DD): cuándo se pierden los días por vencer. */
+  fechaVencimiento: string;
+}
+
 export interface SaldoVacaciones {
   aniversariosCumplidos: number;
   /** true = empleado de planilla: sus vacaciones se acumulan por 2 períodos consecutivos. */

@@ -1,0 +1,112 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">Vacaciones del Equipo</h1>
+      <p class="page-subtitle">Días de vacaciones disponibles de tu equipo. Es solo para consultar.</p>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+  <div class="alert alert-danger" *ngIf="errorCarga">{{ errorCarga }}</div>
+
+  <ng-container *ngIf="!cargando && !errorCarga">
+    <!-- Resumen -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <div class="tz-card tz-card-body resumen-item">
+          <span class="form-label d-block">Empleados</span>
+          <span class="resumen-numero">{{ resumen.total }}</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="tz-card tz-card-body resumen-item">
+          <span class="form-label d-block">Con días que se pierden pronto</span>
+          <span class="resumen-numero">{{ resumen.conPorVencerPronto }}</span>
+          <small class="text-muted d-block">En los próximos {{ DIAS_AVISO_VENCIMIENTO }} días</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="tz-card tz-card-body resumen-item">
+          <span class="form-label d-block">Sin días disponibles</span>
+          <span class="resumen-numero">{{ resumen.sinDias }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tz-card tz-card-body">
+      <!-- Filtros -->
+      <div class="row g-2 mb-3">
+        <div [ngClass]="departamentos.length > 1 ? 'col-md-5' : 'col-md-8'">
+          <input id="equipo-busqueda" type="search" class="form-control" placeholder="Buscar por nombre, código, puesto o departamento"
+                 [(ngModel)]="busqueda" name="busqueda" aria-label="Buscar en el equipo">
+        </div>
+        <div class="col-md-3" *ngIf="departamentos.length > 1">
+          <select class="form-select" [(ngModel)]="departamentoId" name="departamentoId" aria-label="Filtrar por departamento">
+            <option [ngValue]="null">Todos los departamentos</option>
+            <option *ngFor="let d of departamentos" [ngValue]="d.id">{{ d.nombre }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select class="form-select" [(ngModel)]="orden" name="orden" aria-label="Ordenar la lista">
+            <option value="nombre">Ordenar por nombre</option>
+            <option value="disponibles">Más días disponibles primero</option>
+            <option value="porVencer">Más días por vencer primero</option>
+          </select>
+        </div>
+      </div>
+
+      <table class="tz-table table w-100 mb-0">
+        <thead>
+          <tr>
+            <th>Empleado</th>
+            <th>Departamento</th>
+            <th>Tipo</th>
+            <th>Ingreso</th>
+            <th class="text-end">Correspondientes</th>
+            <th class="text-end">Tomados</th>
+            <th class="text-end">Rebajados</th>
+            <th class="text-end">Disponibles</th>
+            <th class="text-end">Por vencer</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of visibles">
+            <td class="card-titulo">{{ e.nombre_completo }}<br><small class="text-muted">{{ e.codigo }} · {{ e.puesto_nombre }}</small></td>
+            <td data-label="Departamento">{{ e.departamento_nombre }}</td>
+            <td data-label="Tipo">{{ e.tipo_empleado === 'servicio' ? 'Servicio' : 'Planilla' }}</td>
+            <td data-label="Ingreso">{{ e.fecha_ingreso | date:'dd/MM/yyyy':'UTC' }}</td>
+            <td data-label="Correspondientes" class="text-end">
+              {{ e.diasCorrespondientes }}
+              <small class="text-muted d-block" *ngIf="e.diasAcumulados">Incluye {{ e.diasAcumulados }} del período anterior</small>
+            </td>
+            <td data-label="Tomados" class="text-end">{{ e.diasTomados }}</td>
+            <td data-label="Rebajados" class="text-end">{{ e.diasRebajados }}</td>
+            <td data-label="Disponibles" class="text-end"><strong>{{ e.diasDisponibles }}</strong></td>
+            <td data-label="Por vencer" class="text-end">
+              <ng-container *ngIf="e.diasPorVencer > 0; else sinPorVencer">
+                <strong>{{ e.diasPorVencer }}</strong>
+                <small class="text-muted d-block">el {{ e.fechaVencimiento | date:'dd/MM/yyyy':'UTC' }}</small>
+              </ng-container>
+              <ng-template #sinPorVencer>—</ng-template>
+            </td>
+            <td data-label="Estado">
+              <span *ngIf="estado(e) as est" class="badge-tz" [ngClass]="est.clase">{{ est.texto }}</span>
+            </td>
+          </tr>
+          <tr *ngIf="visibles.length === 0">
+            <td colspan="10" class="text-center text-muted py-3">
+              {{ empleados.length === 0 ? 'No tienes empleados a tu cargo.' : 'No hay empleados que coincidan con la búsqueda.' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <small class="text-muted d-block mt-3">
+        <strong>Por vencer:</strong> días que se pierden en el próximo aniversario del empleado si no se toman antes.
+        En planilla, las vacaciones se acumulan por 2 períodos consecutivos y se pierden los del período más antiguo; en servicio, cada aniversario reinicia el saldo.
+      </small>
+    </div>
+  </ng-container>
+</div>
