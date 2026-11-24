@@ -1,6 +1,9 @@
 import { CopiadoSolicitud } from '../copias.service';
 
-//Define la estructura del objeto 
+/** Medio día de vacaciones: mañana (AM) o tarde (PM). */
+export type MedioDia = 'AM' | 'PM';
+
+//Define la estructura del objeto
 export interface SolicitudVacacion {
   id: number;
   empleado_id: number;
@@ -11,7 +14,10 @@ export interface SolicitudVacacion {
   puesto_nombre: string;
   fecha_inicio: string;
   fecha_fin: string;
+  /** Días laborables de la solicitud; puede llevar medio día (0.5, 1.5...). */
   dias_solicitados: number;
+  /** Si es medio día: 'AM' (mañana) o 'PM' (tarde). null = día(s) completo(s). */
+  medio_dia?: MedioDia | null;
   motivo: string | null;
   estado: 'Pendiente' | 'Aprobado' | 'Rechazado';
   comentario_revision: string | null;

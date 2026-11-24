@@ -60,6 +60,20 @@
           </div>
         </div>
 
+        <!-- Medio día: solo cuando es un único día (fecha inicio = fecha fin) -->
+        <div class="mb-3" *ngIf="puedeMedioDia">
+          <span class="form-label d-block">¿Solo medio día?</span>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="vacaciones-medio-am" [checked]="medioDia === 'AM'" (change)="alternarMedioDia('AM')">
+            <label class="form-check-label" for="vacaciones-medio-am">AM (mañana)</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="vacaciones-medio-pm" [checked]="medioDia === 'PM'" (change)="alternarMedioDia('PM')">
+            <label class="form-check-label" for="vacaciones-medio-pm">PM (tarde)</label>
+          </div>
+          <small class="text-muted d-block mt-1">Marca uno solo si vas a tomar únicamente la mañana o la tarde de ese día; cuenta 0.5 día. Si no marcas ninguno, cuenta el día completo.</small>
+        </div>
+
         <div class="alert alert-info py-2 mb-3" *ngIf="cumpleanosEnRango">
           Tu cumpleaños cae dentro de este período; no se otorgan días adicionales por ese motivo.
         </div>

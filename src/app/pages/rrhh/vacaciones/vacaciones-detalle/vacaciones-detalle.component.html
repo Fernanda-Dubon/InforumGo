@@ -42,6 +42,7 @@
       <div class="col-md-3">
         <span class="form-label d-block">Días laborables</span>
         <span class="detalle-valor">{{ solicitud.dias_solicitados }}</span>
+        <small class="text-muted d-block" *ngIf="solicitud.medio_dia">Medio día ({{ solicitud.medio_dia === 'AM' ? 'mañana' : 'tarde' }})</small>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Estado</span>

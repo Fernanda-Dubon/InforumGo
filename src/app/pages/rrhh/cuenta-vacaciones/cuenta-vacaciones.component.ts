@@ -65,15 +65,15 @@ export class CuentaVacacionesComponent implements OnInit {
 
   // ---- Días a rebajar y quiénes pueden recibirlos ----
 
-  /** Días a rebajar si son válidos (entero mayor que 0); si no, null. */
+  /** Días a rebajar si son válidos (0.5 o más, enteros o con medio día: 1, 1.5, 2...); si no, null. */
   get diasValidos(): number | null {
     const n = Number(this.dias);
-    return this.dias !== null && Number.isInteger(n) && n >= 1 ? n : null;
+    return this.dias !== null && Number.isFinite(n) && n >= 0.5 && Number.isInteger(n * 2) ? n : null;
   }
 
   /** Un empleado solo puede recibir la rebaja si le alcanza el saldo (nunca queda en negativo). */
   alcanza(e: EmpleadoCuenta): boolean {
-    return e.diasDisponibles >= (this.diasValidos ?? 1);
+    return e.diasDisponibles >= (this.diasValidos ?? 0.5);
   }
 
   cuandoCambianLosDias(): void {
@@ -126,7 +126,7 @@ export class CuentaVacacionesComponent implements OnInit {
 
     if (this.seleccionados.size === 0) { this.errorMensaje = 'Selecciona al menos un empleado'; return; }
     const dias = this.diasValidos;
-    if (!dias) { this.errorMensaje = 'Indica los días a rebajar (un número entero mayor que 0)'; return; }
+    if (!dias) { this.errorMensaje = 'Indica los días a rebajar: 0.5 o más, enteros o con medio día (por ejemplo 1 o 1.5)'; return; }
     const comentario = this.comentario.trim();
     if (!comentario) { this.errorMensaje = 'El comentario es obligatorio (por ejemplo: Semana Santa)'; return; }
 

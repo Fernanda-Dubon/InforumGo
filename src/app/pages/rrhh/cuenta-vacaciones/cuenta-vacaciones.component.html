@@ -14,9 +14,9 @@
     <div class="row g-3 mb-3">
       <div class="col-md-3">
         <label class="form-label" for="cuenta-dias">Días a rebajar</label>
-        <input id="cuenta-dias" type="number" min="1" step="1" class="form-control" placeholder="Ej: 3"
+        <input id="cuenta-dias" type="number" min="0.5" step="0.5" class="form-control" placeholder="Ej: 3 o 1.5"
                [(ngModel)]="dias" name="dias" (ngModelChange)="cuandoCambianLosDias()">
-        <small class="text-muted d-block mt-1">Se restan de los días disponibles de cada empleado seleccionado.</small>
+        <small class="text-muted d-block mt-1">Se restan de los días disponibles de cada empleado seleccionado. Puedes usar medio día (0.5, 1.5...).</small>
       </div>
       <div class="col-md-9">
         <label class="form-label" for="cuenta-comentario">Comentario</label>
@@ -73,7 +73,7 @@
       </table>
     </div>
     <small class="text-muted d-block mt-2" *ngIf="!cargando && sinSaldoVisibles > 0">
-      {{ sinSaldoVisibles }} empleado(s) no se pueden seleccionar porque no tienen {{ diasValidos ?? 1 }} día(s) disponibles. "Seleccionar todos" los omite.
+      {{ sinSaldoVisibles }} empleado(s) no se pueden seleccionar porque no tienen {{ diasValidos ?? 0.5 }} día(s) disponibles. "Seleccionar todos" los omite.
     </small>
 
     <div class="alert alert-danger mt-3 mb-0" *ngIf="errorMensaje" role="alert">{{ errorMensaje }}</div>

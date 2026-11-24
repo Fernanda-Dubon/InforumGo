@@ -90,9 +90,19 @@ describe('CuentaVacacionesComponent', () => {
     expect(c.quedaria(c.empleados[1])).toBeNull();
   });
 
-  it('los días solo son válidos si son un entero mayor que 0', () => {
-    for (const malo of [0, -1, 1.5, null]) { c.dias = malo as any; expect(c.diasValidos).toBeNull(); }
-    c.dias = 3; expect(c.diasValidos).toBe(3);
+  it('los días solo son válidos si son 0.5 o más, enteros o con medio día (pasos de 0.5)', () => {
+    for (const malo of [0, -1, -0.5, 0.3, 1.25, 2.7, null]) { c.dias = malo as any; expect(c.diasValidos).toBeNull(); }
+    for (const bueno of [0.5, 1, 1.5, 3, 10.5]) { c.dias = bueno; expect(c.diasValidos).toBe(bueno); }
+  });
+
+  it('se puede rebajar medio día: queda con 14.5 y alcanza si hay al menos 0.5', () => {
+    c.dias = 0.5; c.cuandoCambianLosDias();
+    c.alternar(c.empleados[0]);
+    expect(c.quedaria(c.empleados[0])).toBe(14.5);
+    c.empleados[1].diasDisponibles = 0.5;
+    expect(c.alcanza(c.empleados[1])).toBeTrue();
+    c.empleados[1].diasDisponibles = 0;
+    expect(c.alcanza(c.empleados[1])).toBeFalse();
   });
 
   it('la búsqueda filtra por nombre sin importar tildes ni mayúsculas', () => {

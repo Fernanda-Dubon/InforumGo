@@ -210,7 +210,7 @@
         <tr *ngFor="let v of vacaciones">
           <td>{{ v.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
           <td>{{ v.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
-          <td>{{ v.dias_solicitados }}</td>
+          <td>{{ v.dias_solicitados }}<small class="text-muted d-block" *ngIf="v.medio_dia">Medio día ({{ v.medio_dia === 'AM' ? 'mañana' : 'tarde' }})</small></td>
           <td><span class="badge-tz" [ngClass]="badgeClass(v.estado)">{{ v.estado }}</span></td>
           <td>{{ v.revisado_por_nombre || '—' }}</td>
         </tr>

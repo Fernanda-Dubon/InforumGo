@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PerfilEmpleado } from './models/solicitud-permiso.model';
-import { SolicitudVacacion, SaldoVacaciones, EmpleadoEquipoVacaciones } from './models/vacaciones.model';
+import { SolicitudVacacion, SaldoVacaciones, EmpleadoEquipoVacaciones, MedioDia } from './models/vacaciones.model';
 import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -40,11 +40,11 @@ export class VacacionesService {
     return this.http.get<SolicitudVacacion>(`${this.apiUrl}/${id}`);
   }
 
-  crear(payload: { fechaInicio: string; fechaFin: string; motivo?: string; copiarA?: number[] }): Observable<{ id: number; diasSolicitados: number; mensaje: string }> {
+  crear(payload: { fechaInicio: string; fechaFin: string; medioDia?: MedioDia; motivo?: string; copiarA?: number[] }): Observable<{ id: number; diasSolicitados: number; mensaje: string }> {
     return this.http.post<{ id: number; diasSolicitados: number; mensaje: string }>(this.apiUrl, payload);
   }
 
-  actualizar(id: number, payload: { fechaInicio: string; fechaFin: string; motivo?: string }): Observable<{ mensaje: string }> {
+  actualizar(id: number, payload: { fechaInicio: string; fechaFin: string; medioDia?: MedioDia; motivo?: string }): Observable<{ mensaje: string }> {
     return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}`, payload);
   }
 

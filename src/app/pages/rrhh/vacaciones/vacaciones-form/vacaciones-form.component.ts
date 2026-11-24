@@ -5,7 +5,7 @@ import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { VacacionesService } from '../../../../core/vacaciones.service';
 import { FeriadosService } from '../../../../core/feriados.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
-import { SaldoVacaciones } from '../../../../core/models/vacaciones.model';
+import { MedioDia, SaldoVacaciones } from '../../../../core/models/vacaciones.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
 import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
 import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA , errorFeriado, mapaFeriados, FeriadosPorFecha } from '../../../../core/dia-laboral';
@@ -24,6 +24,7 @@ export class VacacionFormComponent implements OnInit {
 
   fechaInicio = '';
   fechaFin = '';
+  medioDia: MedioDia | null = null; // solo si es UN día: 'AM' (mañana) o 'PM' (tarde), cuenta 0.5 día
   motivo = '';
   copiarA: number[] = [];   // personas a copiar en el correo (solo al crear)
 
@@ -70,6 +71,7 @@ export class VacacionFormComponent implements OnInit {
           this.fechaInicio = s.fecha_inicio.substring(0, 10);
           this.fechaInicioOriginal = this.fechaInicio;
           this.fechaFin = s.fecha_fin.substring(0, 10);
+          this.medioDia = s.medio_dia ?? null;
           this.motivo = s.motivo || '';
           this.recalcularDias();
           this.cargando = false;
@@ -104,8 +106,15 @@ export class VacacionFormComponent implements OnInit {
   // Recalcula los días laborables (lunes a viernes) del rango elegido, solo para
   // mostrarle al usuario una vista previa antes de enviar (el backend hace el cálculo real).
   recalcularDias(): void {
+    // El medio día solo existe para un día laborable suelto; si las fechas cambian y ya no aplica, se quita
+    if (!this.puedeMedioDia) this.medioDia = null;
+
     if (!this.fechaInicio || !this.fechaFin || this.fechaFin < this.fechaInicio) {
       this.diasCalculados = 0;
+      return;
+    }
+    if (this.medioDia) {
+      this.diasCalculados = 0.5;
       return;
     }
     let total = 0;
@@ -118,6 +127,18 @@ export class VacacionFormComponent implements OnInit {
       cursor.setDate(cursor.getDate() + 1);
     }
     this.diasCalculados = total;
+  }
+
+  /** El medio día solo se puede pedir para UN día: inicio = fin, y que sea laborable (no fin de semana ni feriado). */
+  get puedeMedioDia(): boolean {
+    return !!this.fechaInicio && this.fechaInicio === this.fechaFin
+      && !esFinDeSemana(this.fechaInicio) && !this.feriadosPorFecha.has(this.fechaInicio);
+  }
+
+  /** AM y PM son excluyentes: al marcar uno se desmarca el otro; al desmarcarlo vuelve a día completo (1 día). */
+  alternarMedioDia(valor: MedioDia): void {
+    this.medioDia = this.medioDia === valor ? null : valor;
+    this.recalcularDias();
   }
 
   get excedeSaldo(): boolean {
@@ -180,7 +201,7 @@ export class VacacionFormComponent implements OnInit {
 
     this.guardando = true;
     const payload = {
-      fechaInicio: this.fechaInicio, fechaFin: this.fechaFin, motivo: this.motivo.trim() || undefined,
+      fechaInicio: this.fechaInicio, fechaFin: this.fechaFin, medioDia: this.medioDia ?? undefined, motivo: this.motivo.trim() || undefined,
       copiarA: !this.esEdicion && this.copiarA.length > 0 ? this.copiarA : undefined
     };
 
