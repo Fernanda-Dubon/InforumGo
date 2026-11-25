@@ -7,14 +7,13 @@ import { FeriadosService } from '../../../../core/feriados.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
 import { MedioDia, SaldoVacaciones } from '../../../../core/models/vacaciones.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
-import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
 import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA , errorFeriado, mapaFeriados, FeriadosPorFecha } from '../../../../core/dia-laboral';
 import { DIAS_ANTELACION_VACACIONES, errorAntelacionVacaciones, fechaCorta, fechaMinimaInicioVacaciones } from '../../../../core/antelacion-vacaciones';
 
 @Component({
   selector: 'app-vacacion-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, CopiarAComponent],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './vacaciones-form.component.html',
   styleUrl: './vacaciones-form.component.scss'
 })
@@ -26,7 +25,6 @@ export class VacacionFormComponent implements OnInit {
   fechaFin = '';
   medioDia: MedioDia | null = null; // solo si es UN día: 'AM' (mañana) o 'PM' (tarde), cuenta 0.5 día
   motivo = '';
-  copiarA: number[] = [];   // personas a copiar en el correo (solo al crear)
 
   hoy = new Date().toISOString().substring(0, 10);
   // Antelación mínima: la fecha de inicio debe ser 2 días después de hoy o más
@@ -201,8 +199,7 @@ export class VacacionFormComponent implements OnInit {
 
     this.guardando = true;
     const payload = {
-      fechaInicio: this.fechaInicio, fechaFin: this.fechaFin, medioDia: this.medioDia ?? undefined, motivo: this.motivo.trim() || undefined,
-      copiarA: !this.esEdicion && this.copiarA.length > 0 ? this.copiarA : undefined
+      fechaInicio: this.fechaInicio, fechaFin: this.fechaFin, medioDia: this.medioDia ?? undefined, motivo: this.motivo.trim() || undefined
     };
 
     const peticion = this.esEdicion && this.solicitudId

@@ -1,5 +1,3 @@
-import { CopiadoSolicitud } from '../copias.service';
-
 /** Medio día de vacaciones: mañana (AM) o tarde (PM). */
 export type MedioDia = 'AM' | 'PM';
 
@@ -37,7 +35,6 @@ export interface SolicitudVacacion {
   asignado_por_usuario_id?: number | null;
   asignado_por_nombre?: string | null;
   asignado_en?: string | null;
-  copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
 }
 
 /** Empleado al que quien tiene el permiso "asignar vacaciones" le puede asignar vacaciones, con sus días disponibles. */

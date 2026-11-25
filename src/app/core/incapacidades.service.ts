@@ -36,8 +36,6 @@ export class IncapacidadesService {
     if (payload.evidencia) {
       formData.append('evidencia', payload.evidencia);
     }
-    // En multipart la lista viaja como texto JSON ("[3,5]"); el backend la valida.
-    if (payload.copiarA && payload.copiarA.length > 0) formData.append('copiarA', JSON.stringify(payload.copiarA));
     return formData;
   }
 

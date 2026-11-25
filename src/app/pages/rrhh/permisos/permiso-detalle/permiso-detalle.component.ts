@@ -4,14 +4,13 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SolicitudesPermisoService } from '../../../../core/solicitudes-permiso.service';
 import { SolicitudPermiso } from '../../../../core/models/solicitud-permiso.model';
-import { CopiadosInfoComponent } from '../../../../shared/copiados-info/copiados-info.component';
 import { AccionesRevisionComponent } from '../../../../shared/acciones-revision/acciones-revision.component';
 import { AccionesReversionComponent } from '../../../../shared/acciones-reversion/acciones-reversion.component';
 
 @Component({
   selector: 'app-permiso-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, AccionesReversionComponent, CopiadosInfoComponent],
+  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, AccionesReversionComponent],
   templateUrl: './permiso-detalle.component.html',
   styleUrl: './permiso-detalle.component.scss'
 })

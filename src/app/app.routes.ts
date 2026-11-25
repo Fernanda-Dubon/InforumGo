@@ -34,6 +34,7 @@ import { PerfilComponent } from './pages/perfil/perfil.component';
 import { VacacionFormComponent } from './pages/rrhh/vacaciones/vacaciones-form/vacaciones-form.component';
 import { VacacionDetalleComponent } from './pages/rrhh/vacaciones/vacaciones-detalle/vacaciones-detalle.component';
 import { FeriadosComponent } from './pages/configuracion/feriados/feriados.component';
+import { DestinatariosSolicitudesComponent } from './pages/configuracion/destinatarios-solicitudes/destinatarios-solicitudes.component';
 import { AnuncioFormComponent } from './pages/novedades/anuncios/anuncio-form/anuncio-form.component';
 import { AnuncioDetalleComponent } from './pages/novedades/anuncios/anuncio-detalle/anuncio-detalle.component';
 import { ClienteFormComponent } from './pages/comercial/clientes/cliente-form/cliente-form.component';
@@ -94,6 +95,8 @@ export const routes: Routes = [
       { path: 'novedades/calendario-ausencias', component: CalendarioAusenciasComponent, canActivate: [permisoGuard], data: { permiso: 'calendario.ver' } },
 
       { path: 'configuracion/usuarios', component: UsuariosComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.ver' } },
+      // Quiénes reciben siempre los correos de solicitudes (además del jefe). Solo quien tenga el permiso.
+      { path: 'configuracion/destinatarios-solicitudes', component: DestinatariosSolicitudesComponent, canActivate: [permisoGuard], data: { permiso: 'destinatarios_solicitudes.editar' } },
       { path: 'configuracion/usuarios/nuevo', component: UsuarioFormComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.crear' } },
       { path: 'configuracion/usuarios/:id', component: UsuarioDetalleComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.ver' } },
       { path: 'configuracion/usuarios/:id/editar', component: UsuarioFormComponent, canActivate: [permisoGuard], data: { permiso: 'usuarios.editar' } },

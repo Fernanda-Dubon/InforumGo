@@ -1,0 +1,89 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Configuración</span>
+      <h1 class="page-title">Destinatarios de Solicitudes</h1>
+      <p class="page-subtitle">Personas que reciben siempre por correo las solicitudes de permisos, incapacidades y vacaciones.</p>
+    </div>
+  </div>
+
+  <div class="alert alert-info d-flex align-items-start gap-2 py-2 mb-3" role="note">
+    <i class="bi bi-info-circle mt-1" aria-hidden="true"></i>
+    <span>
+      Además de las personas de esta lista, <strong>el jefe de cada departamento siempre recibe</strong> los correos de las solicitudes de su equipo,
+      y cada empleado recibe el resultado de las suyas. Las personas se eligen por su cuenta de usuario: si cambian de nombre, de departamento o de rol, siguen recibiendo.
+    </span>
+  </div>
+
+  <div class="alert alert-warning" *ngIf="listaVacia" id="aviso-vacia" role="alert">
+    <strong>Nadie está recibiendo estos correos.</strong> Los correos de solicitudes solo llegan a los jefes de departamento. Agrega al menos a una persona.
+  </div>
+  <div class="alert alert-warning" *ngIf="!cargando && sinPoderRecibir.length > 0" id="aviso-sin-recibir" role="alert">
+    <strong>No pueden recibir correos:</strong>
+    <span *ngFor="let d of sinPoderRecibir; let ultimo = last"> {{ d.nombre }} ({{ !d.activo ? 'usuario inactivo' : 'sin correo' }}){{ ultimo ? '' : ',' }}</span>.
+    Quítalas de la lista o reactívalas.
+  </div>
+  <div class="alert alert-success" *ngIf="mensajeExito" role="status">{{ mensajeExito }}</div>
+  <div class="alert alert-warning" *ngIf="advertencia" role="alert">{{ advertencia }}</div>
+
+  <!-- Agregar -->
+  <div class="tz-card tz-card-body mb-4">
+    <span class="page-eyebrow d-block mb-3">Agregar una persona</span>
+    <form (ngSubmit)="agregar()" class="row g-3 align-items-end">
+      <div class="col-md-8">
+        <label class="form-label" for="destinatario-usuario">Usuario</label>
+        <select id="destinatario-usuario" class="form-select" [(ngModel)]="usuarioId" name="usuarioId" [disabled]="candidatos.length === 0">
+          <option [ngValue]="null" disabled>{{ candidatos.length === 0 ? 'No hay más usuarios para agregar' : 'Selecciona un usuario' }}</option>
+          <option *ngFor="let c of candidatos" [ngValue]="c.id">{{ c.nombre }} — {{ c.email }}{{ c.rol_nombre ? ' (' + c.rol_nombre + ')' : '' }}</option>
+        </select>
+        <small class="text-muted d-block mt-1">Solo aparecen usuarios activos con correo electrónico.</small>
+      </div>
+      <div class="col-md-4">
+        <button type="submit" class="btn-tz-primary w-100" [disabled]="guardando || candidatos.length === 0">
+          {{ guardando ? 'Agregando...' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+    <div class="alert alert-danger mt-3 mb-0" *ngIf="errorMensaje" role="alert">{{ errorMensaje }}</div>
+  </div>
+
+  <!-- Lista -->
+  <div class="tz-card tz-card-body">
+    <span class="page-eyebrow d-block mb-3">Reciben los correos ({{ quienesRecibenAhora.length }})</span>
+
+    <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+    <div class="alert alert-danger" *ngIf="errorCarga">{{ errorCarga }}</div>
+    <p class="text-muted mb-0" *ngIf="!cargando && !errorCarga && destinatarios.length === 0">Todavía no hay nadie en la lista.</p>
+
+    <table class="tz-table table w-100 mb-0" *ngIf="!cargando && destinatarios.length > 0">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of destinatarios" [class.fila-sin-recibir]="!d.activo || !d.email">
+          <td class="card-titulo">{{ d.nombre }}</td>
+          <td data-label="Correo">{{ d.email || '—' }}</td>
+          <td data-label="Rol">{{ d.rol_nombre || '—' }}</td>
+          <td data-label="Estado">
+            <span class="badge-tz" [ngClass]="d.activo && d.email ? 'success' : 'warning'">
+              {{ !d.activo ? 'Inactivo: no recibe' : (!d.email ? 'Sin correo: no recibe' : 'Recibe') }}
+            </span>
+          </td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <button type="button" class="icon-btn icon-btn-eliminar" title="Quitar de la lista" aria-label="Quitar de la lista" (click)="quitar(d)">
+                <i class="bi bi-person-dash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

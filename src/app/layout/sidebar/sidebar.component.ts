@@ -57,6 +57,7 @@ export class SidebarComponent implements OnInit {
         { label: 'Usuarios', path: '/configuracion/usuarios', icon: 'bi-person-gear', permiso: 'usuarios.ver' },
         { label: 'Roles Y Permisos', path: '/configuracion/roles-permisos', icon: 'bi-shield-lock', permiso: 'roles.ver' },
         { label: 'Feriados', path: '/configuracion/feriados', icon: 'bi-calendar-event' },
+        { label: 'Destinatarios de Solicitudes', path: '/configuracion/destinatarios-solicitudes', icon: 'bi-envelope-check', permiso: 'destinatarios_solicitudes.editar' },
       ]
     }
   ];

@@ -4,14 +4,13 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IncapacidadesService } from '../../../../core/incapacidades.service';
 import { Incapacidad } from '../../../../core/models/incapacidad.model';
-import { CopiadosInfoComponent } from '../../../../shared/copiados-info/copiados-info.component';
 import { AccionesRevisionComponent } from '../../../../shared/acciones-revision/acciones-revision.component';
 import { AccionesReversionComponent } from '../../../../shared/acciones-reversion/acciones-reversion.component';
 
 @Component({
   selector: 'app-incapacidad-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, AccionesReversionComponent, CopiadosInfoComponent],
+  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, AccionesReversionComponent],
   templateUrl: './incapacidad-detalle.component.html',
   styleUrl: './incapacidad-detalle.component.scss'
 })

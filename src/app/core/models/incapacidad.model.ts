@@ -1,5 +1,3 @@
-import { CopiadoSolicitud } from '../copias.service';
-
 //Define los tipos
 export type TipoIncapacidad = 'Enfermedad' | 'Accidente laboral' | 'Accidente externo' | 'Maternidad' | 'Otro';
 
@@ -28,7 +26,6 @@ export interface Incapacidad {
   cancelado_por_nombre?: string | null;
   cancelado_en?: string | null;
   motivo_cancelacion?: string | null;
-  copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
 }
 
 export interface IncapacidadPayload {
@@ -39,5 +36,4 @@ export interface IncapacidadPayload {
   fechaFin: string;
   diagnostico: string;
   evidencia: File | null;
-  copiarA?: number[]; // ids de usuario a copiar (solo al crear)
 }

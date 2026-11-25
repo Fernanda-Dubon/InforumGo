@@ -1,5 +1,3 @@
-import { CopiadoSolicitud } from '../copias.service';
-
 //Define la estructura del objeto 
 export interface PerfilEmpleado {
   id: number;
@@ -34,7 +32,6 @@ export interface SolicitudPermiso {
   cancelado_por_nombre?: string | null;
   cancelado_en?: string | null;
   motivo_cancelacion?: string | null;
-  copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
 }
 
 export interface SolicitudPermisoPayload {
@@ -45,5 +42,4 @@ export interface SolicitudPermisoPayload {
   motivo: string;
   motivoOtro?: string;
   comentario?: string;
-  copiarA?: number[]; // ids de usuario a copiar (solo al crear)
 }

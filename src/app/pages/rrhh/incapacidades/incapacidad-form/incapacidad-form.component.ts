@@ -6,7 +6,6 @@ import { IncapacidadesService } from '../../../../core/incapacidades.service';
 import { PerfilEmpleado } from '../../../../core/models/solicitud-permiso.model';
 import { TipoIncapacidad } from '../../../../core/models/incapacidad.model';
 import { AlertDialogService } from '../../../../core/alert-dialog.service';
-import { CopiarAComponent } from '../../../../shared/copiar-a/copiar-a.component';
 import { FeriadosService } from '../../../../core/feriados.service';
 import { esFinDeSemana, MENSAJE_FIN_DE_SEMANA , errorFeriado, mapaFeriados, FeriadosPorFecha } from '../../../../core/dia-laboral';
 
@@ -16,7 +15,7 @@ const TAMANO_MAX_BYTES = 5 * 1024 * 1024; // 5 MB, debe coincidir con el límite
 @Component({
   selector: 'app-incapacidad-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, CopiarAComponent],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './incapacidad-form.component.html',
   styleUrl: './incapacidad-form.component.scss'
 })
@@ -33,7 +32,6 @@ export class IncapacidadFormComponent implements OnInit {
   diagnostico = '';
 
   archivoSeleccionado: File | null = null;
-  copiarA: number[] = [];   // personas a copiar en el correo (solo al crear)
   archivoNombreActual = ''; // solo informativo en edición, cuando aún no se elige uno nuevo
 
   // Fecha mínima seleccionable en los inputs type="date" (hoy, formato YYYY-MM-DD)
@@ -162,8 +160,7 @@ export class IncapacidadFormComponent implements OnInit {
       fechaInicio: this.fechaInicio,
       fechaFin: this.fechaFin,
       diagnostico: this.diagnostico.trim(),
-      evidencia: this.archivoSeleccionado,
-      copiarA: !this.esEdicion && this.copiarA.length > 0 ? this.copiarA : undefined
+      evidencia: this.archivoSeleccionado
     };
 
     const peticion = this.esEdicion && this.incapacidadId

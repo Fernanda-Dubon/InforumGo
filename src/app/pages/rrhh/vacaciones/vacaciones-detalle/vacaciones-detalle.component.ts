@@ -3,14 +3,13 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { VacacionesService } from '../../../../core/vacaciones.service';
 import { SolicitudVacacion } from '../../../../core/models/vacaciones.model';
-import { CopiadosInfoComponent } from '../../../../shared/copiados-info/copiados-info.component';
 import { AccionesRevisionComponent } from '../../../../shared/acciones-revision/acciones-revision.component';
 import { AccionesCancelacionComponent } from '../../../../shared/acciones-cancelacion/acciones-cancelacion.component';
 
 @Component({
   selector: 'app-vacacion-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink, AccionesRevisionComponent, AccionesCancelacionComponent, CopiadosInfoComponent],
+  imports: [CommonModule, RouterLink, AccionesRevisionComponent, AccionesCancelacionComponent],
   templateUrl: './vacaciones-detalle.component.html',
   styleUrl: './vacaciones-detalle.component.scss'
 })
