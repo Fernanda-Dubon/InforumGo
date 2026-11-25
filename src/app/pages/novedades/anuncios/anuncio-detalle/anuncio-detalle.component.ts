@@ -47,6 +47,11 @@ export class AnuncioDetalleComponent implements OnInit {
   private get inicioEvento(): Date | null { return this.anuncio?.evento_inicio ? new Date(this.anuncio.evento_inicio) : null; }
   private get finEvento(): Date | null { return this.anuncio?.evento_fin ? new Date(this.anuncio.evento_fin) : null; }
 
+  /** La persona que creó el anuncio: también tiene su invitación para agregarlo a su calendario. */
+  get esCreador(): boolean {
+    return !!this.anuncio && this.anuncio.creado_por_usuario_id === this.auth.getUsuario()?.id;
+  }
+
   get eventoTerminado(): boolean {
     const fin = this.finEvento;
     return !!fin && fin <= new Date();

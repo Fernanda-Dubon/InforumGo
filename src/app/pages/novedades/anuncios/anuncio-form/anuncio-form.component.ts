@@ -303,7 +303,10 @@ export class AnuncioFormComponent implements OnInit {
     peticion.subscribe({
       next: async (res) => {
         await this.avisarEmpleadosSinUsuario(res.mensaje, res.sinUsuario || []);
-        this.router.navigate(['/novedades/anuncios']);
+        // Si es un evento nuevo, quien lo creó va directo al anuncio, donde está su enlace para agregarlo a su calendario
+        const id = (res as { id?: number }).id;
+        if (this.esEvento && !this.esEdicion && id) this.router.navigate(['/novedades/anuncios', id]);
+        else this.router.navigate(['/novedades/anuncios']);
       },
       error: (err) => {
         this.guardando = false;

@@ -56,6 +56,18 @@ describe('AnuncioFormComponent (eventos)', () => {
     expect(el.textContent).toContain('no se envía en el correo ni en el enlace de Google Calendar');
   });
 
+  it('al crear un EVENTO, quien lo creó va directo al anuncio (donde está su enlace del calendario); un anuncio normal vuelve a la lista', async () => {
+    const { comp } = await montar();
+    llenarBasico(comp);
+    comp.esEvento = true; comp.eventoInicio = local(3); comp.eventoFin = local(3, 2);
+    comp.guardar(); await Promise.resolve(); await Promise.resolve();
+    expect(navegar).toHaveBeenCalledWith(['/novedades/anuncios', 1]);
+    navegar.calls.reset();
+    comp.esEvento = false;
+    comp.guardar(); await Promise.resolve(); await Promise.resolve();
+    expect(navegar).toHaveBeenCalledWith(['/novedades/anuncios']);
+  });
+
   it('un anuncio normal se guarda como siempre, sin datos de evento', async () => {
     const { comp } = await montar();
     llenarBasico(comp);

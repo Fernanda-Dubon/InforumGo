@@ -87,6 +87,16 @@ describe('AnuncioDetalleComponent (eventos)', () => {
     expect((virtual.querySelector('a') as HTMLAnchorElement).rel).toContain('noopener');
   });
 
+  it('invitación: el bloque del calendario lo dice; y quien CREÓ el evento ve además su nota "agrégalo también a tu calendario"', async () => {
+    const invitado = await crear(anuncioBase(), { usuarioId: 1 });
+    expect(texto(invitado.el)).toContain('Tienes una invitación para agregar este evento a tu Google Calendar');
+    expect(invitado.el.querySelector('#nota-creador')).toBeNull();
+    TestBed.resetTestingModule();
+    const creador = await crear(anuncioBase(), { usuarioId: 50 });
+    expect(creador.el.querySelector('.evento-enlace-calendario a')!.getAttribute('href')).toBe(EVENTO_CALENDAR);   // el creador también tiene su enlace
+    expect(creador.el.querySelector('#nota-creador')!.textContent).toContain('Tú creaste este evento');
+  });
+
   it('sin enlace virtual solo aparece el bloque de Google Calendar', async () => {
     const { el } = await crear(anuncioBase({ evento_enlace_virtual: null }));
     expect(el.querySelector('.evento-enlace-virtual')).toBeNull();

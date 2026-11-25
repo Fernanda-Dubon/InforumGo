@@ -76,8 +76,9 @@
         </div>
 
         <div class="evento-enlace evento-enlace-calendario" *ngIf="anuncio.enlace_google_calendar">
-          <span class="evento-leyenda"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Agregar a tu calendario</span>
-          <p>Este botón no abre la reunión: solo guarda la fecha y hora del evento en tu Google Calendar.</p>
+          <span class="evento-leyenda"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Invitación · Agregar a tu calendario</span>
+          <p>Tienes una invitación para agregar este evento a tu Google Calendar. Este botón no abre la reunión: solo guarda la fecha y hora del evento.</p>
+          <p class="fw-semibold" id="nota-creador" *ngIf="esCreador">Tú creaste este evento: agrégalo también a tu calendario.</p>
           <a [href]="anuncio.enlace_google_calendar" target="_blank" rel="noopener noreferrer" class="btn-tz-ghost">
             <i class="bi bi-google" aria-hidden="true"></i> Agregar a Google Calendar
           </a>
