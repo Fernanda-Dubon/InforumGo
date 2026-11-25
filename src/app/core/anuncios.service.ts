@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http'; //Peticiones HTTP: Get, post, put, delete
 import { Observable } from 'rxjs';
-import { Anuncio, AnuncioArchivo } from './models/anuncio.model';
+import { Anuncio, AnuncioArchivo, RespuestaAsistencia, RespuestasAsistencia } from './models/anuncio.model';
 import { environment } from '../../environments/environment';
 import { AlertDialogService } from './alert-dialog.service';
 import { prepararVentana, entregarArchivo, cancelarVentana } from './abrir-archivo';
@@ -13,6 +13,12 @@ export interface AnuncioPayload {
   fechaPublicacion: string; // ISO datetime; si es futura, queda programado
   archivosNuevos?: File[];          // hasta 5 archivos en total por anuncio
   archivosAEliminar?: number[];     // ids de adjuntos existentes que se quitan (solo al editar)
+  // Evento (opcional). Fechas como 'AAAA-MM-DDTHH:mm', hora de Honduras.
+  esEvento?: boolean;
+  eventoInicio?: string;
+  eventoFin?: string;
+  eventoLugar?: string;
+  eventoEnlaceVirtual?: string;
 }
 
 // Respuesta al crear/editar: incluye los empleados de los departamentos destino que no tienen usuario
@@ -49,7 +55,24 @@ export class AnunciosService {
     formData.append('fechaPublicacion', payload.fechaPublicacion);
     (payload.archivosNuevos || []).forEach(f => formData.append('archivos', f, f.name));
     (payload.archivosAEliminar || []).forEach(id => formData.append('eliminarArchivos', String(id)));
+    if (payload.esEvento) {
+      formData.append('esEvento', 'true');
+      formData.append('eventoInicio', payload.eventoInicio || '');
+      formData.append('eventoFin', payload.eventoFin || '');
+      formData.append('eventoLugar', payload.eventoLugar || '');
+      formData.append('eventoEnlaceVirtual', payload.eventoEnlaceVirtual || '');
+    }
     return formData;
+  }
+
+  // Confirmar o cambiar la asistencia a un evento (solo se hace desde la plataforma)
+  responderAsistencia(id: number, respuesta: RespuestaAsistencia): Observable<{ mi_asistencia: RespuestaAsistencia; mensaje: string }> {
+    return this.http.post<{ mi_asistencia: RespuestaAsistencia; mensaje: string }>(`${this.apiUrl}/${id}/asistencia`, { respuesta });
+  }
+
+  // Quién asistirá, quién no y quién no ha respondido (creador del anuncio o quien administra anuncios)
+  respuestas(id: number): Observable<RespuestasAsistencia> {
+    return this.http.get<RespuestasAsistencia>(`${this.apiUrl}/${id}/asistencias`);
   }
 
   crear(payload: AnuncioPayload): Observable<AnuncioGuardado & { id: number }> {

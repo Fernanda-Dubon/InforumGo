@@ -25,12 +25,18 @@
       <div class="anuncio-texto">
         <div class="anuncio-titulo-row">
           <h3 class="anuncio-titulo">{{ a.titulo }}</h3>
+          <span class="badge-tz info" *ngIf="a.es_evento">Evento</span>
           <span class="badge-tz warning" *ngIf="estaProgramado(a)">Programado</span>
           <span class="anuncio-adjunto-icono" *ngIf="a.total_archivos" [title]="a.total_archivos + ' archivo(s) adjunto(s)'">
             <i class="bi bi-paperclip" aria-hidden="true"></i> {{ a.total_archivos }}
           </span>
         </div>
         <p class="anuncio-seccion">{{ seccion(a) }}</p>
+        <p class="anuncio-evento" *ngIf="a.es_evento">
+          <i class="bi bi-calendar-event" aria-hidden="true"></i> {{ a.evento_inicio | date:'dd/MM/yyyy, h:mm a' }}
+          <span *ngIf="a.mi_asistencia"> · Tu respuesta: {{ a.mi_asistencia === 'Si' ? 'Asistiré' : 'No podré' }}</span>
+          <span *ngIf="!a.mi_asistencia && !estaProgramado(a)"> · Sin responder</span>
+        </p>
         <p class="anuncio-previa">{{ previa(a.contenido) }}</p>
       </div>
 

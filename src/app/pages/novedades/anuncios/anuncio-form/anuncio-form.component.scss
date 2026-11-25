@@ -77,3 +77,16 @@
   opacity: .5;
   cursor: default;
 }
+
+.evento-opcion {
+  padding: .85rem 1rem;
+  border: 1px solid var(--tz-gray-200, #e3e7ee);
+  border-radius: 10px;
+  background: var(--tz-gray-100, #f6f8fb);
+}
+
+.evento-campos {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--tz-gray-200, #e3e7ee);
+}

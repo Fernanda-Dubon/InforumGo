@@ -135,3 +135,88 @@
 
   &:hover span { text-decoration: underline; }
 }
+
+// ---------- Evento ----------
+.evento-bloque {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--tz-gray-200);
+  border-radius: 12px;
+  background: var(--tz-gray-100);
+}
+
+.evento-titulo {
+  font-size: .95rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--tz-blue-900);
+}
+
+.evento-datos {
+  margin: 0 0 4px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  font-size: .9rem;
+
+  dt { font-weight: 600; color: var(--tz-gray-600); }
+  dd { margin: 0; color: var(--tz-gray-800); }
+}
+
+.evento-enlaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+
+.evento-enlace {
+  background: var(--tz-surface);
+  border: 1px solid var(--tz-gray-200);
+  border-radius: 10px;
+  padding: 12px 14px;
+  border-top-width: 3px;
+
+  p { font-size: .8rem; color: var(--tz-gray-600); margin: 4px 0 10px; }
+  .btn-tz-primary, .btn-tz-ghost { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+}
+
+.evento-enlace-virtual { border-top-color: var(--tz-blue-600); }
+.evento-enlace-calendario { border-top-color: var(--tz-gray-400, #9aa5b5); }
+
+.evento-leyenda {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--tz-gray-600);
+}
+
+.evento-asistencia {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--tz-gray-200);
+
+  h4 { font-size: .88rem; font-weight: 700; margin: 0 0 8px; }
+}
+
+.asistencia-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.asistencia-nota { font-size: .78rem; color: var(--tz-gray-600); margin: 8px 0 0; }
+.asistencia-estado { font-size: .85rem; font-weight: 600; margin: 8px 0 0; }
+
+.asistencia-respuestas {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--tz-gray-200);
+
+  h4 { font-size: .88rem; font-weight: 700; margin: 0 0 8px; }
+  details { margin-top: 6px; font-size: .86rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  ul { margin: 6px 0 0; padding-left: 18px; color: var(--tz-gray-800); }
+}
+
+.asistencia-resumen { display: flex; gap: 8px; flex-wrap: wrap; }

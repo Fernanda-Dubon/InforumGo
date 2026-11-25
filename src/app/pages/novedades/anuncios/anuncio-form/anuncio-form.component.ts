@@ -2,7 +2,7 @@ import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
-import { AnunciosService, MAX_ARCHIVOS_ANUNCIO, MAX_TAMANO_ARCHIVO_MB, EXTENSIONES_ARCHIVO_ANUNCIO } from '../../../../core/anuncios.service';
+import { AnunciosService, AnuncioPayload, MAX_ARCHIVOS_ANUNCIO, MAX_TAMANO_ARCHIVO_MB, EXTENSIONES_ARCHIVO_ANUNCIO } from '../../../../core/anuncios.service';
 import { AnuncioArchivo } from '../../../../core/models/anuncio.model';
 import { CalendarioAusenciasService } from '../../../../core/calendario-ausencias.service';
 import { AuthService } from '../../../../core/auth.service';
@@ -25,6 +25,14 @@ export class AnuncioFormComponent implements OnInit {
   departamentoIds: number[] = [];
   listaAbierta = false; // lista desplegable de departamentos
   fechaPublicacion = ''; // datetime-local
+
+  // ---- Evento (opcional): fechas "AAAA-MM-DDTHH:mm", hora de Honduras ----
+  esEvento = false;
+  eventoInicio = '';
+  eventoFin = '';
+  eventoLugar = '';
+  eventoEnlaceVirtual = '';
+  private eventoInicioOriginal = ''; // al editar un evento ya guardado: si no cambia el inicio, no se exige que sea futuro
 
   departamentos: DepartamentoVisible[] = [];
   hoy = '';
@@ -84,6 +92,14 @@ export class AnuncioFormComponent implements OnInit {
           this.paraTodos = this.departamentoIds.length === 0;
           this.fechaPublicacion = this.aDatetimeLocal(a.fecha_publicacion);
           this.archivosExistentes = a.archivos || [];
+          this.esEvento = !!a.es_evento;
+          if (this.esEvento) {
+            this.eventoInicio = (a.evento_inicio || '').substring(0, 16);
+            this.eventoFin = (a.evento_fin || '').substring(0, 16);
+            this.eventoLugar = a.evento_lugar || '';
+            this.eventoEnlaceVirtual = a.evento_enlace_virtual || '';
+            this.eventoInicioOriginal = this.eventoInicio;
+          }
           if (new Date(a.fecha_publicacion) < new Date()) {
             this.hoy = this.fechaPublicacion;
           }
@@ -157,6 +173,41 @@ export class AnuncioFormComponent implements OnInit {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  // Fecha mínima para elegir en los campos del evento (si el evento ya empezó y no se cambia, se respeta su fecha)
+  get minEvento(): string {
+    return this.eventoInicioOriginal && this.eventoInicioOriginal < this.hoy ? this.eventoInicioOriginal : this.hoy;
+  }
+
+  // Al elegir el inicio, si el fin está vacío o quedó antes del inicio, se propone una hora después
+  cambiarInicioEvento(valor: string): void {
+    this.eventoInicio = valor;
+    if (valor && (!this.eventoFin || this.eventoFin <= valor)) {
+      const [f, h] = valor.split('T');
+      const [a, m, d] = f.split('-').map(Number);
+      const [hh, mm] = h.split(':').map(Number);
+      this.eventoFin = this.aDatetimeLocal(new Date(a, m - 1, d, hh + 1, mm).toISOString());
+    }
+  }
+
+  // Valida los datos del evento. Devuelve el mensaje de error o '' si todo está bien.
+  private validarEvento(): string {
+    if (!this.esEvento) return '';
+    if (!this.eventoInicio || !this.eventoFin) return 'Indica la fecha y hora de inicio y de fin del evento';
+    if (this.eventoFin <= this.eventoInicio) return 'La fecha y hora de fin del evento debe ser posterior a la de inicio';
+    const horarioNuevo = this.eventoInicio !== this.eventoInicioOriginal;
+    if (horarioNuevo && this.eventoInicio <= this.aDatetimeLocal(new Date().toISOString())) {
+      return 'El evento debe empezar en una fecha y hora futura';
+    }
+    if (horarioNuevo && this.eventoInicio < this.fechaPublicacion) {
+      return 'El evento no puede empezar antes de la fecha de publicación del anuncio';
+    }
+    if (this.eventoLugar.trim().length > 200) return 'El lugar no puede pasar de 200 caracteres';
+    const enlace = this.eventoEnlaceVirtual.trim();
+    if (enlace && !/^https?:\/\/[^\s<>"']+$/i.test(enlace)) return 'El enlace de la reunión virtual debe empezar con http:// o https://';
+    if (enlace.length > 500) return 'El enlace de la reunión no puede pasar de 500 caracteres';
+    return '';
+  }
+
   // Cuántos adjuntos tendrá el anuncio si se guarda ahora
   get totalArchivos(): number {
     return this.archivosExistentes.length - this.archivosAEliminar.length + this.archivosNuevos.length;
@@ -222,15 +273,27 @@ export class AnuncioFormComponent implements OnInit {
       this.errorMensaje = 'La fecha de publicación no puede ser anterior a hoy';
       return;
     }
+    const errorEvento = this.validarEvento();
+    if (errorEvento) {
+      this.errorMensaje = errorEvento;
+      return;
+    }
 
     this.guardando = true;
-    const payload = {
+    const payload: AnuncioPayload = {
       titulo: this.titulo.trim(),
       contenido: this.contenido.trim(),
       departamentoIds: this.paraTodos ? [] : this.departamentoIds,
       fechaPublicacion: new Date(this.fechaPublicacion).toISOString(),
       archivosNuevos: this.archivosNuevos,
-      archivosAEliminar: this.archivosAEliminar
+      archivosAEliminar: this.archivosAEliminar,
+      ...(this.esEvento ? {
+        esEvento: true,
+        eventoInicio: this.eventoInicio,
+        eventoFin: this.eventoFin,
+        eventoLugar: this.eventoLugar.trim(),
+        eventoEnlaceVirtual: this.eventoEnlaceVirtual.trim()
+      } : {})
     };
 
     const peticion = this.esEdicion && this.anuncioId

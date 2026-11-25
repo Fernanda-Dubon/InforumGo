@@ -46,6 +46,93 @@
       <p *ngFor="let parrafo of anuncio.contenido.split('\n')">{{ parrafo }}</p>
     </div>
 
+    <section class="evento-bloque" *ngIf="esEvento" aria-label="Datos del evento">
+      <h3 class="evento-titulo"><i class="bi bi-calendar-event" aria-hidden="true"></i> Evento</h3>
+
+      <dl class="evento-datos">
+        <dt>Cuándo</dt>
+        <dd>
+          <ng-container *ngIf="eventoMismoDia; else variosDias">
+            {{ anuncio.evento_inicio | date:'dd/MM/yyyy, h:mm a' }} a {{ anuncio.evento_fin | date:'h:mm a' }}
+          </ng-container>
+          <ng-template #variosDias>
+            {{ anuncio.evento_inicio | date:'dd/MM/yyyy, h:mm a' }} al {{ anuncio.evento_fin | date:'dd/MM/yyyy, h:mm a' }}
+          </ng-template>
+          <span class="text-muted"> (hora de Honduras)</span>
+        </dd>
+        <ng-container *ngIf="anuncio.evento_lugar">
+          <dt>Dónde</dt>
+          <dd>{{ anuncio.evento_lugar }}</dd>
+        </ng-container>
+      </dl>
+
+      <div class="evento-enlaces" *ngIf="!eventoTerminado && (anuncio.evento_enlace_virtual || anuncio.enlace_google_calendar)">
+        <div class="evento-enlace evento-enlace-virtual" *ngIf="anuncio.evento_enlace_virtual">
+          <span class="evento-leyenda"><i class="bi bi-camera-video" aria-hidden="true"></i> Reunión virtual</span>
+          <p>Este es el enlace para unirte a la reunión el día del evento. Solo se muestra aquí, en InforumGo.</p>
+          <a [href]="anuncio.evento_enlace_virtual" target="_blank" rel="noopener noreferrer" class="btn-tz-primary">
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Unirme a la reunión
+          </a>
+        </div>
+
+        <div class="evento-enlace evento-enlace-calendario" *ngIf="anuncio.enlace_google_calendar">
+          <span class="evento-leyenda"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Agregar a tu calendario</span>
+          <p>Este botón no abre la reunión: solo guarda la fecha y hora del evento en tu Google Calendar.</p>
+          <a [href]="anuncio.enlace_google_calendar" target="_blank" rel="noopener noreferrer" class="btn-tz-ghost">
+            <i class="bi bi-google" aria-hidden="true"></i> Agregar a Google Calendar
+          </a>
+        </div>
+      </div>
+
+      <div class="evento-asistencia">
+        <h4>¿Asistirás?</h4>
+
+        <ng-container *ngIf="puedeResponder">
+          <div class="asistencia-botones">
+            <button type="button" class="btn-tz-primary" [disabled]="guardandoRespuesta || anuncio.mi_asistencia === 'Si'"
+                    [attr.aria-pressed]="anuncio.mi_asistencia === 'Si'" (click)="responder('Si')">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i> Asistiré
+            </button>
+            <button type="button" class="btn-tz-ghost" [disabled]="guardandoRespuesta || anuncio.mi_asistencia === 'No'"
+                    [attr.aria-pressed]="anuncio.mi_asistencia === 'No'" (click)="responder('No')">
+              <i class="bi bi-x-circle" aria-hidden="true"></i> No podré
+            </button>
+          </div>
+          <p class="asistencia-estado" *ngIf="anuncio.mi_asistencia">Tu respuesta: {{ textoMiRespuesta }}. Puedes cambiarla hasta que termine el evento.</p>
+          <p class="asistencia-estado text-muted" *ngIf="!anuncio.mi_asistencia">Todavía no has respondido.</p>
+          <p class="asistencia-nota" *ngIf="mensajeAsistencia">{{ mensajeAsistencia }}</p>
+          <p class="asistencia-nota" *ngIf="!sinTiempoParaRecordatorio">Si confirmas que asistirás, recibirás un recordatorio por correo 24 horas antes del inicio.</p>
+          <p class="asistencia-nota" *ngIf="sinTiempoParaRecordatorio">El evento empieza en menos de 24 horas, por lo que ya no se enviará recordatorio por correo.</p>
+        </ng-container>
+
+        <p class="asistencia-estado text-muted" *ngIf="!puedeResponder && estaProgramado">Podrás confirmar tu asistencia cuando se publique el anuncio.</p>
+        <p class="asistencia-estado text-muted" *ngIf="!puedeResponder && !estaProgramado">
+          El evento ya terminó.<span *ngIf="anuncio.mi_asistencia"> Tu respuesta fue: {{ textoMiRespuesta }}.</span>
+        </p>
+      </div>
+
+      <div class="asistencia-respuestas" *ngIf="puedeVerRespuestas && respuestas">
+        <h4>Respuestas de asistencia</h4>
+        <div class="asistencia-resumen">
+          <span class="badge-tz success">Asistirán: {{ respuestas.resumen.asistiran }}</span>
+          <span class="badge-tz danger">No asistirán: {{ respuestas.resumen.no_asistiran }}</span>
+          <span class="badge-tz neutral">Sin responder: {{ respuestas.resumen.sin_responder }}</span>
+        </div>
+        <details *ngIf="respuestas.asistiran.length">
+          <summary>Asistirán ({{ respuestas.asistiran.length }})</summary>
+          <ul><li *ngFor="let p of respuestas.asistiran">{{ p.nombre }}</li></ul>
+        </details>
+        <details *ngIf="respuestas.no_asistiran.length">
+          <summary>No asistirán ({{ respuestas.no_asistiran.length }})</summary>
+          <ul><li *ngFor="let p of respuestas.no_asistiran">{{ p.nombre }}</li></ul>
+        </details>
+        <details *ngIf="respuestas.sin_responder.length">
+          <summary>Sin responder ({{ respuestas.sin_responder.length }})</summary>
+          <ul><li *ngFor="let p of respuestas.sin_responder">{{ p.nombre }}</li></ul>
+        </details>
+      </div>
+    </section>
+
     <div class="anuncio-adjuntos" *ngIf="anuncio.archivos && anuncio.archivos.length > 0">
       <h3 class="anuncio-adjuntos-titulo"><i class="bi bi-paperclip" aria-hidden="true"></i> Archivos adjuntos</h3>
       <ul class="anuncio-adjuntos-lista">
