@@ -72,6 +72,7 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
   badgeClass(estado: string): string {
     if (estado === 'Aprobado') return 'success';
     if (estado === 'Rechazado') return 'danger';
+    if (estado === 'Cancelada') return 'neutral';
     return 'warning';
   }
 

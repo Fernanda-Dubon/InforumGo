@@ -6,11 +6,12 @@ import { SolicitudesPermisoService } from '../../../../core/solicitudes-permiso.
 import { SolicitudPermiso } from '../../../../core/models/solicitud-permiso.model';
 import { CopiadosInfoComponent } from '../../../../shared/copiados-info/copiados-info.component';
 import { AccionesRevisionComponent } from '../../../../shared/acciones-revision/acciones-revision.component';
+import { AccionesReversionComponent } from '../../../../shared/acciones-reversion/acciones-reversion.component';
 
 @Component({
   selector: 'app-permiso-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, CopiadosInfoComponent],
+  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, AccionesReversionComponent, CopiadosInfoComponent],
   templateUrl: './permiso-detalle.component.html',
   styleUrl: './permiso-detalle.component.scss'
 })
@@ -37,9 +38,13 @@ export class PermisoDetalleComponent implements OnInit {
   revisar = (estado: 'Aprobado' | 'Rechazado', comentario?: string) =>
     this.solicitudesService.actualizarEstado(this.solicitud!.id, estado, comentario);
 
+  // Cancelar (revertir) un permiso ya aprobado, solo para dejar historial
+  cancelar = (motivo: string) => this.solicitudesService.cancelar(this.solicitud!.id, motivo);
+
   badgeClass(estado: string): string {
     if (estado === 'Aprobado') return 'success';
     if (estado === 'Rechazado') return 'danger';
+    if (estado === 'Cancelada') return 'neutral';
     return 'warning';
   }
 }

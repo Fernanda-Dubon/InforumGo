@@ -1,0 +1,40 @@
+.reversion-caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--tz-blue-100);
+  border: 1px solid var(--tz-gray-300);
+  border-radius: var(--tz-radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.reversion-texto { display: flex; align-items: center; gap: 12px; }
+
+.reversion-icono {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--tz-blue-700);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.reversion-titulo { font-size: 1rem; margin: 0; }
+.reversion-ayuda { font-size: .85rem; color: var(--tz-gray-700); margin: 2px 0 0; }
+
+.reversion-botones { display: flex; gap: 10px; flex-wrap: wrap; }
+.reversion-nota { flex-basis: 100%; }
+
+.btn-cancelar-rev {
+  background: var(--tz-danger);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--tz-radius-sm);
+  padding: .55rem 1.1rem;
+}
+.btn-cancelar-rev:hover { filter: brightness(.92); }

@@ -20,10 +20,14 @@ export interface Incapacidad {
   diagnostico: string;
   archivo_nombre: string;
   archivo_mime: string;
-  estado: 'Pendiente' | 'Aprobado' | 'Rechazado';
+  estado: 'Pendiente' | 'Aprobado' | 'Rechazado' | 'Cancelada';
   comentario_revision: string | null;
   revisado_por_nombre: string | null;
   creado_en: string;
+  /** Si se canceló (revirtió) una solicitud aprobada: quién, cuándo y por qué. No devuelve días; es solo historial. */
+  cancelado_por_nombre?: string | null;
+  cancelado_en?: string | null;
+  motivo_cancelacion?: string | null;
   copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
 }
 

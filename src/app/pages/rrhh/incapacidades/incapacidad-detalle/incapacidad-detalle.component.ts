@@ -6,11 +6,12 @@ import { IncapacidadesService } from '../../../../core/incapacidades.service';
 import { Incapacidad } from '../../../../core/models/incapacidad.model';
 import { CopiadosInfoComponent } from '../../../../shared/copiados-info/copiados-info.component';
 import { AccionesRevisionComponent } from '../../../../shared/acciones-revision/acciones-revision.component';
+import { AccionesReversionComponent } from '../../../../shared/acciones-reversion/acciones-reversion.component';
 
 @Component({
   selector: 'app-incapacidad-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, CopiadosInfoComponent],
+  imports: [CommonModule, RouterLink, ConOtroPipe, AccionesRevisionComponent, AccionesReversionComponent, CopiadosInfoComponent],
   templateUrl: './incapacidad-detalle.component.html',
   styleUrl: './incapacidad-detalle.component.scss'
 })
@@ -37,9 +38,13 @@ export class IncapacidadDetalleComponent implements OnInit {
   revisar = (estado: 'Aprobado' | 'Rechazado', comentario?: string) =>
     this.incapacidadesService.actualizarEstado(this.incapacidad!.id, estado, comentario);
 
+  // Cancelar (revertir) una incapacidad ya aprobada, solo para dejar historial
+  cancelar = (motivo: string) => this.incapacidadesService.cancelar(this.incapacidad!.id, motivo);
+
   badgeClass(estado: string): string {
     if (estado === 'Aprobado') return 'success';
     if (estado === 'Rechazado') return 'danger';
+    if (estado === 'Cancelada') return 'neutral';
     return 'warning';
   }
 

@@ -1,0 +1,56 @@
+<div class="alert alert-success" *ngIf="mensajeExito" role="status">{{ mensajeExito }}</div>
+
+<section class="reversion-caja" *ngIf="visible" aria-labelledby="reversion-titulo">
+  <div class="reversion-texto">
+    <span class="reversion-icono" aria-hidden="true"><i class="bi bi-arrow-counterclockwise"></i></span>
+    <div>
+      <h2 class="reversion-titulo" id="reversion-titulo">{{ femenino ? 'Incapacidad aprobada' : 'Permiso aprobado' }}</h2>
+      <p class="reversion-ayuda">
+        Si {{ femenino ? 'la incapacidad' : 'el permiso' }} ya no se {{ femenino ? 'usó' : 'tomó' }} o se registró con un error (por ejemplo, la fecha), puedes cancelarl{{ femenino ? 'a' : 'o' }}.
+        Queda en el historial como "Cancelada" y no devuelve días.
+      </p>
+    </div>
+  </div>
+
+  <div class="reversion-botones">
+    <button type="button" class="btn-cancelar-rev" (click)="abrir()">
+      <i class="bi bi-x-circle"></i> Cancelar {{ etiqueta }}
+    </button>
+  </div>
+</section>
+
+<!-- Ventana: motivo obligatorio -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrar()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="titulo-reversion">
+    <div class="modal-header-tz">
+      <h2 class="modal-title-tz" id="titulo-reversion">Cancelar {{ etiqueta }}</h2>
+      <button type="button" class="icon-btn" (click)="cerrar()" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="text-muted">
+      {{ femenino ? 'Incapacidad' : 'Permiso' }} de <strong>{{ nombre }}</strong>, {{ rango }}.
+      Quedará como <strong>Cancelada</strong> y el registro se conserva en el historial.
+    </p>
+
+    <form (ngSubmit)="confirmar()">
+      <div class="mb-3">
+        <label class="form-label" for="reversion-motivo">Motivo</label>
+        <textarea id="reversion-motivo" class="form-control" rows="3" [maxlength]="MAX_MOTIVO"
+                  [placeholder]="femenino ? 'Ej: La fecha se registró con un error' : 'Ej: Ya no necesitó el permiso'"
+                  [(ngModel)]="motivo" name="motivo" required></textarea>
+        <small class="text-muted d-block mt-1">Obligatorio. Queda guardado y se envía por correo al empleado, al jefe y a Recursos Humanos.</small>
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorModal" role="alert">{{ errorModal }}</div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-tz-primary" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Confirmar cancelación' }}
+        </button>
+        <button type="button" class="btn-tz-ghost" (click)="cerrar()">Volver</button>
+      </div>
+    </form>
+  </div>
+</div>

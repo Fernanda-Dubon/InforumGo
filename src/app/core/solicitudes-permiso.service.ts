@@ -30,6 +30,11 @@ export class SolicitudesPermisoService {
     return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/estado`, { estado, comentario });
   }
 
+  /** Cancela (revierte) un permiso ya aprobado, solo para dejar historial (no devuelve días). Con motivo obligatorio. */
+  cancelar(id: number, motivo: string): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/cancelar`, { motivo });
+  }
+
   eliminar(id: number): Observable<{ mensaje: string }> {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
   }

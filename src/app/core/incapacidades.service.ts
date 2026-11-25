@@ -53,6 +53,11 @@ export class IncapacidadesService {
     return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/estado`, { estado, comentario });
   }
 
+  /** Cancela (revierte) una incapacidad ya aprobada, solo para dejar historial. Con motivo obligatorio. */
+  cancelar(id: number, motivo: string): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/${id}/cancelar`, { motivo });
+  }
+
   listarPorEmpleado(empleadoId: number): Observable<Incapacidad[]> {
     return this.http.get<Incapacidad[]>(`${this.apiUrl}/empleado/${empleadoId}`);
   }

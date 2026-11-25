@@ -17,6 +17,14 @@
     [revisar]="revisar" (revisada)="cargar()">
   </app-acciones-revision>
 
+  <!-- Cancelar (revertir) una incapacidad ya aprobada: solo historial, no devuelve días -->
+  <app-acciones-reversion *ngIf="incapacidad"
+    modulo="incapacidades" etiqueta="incapacidad"
+    [estado]="incapacidad.estado" [creadoPorUsuarioId]="incapacidad.creado_por_usuario_id"
+    [nombre]="incapacidad.nombre_completo" [fechaInicio]="incapacidad.fecha_inicio" [fechaFin]="incapacidad.fecha_fin"
+    [cancelar]="cancelar" (cancelada)="cargar()">
+  </app-acciones-reversion>
+
   <div class="tz-card tz-card-body" *ngIf="!cargando && incapacidad">
     <div class="row g-4">
       <div class="col-md-4">
@@ -68,6 +76,14 @@
       <div class="col-12" *ngIf="incapacidad.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ incapacidad.comentario_revision }}</span>
+      </div>
+      <div class="col-12" *ngIf="incapacidad.estado === 'Cancelada'" id="info-cancelacion">
+        <div class="alert alert-secondary mb-0">
+          <strong>Cancelada</strong> por {{ incapacidad.cancelado_por_nombre || '—' }}
+          <ng-container *ngIf="incapacidad.cancelado_en">el {{ incapacidad.cancelado_en | date:'dd/MM/yyyy h:mm a' }}</ng-container>.
+          Se conserva en el historial; no devuelve días.
+          <span class="d-block mt-1" *ngIf="incapacidad.motivo_cancelacion"><strong>Motivo:</strong> {{ incapacidad.motivo_cancelacion }}</span>
+        </div>
       </div>
       <div class="col-12" *ngIf="incapacidad.copiados?.length">
         <app-copiados-info [copiados]="incapacidad.copiados"></app-copiados-info>

@@ -17,6 +17,14 @@
     [revisar]="revisar" (revisada)="cargar()">
   </app-acciones-revision>
 
+  <!-- Cancelar (revertir) un permiso ya aprobado: solo historial, no devuelve días -->
+  <app-acciones-reversion *ngIf="solicitud"
+    modulo="permisos" etiqueta="permiso"
+    [estado]="solicitud.estado" [creadoPorUsuarioId]="solicitud.creado_por_usuario_id"
+    [nombre]="solicitud.nombre_completo" [fechaInicio]="solicitud.fecha_inicio" [fechaFin]="solicitud.fecha_fin"
+    [cancelar]="cancelar" (cancelada)="cargar()">
+  </app-acciones-reversion>
+
   <div class="tz-card tz-card-body" *ngIf="!cargando && solicitud">
     <div class="row g-4">
       <div class="col-md-4">
@@ -54,6 +62,14 @@
       <div class="col-12" *ngIf="solicitud.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ solicitud.comentario_revision }}</span>
+      </div>
+      <div class="col-12" *ngIf="solicitud.estado === 'Cancelada'" id="info-cancelacion">
+        <div class="alert alert-secondary mb-0">
+          <strong>Cancelada</strong> por {{ solicitud.cancelado_por_nombre || '—' }}
+          <ng-container *ngIf="solicitud.cancelado_en">el {{ solicitud.cancelado_en | date:'dd/MM/yyyy h:mm a' }}</ng-container>.
+          Se conserva en el historial; no devuelve días.
+          <span class="d-block mt-1" *ngIf="solicitud.motivo_cancelacion"><strong>Motivo:</strong> {{ solicitud.motivo_cancelacion }}</span>
+        </div>
       </div>
       <div class="col-12" *ngIf="solicitud.copiados?.length">
         <app-copiados-info [copiados]="solicitud.copiados"></app-copiados-info>
