@@ -97,6 +97,8 @@
                 <i class="bi" [ngClass]="est.icono" aria-hidden="true"></i> {{ est.texto }}
               </span>
               <small class="text-muted d-block" *ngIf="e.diasAcumulados">Incluye {{ e.diasAcumulados }} del período anterior</small>
+              <small class="text-danger d-block" *ngIf="e.diasDisponibles < 0">Se descontará del siguiente período</small>
+              <small class="text-muted d-block" *ngIf="e.diasPendientesDelPeriodoAnterior">Se descontaron {{ e.diasPendientesDelPeriodoAnterior }} pendientes del período anterior</small>
             </td>
             <td data-label="Usados" class="text-center">{{ usados(e) }}</td>
             <td data-label="Por vencer" class="text-end">
@@ -117,6 +119,7 @@
 
       <small class="text-muted d-block mt-3">
         <strong>Usados:</strong> vacaciones tomadas más los días rebajados por Recursos Humanos.
+        <strong>En negativo:</strong> se le asignaron más vacaciones de las que tenía disponibles; esos días se descuentan al iniciar su siguiente período.
         <strong>Por vencer:</strong> días que se pierden en el próximo aniversario del empleado si no se toman antes. En planilla, las vacaciones se acumulan por 2 períodos consecutivos y se pierden las del período más antiguo; en servicio, cada aniversario reinicia el saldo, por eso solo se muestra cuando faltan {{ DIAS_AVISO_VENCIMIENTO }} días o menos.
       </small>
     </div>

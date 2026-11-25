@@ -86,7 +86,8 @@
         </div>
 
         <div class="alert alert-warning" *ngIf="excedeSaldo">
-          Solo tienes <strong>{{ saldo?.diasDisponibles }}</strong> días disponibles y estás solicitando <strong>{{ diasCalculados }}</strong>.
+          Solo tienes <strong>{{ diasParaMensaje }}</strong> días disponibles y estás solicitando <strong>{{ diasCalculados }}</strong>.
+          <span *ngIf="saldo && saldo.diasDisponibles < 0">Tu saldo está en {{ saldo.diasDisponibles }} porque se te asignaron más vacaciones de las disponibles; se descontarán de tu siguiente período.</span>
         </div>
         <div class="alert alert-danger" *ngIf="errorMensaje">{{ errorMensaje }}</div>
 
@@ -104,7 +105,8 @@
       <div class="tz-card tz-card-body">
         <span class="page-eyebrow d-block mb-3">Tu saldo actual</span>
         <span class="form-label d-block">Días disponibles</span>
-        <span class="saldo-numero">{{ saldo.diasDisponibles }}</span>
+        <span class="saldo-numero" [class.text-danger]="saldo.diasDisponibles < 0">{{ saldo.diasDisponibles }}</span>
+        <small class="text-danger d-block" *ngIf="saldo.diasDisponibles < 0">Se descontará del siguiente período.</small>
         <hr>
         <p class="text-muted mb-1">Correspondientes acumulados: <strong>{{ saldo.diasCorrespondientes }}</strong>
           <span *ngIf="saldo.diasAcumulados"> (incluye {{ saldo.diasAcumulados }} del período anterior)</span></p>

@@ -173,7 +173,9 @@
     <div *ngIf="!cargandoSaldoVacaciones && saldoVacaciones" class="row g-4 mb-4">
       <div class="col-md-3">
         <span class="form-label d-block">Días disponibles</span>
-        <span class="detalle-valor" style="font-size:1.4rem;">{{ saldoVacaciones.diasDisponibles }}</span>
+        <span class="detalle-valor" style="font-size:1.4rem;" [class.text-danger]="saldoVacaciones.diasDisponibles < 0">{{ saldoVacaciones.diasDisponibles }}</span>
+        <small class="text-danger d-block" *ngIf="saldoVacaciones.diasDisponibles < 0">En negativo: se descontará del siguiente período</small>
+        <small class="text-muted d-block" *ngIf="saldoVacaciones.diasPendientesDelPeriodoAnterior">Incluye el descuento de {{ saldoVacaciones.diasPendientesDelPeriodoAnterior }} día(s) pendientes del período anterior</small>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Correspondientes acumulados</span>
@@ -193,6 +195,8 @@
         <span class="detalle-valor">{{ saldoVacaciones.fechaProximoAniversario | date:'dd/MM/yyyy':'UTC' }} (+{{ saldoVacaciones.diasQueGanaraProximoAniversario }} días)</span>
       </div>
     </div>
+
+    <app-detalle-pendientes class="d-block mb-4" *ngIf="saldoVacaciones" [saldo]="saldoVacaciones"></app-detalle-pendientes>
 
     <span class="form-label d-block mb-2">Solicitudes de vacaciones</span>
     <div *ngIf="cargandoVacaciones" class="text-center text-muted py-3">Cargando...</div>

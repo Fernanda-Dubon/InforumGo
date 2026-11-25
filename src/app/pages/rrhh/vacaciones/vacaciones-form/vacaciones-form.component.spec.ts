@@ -116,6 +116,18 @@ describe('VacacionFormComponent: medio día', () => {
     expect(comp.excedeSaldo).toBeFalse();                                      // 0.5 <= 0.5
   });
 
+  it('con el saldo en negativo (le asignaron de más) el empleado no puede pedir días y el mensaje no dice "solo tienes -1"', async () => {
+    await crearComponente();
+    comp.saldo = { ...comp.saldo!, diasDisponibles: -1 };
+    const dia = miercolesFuturo(10);
+    comp.fechaInicio = dia; comp.fechaFin = dia; comp.recalcularDias();
+    expect(comp.excedeSaldo).toBeTrue();
+    expect(comp.diasParaMensaje).toBe(0);
+    comp.guardar();
+    expect(comp.errorMensaje).toBe('Solo tienes 0 días disponibles y estás solicitando 1');
+    expect(crear).not.toHaveBeenCalled();
+  });
+
   it('al editar una solicitud de medio día se carga la mitad elegida y se envía al guardar', async () => {
     const dia = miercolesFuturo(10);
     await crearComponente({ solicitud: {

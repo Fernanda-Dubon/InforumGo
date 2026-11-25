@@ -21,7 +21,9 @@
     <div class="row g-4">
       <div class="col-md-3">
         <span class="form-label d-block">Días disponibles ahora</span>
-        <span class="saldo-numero">{{ miSaldo.diasDisponibles }}</span>
+        <span class="saldo-numero" [class.text-danger]="miSaldo.diasDisponibles < 0">{{ miSaldo.diasDisponibles }}</span>
+        <small class="text-danger d-block" *ngIf="miSaldo.diasDisponibles < 0">Se te asignaron más vacaciones de las disponibles: se descontarán al iniciar tu siguiente período.</small>
+        <small class="text-muted d-block" *ngIf="miSaldo.diasPendientesDelPeriodoAnterior">Incluye el descuento de {{ miSaldo.diasPendientesDelPeriodoAnterior }} día(s) pendientes del período anterior.</small>
       </div>
       <div class="col-md-3">
         <span class="form-label d-block">Correspondientes acumulados</span>
@@ -39,6 +41,9 @@
       <div class="col-md-3">
         <span class="form-label d-block">Aniversarios cumplidos</span>
         <span class="detalle-valor">{{ miSaldo.aniversariosCumplidos }}</span>
+      </div>
+      <div class="col-12" *ngIf="miSaldo.detallePendientes && (miSaldo.detallePendientes.aplicado || miSaldo.detallePendientes.porDescontar)">
+        <app-detalle-pendientes [saldo]="miSaldo"></app-detalle-pendientes>
       </div>
       <div class="col-12">
         <hr>

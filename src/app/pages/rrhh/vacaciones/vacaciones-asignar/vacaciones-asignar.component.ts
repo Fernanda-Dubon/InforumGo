@@ -13,6 +13,8 @@ import { contarDiasLaborables, errorFeriado, esFinDeSemana, FeriadosPorFecha, ma
  * Asignar vacaciones a un empleado: quien tiene el permiso "vacaciones.asignar" elige a alguien de su equipo (o a cualquiera,
  * si ve toda la empresa) y le asigna vacaciones. Se crean ya aprobadas, sin la antelación de 2 días (pero no en fechas pasadas),
  * y se rebajan de su saldo; queda registrado quién las asignó. El servidor repite todas las reglas.
+ * Se pueden asignar MÁS días de los que el empleado tiene disponibles: el saldo queda en negativo y esos días pendientes se
+ * descuentan al iniciar su siguiente período de vacaciones (por ejemplo, si le corresponden 15, le quedan 14).
  */
 @Component({
   selector: 'app-vacaciones-asignar',
@@ -95,14 +97,20 @@ export class VacacionesAsignarComponent implements OnInit {
     return contarDiasLaborables(this.fechaInicio, this.fechaFin, this.feriados);
   }
 
-  /** Los días que se asignan no pueden superar el saldo del empleado. */
+  /** Se asignan más días de los que el empleado tiene disponibles (se permite: el saldo queda en negativo). */
   get excedeSaldo(): boolean {
     return !!this.empleado && this.diasCalculados > this.empleado.diasDisponibles;
   }
 
-  /** Cómo quedaría el saldo del empleado después de asignar. */
+  /** Cómo quedaría el saldo del empleado después de asignar (puede ser negativo). */
   get saldoDespues(): number | null {
-    return this.empleado && this.diasCalculados > 0 && !this.excedeSaldo ? this.empleado.diasDisponibles - this.diasCalculados : null;
+    return this.empleado && this.diasCalculados > 0 ? this.empleado.diasDisponibles - this.diasCalculados : null;
+  }
+
+  /** Días que quedarían pendientes (en negativo) y se descontarán al iniciar su siguiente período. */
+  get diasPendientes(): number {
+    const despues = this.saldoDespues;
+    return despues !== null && despues < 0 ? -despues : 0;
   }
 
   // ---- Guardar ----
@@ -117,14 +125,13 @@ export class VacacionesAsignarComponent implements OnInit {
     const feriado = errorFeriado(this.fechaInicio, this.fechaFin, this.feriados);
     if (feriado) { this.errorMensaje = feriado; return; }
     if (this.diasCalculados <= 0) { this.errorMensaje = 'No hay días laborables en ese rango'; return; }
-    if (this.excedeSaldo) {
-      this.errorMensaje = `${emp.nombre_completo} solo tiene ${emp.diasDisponibles} días disponibles y se le están asignando ${this.diasCalculados}`;
-      return;
-    }
 
+    const pendientes = this.diasPendientes;
     const confirmado = await this.confirmDialog.confirmar({
       titulo: 'Asignar vacaciones',
-      mensaje: `Se asignarán ${this.diasCalculados} día(s) de vacaciones a ${emp.nombre_completo}. Quedarán aprobadas y se rebajarán de su saldo (le quedarán ${emp.diasDisponibles - this.diasCalculados}). ¿Continuar?`,
+      mensaje: `Se asignarán ${this.diasCalculados} día(s) de vacaciones a ${emp.nombre_completo}. Quedarán aprobadas y se rebajarán de su saldo (le quedarán ${emp.diasDisponibles - this.diasCalculados}).`
+        + (pendientes > 0 ? ` Como tiene ${emp.diasDisponibles} día(s) disponibles, su saldo quedará en negativo y esos ${pendientes} día(s) se descontarán al iniciar su siguiente período de vacaciones.` : '')
+        + ' ¿Continuar?',
       textoConfirmar: 'Asignar',
       variante: 'peligro'
     });

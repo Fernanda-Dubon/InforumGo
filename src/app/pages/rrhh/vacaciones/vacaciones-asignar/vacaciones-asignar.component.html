@@ -55,7 +55,7 @@
           </div>
           <div class="col-md-4">
             <label class="form-label" for="asignar-dias">Días laborables</label>
-            <input id="asignar-dias" type="text" class="form-control" [value]="diasCalculados" disabled [class.is-invalid]="excedeSaldo">
+            <input id="asignar-dias" type="text" class="form-control" [value]="diasCalculados" disabled>
             <small class="text-muted">No cuenta sábados, domingos y feriados.</small>
           </div>
         </div>
@@ -78,12 +78,14 @@
         </div>
 
         <div class="alert alert-warning" *ngIf="excedeSaldo" id="aviso-saldo">
-          {{ empleado?.nombre_completo }} solo tiene <strong>{{ empleado?.diasDisponibles }}</strong> días disponibles y se le están asignando <strong>{{ diasCalculados }}</strong>.
+          <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+          {{ empleado?.nombre_completo }} tiene <strong>{{ empleado?.diasDisponibles }}</strong> días disponibles y se le están asignando <strong>{{ diasCalculados }}</strong>.
+          Se puede asignar, pero su saldo quedará en <strong>{{ saldoDespues }}</strong>: esos <strong>{{ diasPendientes }}</strong> día(s) pendientes se descontarán al iniciar su siguiente período de vacaciones.
         </div>
         <div class="alert alert-danger" *ngIf="errorMensaje" role="alert">{{ errorMensaje }}</div>
 
         <div class="d-flex gap-2">
-          <button type="submit" class="btn-tz-primary" [disabled]="guardando || excedeSaldo || empleados.length === 0">
+          <button type="submit" class="btn-tz-primary" [disabled]="guardando || empleados.length === 0">
             {{ guardando ? 'Asignando...' : 'Asignar vacaciones' }}
           </button>
           <a routerLink="/rrhh/vacaciones" class="btn-tz-ghost">Cancelar</a>
@@ -99,7 +101,8 @@
         <span class="saldo-numero">{{ empleado.diasDisponibles }}</span>
         <hr>
         <p class="text-muted mb-1">Se le asignarían: <strong>{{ diasCalculados }}</strong></p>
-        <p class="text-muted mb-0" *ngIf="saldoDespues !== null" id="saldo-despues">Le quedarían: <strong>{{ saldoDespues }}</strong></p>
+        <p class="text-muted mb-0" *ngIf="saldoDespues !== null" id="saldo-despues">Le quedarían: <strong [class.text-danger]="saldoDespues < 0">{{ saldoDespues }}</strong></p>
+        <small class="text-danger d-block mt-1" *ngIf="diasPendientes > 0" id="nota-pendientes">Se descontarán {{ diasPendientes }} día(s) de su siguiente período.</small>
       </div>
     </div>
   </div>

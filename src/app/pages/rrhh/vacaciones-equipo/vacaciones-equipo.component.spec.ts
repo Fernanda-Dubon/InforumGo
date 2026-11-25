@@ -273,4 +273,38 @@ describe('VacacionesEquipoComponent', () => {
     expect(alerta).not.toHaveBeenCalled();
     expect(comp.exportando).toBeFalse();
   });
+
+  // ---------- Saldo negativo (vacaciones asignadas de más) ----------
+
+  it('un saldo negativo se muestra con el número y la etiqueta "En negativo" (rojo) y avisa que se descontará del siguiente período', async () => {
+    await crear([
+      emp({ id: 1, nombre_completo: 'Ana', diasDisponibles: -1, diasEnNegativo: 1, diasCorrespondientes: 15, diasAcumulados: 0, tipo_empleado: 'servicio' }),
+      emp({ id: 2, nombre_completo: 'Beto', diasDisponibles: 14, diasPendientesDelPeriodoAnterior: 1, diasCorrespondientes: 15, diasAcumulados: 0, tipo_empleado: 'servicio' })
+    ]);
+    expect(comp.estado(emp({ diasDisponibles: -1 }))).toEqual({ texto: 'En negativo', clase: 'danger', icono: 'bi-dash-circle-fill' });
+    const filas: HTMLTableRowElement[] = Array.from(fixture.nativeElement.querySelectorAll('tbody tr'));
+    expect(filas[0].querySelector('.disponibles')!.textContent!.trim()).toBe('-1');
+    expect(filas[0].querySelector('.disponibles.disponibles-danger')).not.toBeNull();
+    expect(filas[0].querySelector('.aviso-dias.danger')!.textContent).toContain('En negativo');
+    expect(filas[0].textContent).toContain('Se descontará del siguiente período');
+    expect(filas[1].textContent).toContain('Se descontaron 1 pendientes del período anterior');
+    expect(filas[1].textContent).not.toContain('En negativo');
+  });
+
+  it('el resumen "Sin días disponibles" incluye a quienes están en negativo; ordenar por disponibles los deja al final', async () => {
+    await crear([
+      emp({ id: 1, nombre_completo: 'Ana', diasDisponibles: -2 }),
+      emp({ id: 2, nombre_completo: 'Beto', diasDisponibles: 0 }),
+      emp({ id: 3, nombre_completo: 'Carla', diasDisponibles: 12 })
+    ]);
+    expect(comp.resumen.sinDias).toBe(2);
+    comp.orden = 'disponibles';
+    expect(comp.visibles.map(e => e.nombre_completo)).toEqual(['Carla', 'Beto', 'Ana']);
+  });
+
+  it('al exportar, el negativo sale con su signo', async () => {
+    await crear([emp({ id: 1, nombre_completo: 'Ana', diasDisponibles: -1, diasTomados: 16, diasCorrespondientes: 15, diasAcumulados: 0, tipo_empleado: 'servicio' })]);
+    expect(comp.filasParaExportar()[0][5]).toBe(-1);
+    expect(comp.textoParaCopiar().split('\n')[1].split('\t')[5]).toBe('-1');
+  });
 });

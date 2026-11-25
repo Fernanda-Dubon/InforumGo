@@ -79,7 +79,7 @@ describe('VacacionesAsignarComponent', () => {
     expect(asignar).not.toHaveBeenCalled();
   });
 
-  it('calcula los días laborables y cómo quedaría el saldo; bloquea si excede el saldo', async () => {
+  it('calcula los días laborables y cómo quedaría el saldo; si excede el saldo AVISA pero deja asignar (queda en negativo)', async () => {
     const { comp, fixture, el } = await crear();
     const m = miercoles(10);
     comp.empleadoId = 2; comp.fechaInicio = m; comp.fechaFin = sumar(m, 6);            // mié a mar: 5 laborables
@@ -87,10 +87,42 @@ describe('VacacionesAsignarComponent', () => {
     expect(comp.diasCalculados).toBe(5);
     expect(comp.excedeSaldo).toBeFalse();
     expect(comp.saldoDespues).toBe(0);                                                  // Carla tiene 5
+    expect(comp.diasPendientes).toBe(0);
+    expect(el.querySelector('#aviso-saldo')).toBeNull();
     comp.fechaFin = sumar(m, 13); comp.cuandoCambianLasFechas(); fixture.detectChanges();   // 10 laborables
     expect(comp.excedeSaldo).toBeTrue();
-    expect(el.querySelector('#aviso-saldo')!.textContent).toContain('solo tiene 5 días disponibles y se le están asignando 10');
-    expect((el.querySelector('button[type=submit]') as HTMLButtonElement).disabled).toBeTrue();
+    expect(comp.saldoDespues).toBe(-5);
+    expect(comp.diasPendientes).toBe(5);
+    const aviso = el.querySelector('#aviso-saldo')!.textContent!.replace(/\s+/g, ' ');
+    expect(aviso).toContain('tiene 5 días disponibles y se le están asignando 10');
+    expect(aviso).toContain('su saldo quedará en -5');
+    expect(aviso).toContain('se descontarán al iniciar su siguiente período');
+    expect((el.querySelector('button[type=submit]') as HTMLButtonElement).disabled).toBeFalse();    // ya no se bloquea
+    expect(el.querySelector('#saldo-despues')!.textContent).toContain('-5');
+  });
+
+  it('asignar de más: la confirmación advierte que el saldo queda en negativo y se descuenta del siguiente período, y se envía', async () => {
+    const { comp } = await crear();
+    const m = miercoles(10);
+    comp.empleadoId = 2; comp.fechaInicio = m; comp.fechaFin = sumar(m, 7);            // mié a mié siguiente: 6 laborables; Carla tiene 5
+    comp.cuandoCambianLasFechas();
+    expect(comp.diasCalculados).toBe(6);
+    await comp.guardar();
+    expect(comp.errorMensaje).toBe('');
+    const mensaje = confirmar.calls.mostRecent().args[0].mensaje;
+    expect(mensaje).toContain('le quedarán -1');
+    expect(mensaje).toContain('su saldo quedará en negativo y esos 1 día(s) se descontarán al iniciar su siguiente período de vacaciones');
+    expect(asignar).toHaveBeenCalledTimes(1);
+  });
+
+  it('si el empleado ya está en negativo, asignar más sigue permitido y avisa el nuevo saldo', async () => {
+    const { comp } = await crear({ empleados: [{ ...EMPLEADOS[0], diasDisponibles: -2 }] });
+    const m = miercoles(10);
+    comp.empleadoId = 1; comp.fechaInicio = m; comp.fechaFin = m; comp.cuandoCambianLasFechas();
+    expect(comp.saldoDespues).toBe(-3);
+    expect(comp.diasPendientes).toBe(3);
+    await comp.guardar();
+    expect(asignar).toHaveBeenCalledTimes(1);
   });
 
   it('medio día: aparece solo con un día laborable; AM y PM son excluyentes y cuentan 0.5', async () => {

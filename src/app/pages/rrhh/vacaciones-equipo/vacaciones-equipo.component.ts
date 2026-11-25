@@ -97,6 +97,7 @@ export class VacacionesEquipoComponent implements OnInit {
    * de un vistazo; ninguno si tiene días suficientes. El mismo color se usa en el número de días.
    */
   estado(e: EmpleadoEquipoVacaciones): { texto: string; clase: 'danger' | 'warning'; icono: string } | null {
+    if (e.diasDisponibles < 0) return { texto: 'En negativo', clase: 'danger', icono: 'bi-dash-circle-fill' };
     if (e.diasDisponibles === 0) return { texto: 'Sin días', clase: 'danger', icono: 'bi-x-circle-fill' };
     if (e.diasDisponibles <= DIAS_POCOS) return { texto: 'Pocos días', clase: 'warning', icono: 'bi-exclamation-triangle-fill' };
     return null;
@@ -133,7 +134,7 @@ export class VacacionesEquipoComponent implements OnInit {
     return {
       total: this.visibles.length,
       conPorVencerPronto: this.visibles.filter(e => this.venceProntoLaPerdida(e)).length,
-      sinDias: this.visibles.filter(e => e.diasDisponibles === 0).length
+      sinDias: this.visibles.filter(e => e.diasDisponibles <= 0).length
     };
   }
 

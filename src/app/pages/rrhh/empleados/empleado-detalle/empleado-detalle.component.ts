@@ -1,5 +1,6 @@
 import { ConOtroPipe } from '../../../../core/con-otro.pipe';
 import { Component, OnInit } from '@angular/core';
+import { DetallePendientesComponent } from '../../../../shared/detalle-pendientes/detalle-pendientes.component';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EmpleadosService } from '../../../../core/empleados.service';
@@ -19,7 +20,7 @@ import { DiaCompensatorio } from '../../../../core/models/dia-compensatorio.mode
 @Component({
   selector: 'app-empleado-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink, ConOtroPipe],
+  imports: [CommonModule, RouterLink, ConOtroPipe, DetallePendientesComponent],
   templateUrl: './empleado-detalle.component.html',
   styleUrl: './empleado-detalle.component.scss'
 })

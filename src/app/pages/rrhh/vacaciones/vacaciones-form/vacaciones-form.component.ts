@@ -143,6 +143,11 @@ export class VacacionFormComponent implements OnInit {
     return !!this.saldo && this.diasCalculados > this.saldo.diasDisponibles;
   }
 
+  /** Días disponibles para los mensajes: nunca se muestra "Solo tienes -1" (el saldo puede estar en negativo si se le asignaron de más). */
+  get diasParaMensaje(): number {
+    return Math.max(0, this.saldo?.diasDisponibles ?? 0);
+  }
+
     // Detecta si el cumpleaños del empleado cae dentro del rango de fechas
   // elegido, para mostrarle el aviso de que ese día no se descuenta aparte.
   get cumpleanosEnRango(): boolean {
@@ -193,7 +198,7 @@ export class VacacionFormComponent implements OnInit {
       }
     }
     if (this.excedeSaldo) {
-      this.errorMensaje = `Solo tienes ${this.saldo?.diasDisponibles} días disponibles y estás solicitando ${this.diasCalculados}`;
+      this.errorMensaje = `Solo tienes ${this.diasParaMensaje} días disponibles y estás solicitando ${this.diasCalculados}`;
       return;
     }
 

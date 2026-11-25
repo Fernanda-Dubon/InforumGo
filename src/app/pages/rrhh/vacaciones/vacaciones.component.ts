@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DetallePendientesComponent } from '../../../shared/detalle-pendientes/detalle-pendientes.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DataTablesModule } from 'angular-datatables';
@@ -14,7 +15,7 @@ import { AlertDialogService } from '../../../core/alert-dialog.service';
 @Component({
   selector: 'app-vacaciones',
   standalone: true,
-  imports: [CommonModule, FormsModule, DataTablesModule, RouterLink],
+  imports: [CommonModule, FormsModule, DataTablesModule, RouterLink, DetallePendientesComponent],
   templateUrl: './vacaciones.component.html',
   styleUrls: ['./vacaciones.component.scss']
 })

@@ -61,7 +61,7 @@
             <td data-label="Departamento">{{ e.departamento_nombre }}</td>
             <td data-label="Tipo">{{ e.tipo_empleado === 'servicio' ? 'Servicio' : 'Planilla' }}</td>
             <td data-label="Días disponibles" class="text-end">
-              <strong>{{ e.diasDisponibles }}</strong>
+              <strong [class.text-danger]="e.diasDisponibles < 0">{{ e.diasDisponibles }}</strong>
               <small class="text-muted d-block" *ngIf="!alcanza(e)">Saldo insuficiente</small>
             </td>
             <td data-label="Quedaría con" class="text-end">{{ quedaria(e) !== null ? quedaria(e) : '—' }}</td>

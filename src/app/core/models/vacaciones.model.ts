@@ -65,11 +65,48 @@ export interface EmpleadoEquipoVacaciones {
   diasAcumulados: number;
   diasTomados: number;
   diasRebajados: number;
+  /** Puede ser NEGATIVO: se le asignaron más vacaciones de las que tenía; esos días se descuentan del siguiente período. */
   diasDisponibles: number;
+  /** Días que debe (si el saldo está en negativo). */
+  diasEnNegativo?: number;
+  /** Días pendientes del período anterior que ya se descontaron de este período. */
+  diasPendientesDelPeriodoAnterior?: number;
   /** De los disponibles, los que se pierden en el próximo aniversario si no se toman. */
   diasPorVencer: number;
   /** Fecha del próximo aniversario (AAAA-MM-DD): cuándo se pierden los días por vencer. */
   fechaVencimiento: string;
+}
+
+/** Una vacación que un jefe asignó (de las que explican un saldo en negativo). Fechas 'AAAA-MM-DD'. */
+export interface AsignacionDetalle {
+  id: number;
+  fecha_inicio: string;
+  fecha_fin: string;
+  dias: number;
+  medio_dia: 'AM' | 'PM' | null;
+  motivo: string | null;
+  asignado_por: string | null;
+  asignado_en: string | null;
+}
+
+/** De dónde sale un descuento por días pendientes: el período, lo que tenía por derecho, lo que usó y las vacaciones asignadas. */
+export interface ExplicacionPendientes {
+  /** Días pendientes. */
+  dias: number;
+  periodo_desde: string;
+  /** Fin EXCLUSIVO (el día en que empezó el período siguiente); null = el período sigue abierto. */
+  periodo_hasta: string | null;
+  derecho: number;
+  usados: number;
+  pendientes_previos: number;
+  asignaciones: AsignacionDetalle[];
+}
+
+export interface DetallePendientes {
+  /** Lo que ya se descontó al iniciar el período actual. */
+  aplicado: ExplicacionPendientes | null;
+  /** Lo que se descontará al iniciar el siguiente período (hoy está en negativo). */
+  porDescontar: ExplicacionPendientes | null;
 }
 
 export interface SaldoVacaciones {
@@ -85,7 +122,14 @@ export interface SaldoVacaciones {
   diasTomados: number;
   /** Días que RRHH rebajó del saldo (cuenta de vacaciones) en el período vigente. */
   diasRebajados?: number;
+  /** Puede ser NEGATIVO: se le asignaron más vacaciones de las que tenía; esos días se descuentan del siguiente período. */
   diasDisponibles: number;
+  /** Días que debe (si el saldo está en negativo). */
+  diasEnNegativo?: number;
+  /** Días pendientes del período anterior que ya se descontaron de este período. */
+  diasPendientesDelPeriodoAnterior?: number;
+  /** Solo en "Mi saldo" y en la ficha del empleado: por qué hay días pendientes. */
+  detallePendientes?: DetallePendientes;
   fechaProximoAniversario: string;
   diasQueGanaraProximoAniversario: number;
   proyeccionDisponiblesProximoAniversario: number;
