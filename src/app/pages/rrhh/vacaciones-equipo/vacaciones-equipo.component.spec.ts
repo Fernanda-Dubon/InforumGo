@@ -3,6 +3,8 @@ import { of, throwError } from 'rxjs';
 import { VacacionesEquipoComponent } from './vacaciones-equipo.component';
 import { VacacionesService } from '../../../core/vacaciones.service';
 import { EmpleadoEquipoVacaciones } from '../../../core/models/vacaciones.model';
+import { AuthService } from '../../../core/auth.service';
+import { AlertDialogService } from '../../../core/alert-dialog.service';
 
 function emp(extra: Partial<EmpleadoEquipoVacaciones>): EmpleadoEquipoVacaciones {
   return {
@@ -15,11 +17,18 @@ function emp(extra: Partial<EmpleadoEquipoVacaciones>): EmpleadoEquipoVacaciones
 describe('VacacionesEquipoComponent', () => {
   let fixture: ComponentFixture<VacacionesEquipoComponent>;
   let comp: VacacionesEquipoComponent;
+  let alerta: jasmine.Spy;
+
+  beforeEach(() => { alerta = jasmine.createSpy('alerta').and.returnValue(Promise.resolve()); });
 
   async function crear(data: EmpleadoEquipoVacaciones[] | Error) {
     await TestBed.configureTestingModule({
       imports: [VacacionesEquipoComponent],
-      providers: [{ provide: VacacionesService, useValue: { equipo: () => (data instanceof Error ? throwError(() => ({ error: { mensaje: data.message } })) : of(data)) } }]
+      providers: [
+        { provide: VacacionesService, useValue: { equipo: () => (data instanceof Error ? throwError(() => ({ error: { mensaje: data.message } })) : of(data)) } },
+        { provide: AuthService, useValue: { getUsuario: () => ({ nombre: 'Delmi Guerra' }) } },
+        { provide: AlertDialogService, useValue: { alerta } }
+      ]
     }).compileComponents();
     fixture = TestBed.createComponent(VacacionesEquipoComponent);
     comp = fixture.componentInstance;
@@ -171,5 +180,97 @@ describe('VacacionesEquipoComponent', () => {
       emp({ id: 3, diasDisponibles: 20, diasPorVencer: 0 })
     ]);
     expect(comp.resumen).toEqual({ total: 3, conPorVencerPronto: 1, sinDias: 1 });
+  });
+
+  // ---------- Copiar y exportar ----------
+
+  const COLUMNAS = ['Código', 'Empleado', 'Departamento', 'Puesto', 'Tipo', 'Disponibles', 'Usados', 'Por vencer', 'Vence el'];
+
+  it('las filas para exportar traen los mismos datos de la pantalla (Por vencer solo cuando se muestra)', async () => {
+    await crear([
+      emp({ id: 1, nombre_completo: 'Beto', codigo: 'EMP-002', tipo_empleado: 'servicio', puesto_nombre: 'Analista', diasDisponibles: 14, diasTomados: 1, diasRebajados: 0, diasPorVencer: 14, fechaVencimiento: en(300) }),
+      emp({ id: 2, nombre_completo: 'Ana', codigo: 'EMP-001', tipo_empleado: 'planilla', diasDisponibles: 22, diasTomados: 3, diasRebajados: 2, diasPorVencer: 10, fechaVencimiento: '2099-03-05' })
+    ]);
+    expect(comp.filasParaExportar()).toEqual([
+      ['EMP-001', 'Ana', 'Consultoría', 'Consultora', 'Planilla', 22, 5, 10, '05/03/2099'],
+      ['EMP-002', 'Beto', 'Consultoría', 'Analista', 'Servicio', 14, 1, '—', '—']
+    ]);
+  });
+
+  it('exporta solo lo que se ve: respeta búsqueda, filtro de departamento y orden', async () => {
+    await crear([
+      emp({ id: 1, nombre_completo: 'Beto', departamento_id: 20, departamento_nombre: 'Comercial', diasDisponibles: 5 }),
+      emp({ id: 2, nombre_completo: 'Ana', departamento_id: 10, diasDisponibles: 22 }),
+      emp({ id: 3, nombre_completo: 'Carla', departamento_id: 10, diasDisponibles: 15 })
+    ]);
+    comp.departamentoId = 10; comp.orden = 'disponibles';
+    expect(comp.filasParaExportar().map(f => f[1])).toEqual(['Ana', 'Carla']);
+    comp.busqueda = 'carla';
+    expect(comp.filasParaExportar().map(f => f[1])).toEqual(['Carla']);
+    const reporte = comp.armarReporte();
+    expect(reporte.titulo).toBe('Vacaciones del equipo');
+    expect(reporte.subtitulo).toContain('Departamento: Consultoría');
+    expect(reporte.subtitulo).toContain('Búsqueda: "carla"');
+    expect(reporte.subtitulo).toContain('1 empleado(s)');
+    expect(reporte.bloques[0].columnas).toEqual(COLUMNAS);
+    expect(reporte.bloques[0].filas.length).toBe(1);
+  });
+
+  it('sin filtros el subtítulo dice "Todo el equipo"', async () => {
+    await crear([emp({ id: 1 })]);
+    expect(comp.armarReporte().subtitulo).toBe('Todo el equipo · 1 empleado(s)');
+  });
+
+  it('el texto para copiar va separado por tabulaciones, con encabezado, listo para pegar en Excel', async () => {
+    await crear([emp({ id: 1, nombre_completo: 'Ana', codigo: 'EMP-001', diasDisponibles: 22, diasTomados: 3, diasRebajados: 2, diasPorVencer: 0 })]);
+    const lineas = comp.textoParaCopiar().split('\n');
+    expect(lineas.length).toBe(2);
+    expect(lineas[0]).toBe(COLUMNAS.join('\t'));
+    expect(lineas[1]).toBe(['EMP-001', 'Ana', 'Consultoría', 'Consultora', 'Planilla', 22, 5, '—', '—'].join('\t'));
+  });
+
+  it('Copiar manda el texto al portapapeles y muestra un aviso', async () => {
+    await crear([emp({ id: 1 }), emp({ id: 2, nombre_completo: 'Beto' })]);
+    const escribir = jasmine.createSpy('writeText').and.returnValue(Promise.resolve());
+    spyOnProperty(navigator, 'clipboard', 'get').and.returnValue({ writeText: escribir } as any);
+    await comp.copiar();
+    fixture.detectChanges();
+    expect(escribir).toHaveBeenCalledOnceWith(comp.textoParaCopiar());
+    expect(fixture.nativeElement.textContent).toContain('Copiado: 2 empleado(s)');
+  });
+
+  it('con la lista vacía no copia ni exporta: avisa que no hay datos y los botones están deshabilitados', async () => {
+    await crear([]);
+    const escribir = jasmine.createSpy('writeText').and.returnValue(Promise.resolve());
+    spyOnProperty(navigator, 'clipboard', 'get').and.returnValue({ writeText: escribir } as any);
+    await comp.copiar();
+    await comp.exportar('excel');
+    expect(escribir).not.toHaveBeenCalled();
+    expect(alerta).toHaveBeenCalledTimes(2);
+    const botones: HTMLButtonElement[] = Array.from(fixture.nativeElement.querySelectorAll('.acciones-exportar button'));
+    expect(botones.length).toBe(3);
+    expect(botones.every(b => b.disabled)).toBeTrue();
+  });
+
+  it('hay tres botones: Copiar, Excel y PDF', async () => {
+    await crear([emp({ id: 1 })]);
+    const textos = Array.from(fixture.nativeElement.querySelectorAll('.acciones-exportar button')).map((b: any) => b.textContent.trim());
+    expect(textos).toEqual(['Copiar', 'Excel', 'PDF']);
+  });
+
+  it('Excel y PDF generan el archivo sin errores (descarga simulada)', async () => {
+    await crear([emp({ id: 1 })]);
+    const crearPdf = jasmine.createSpy('createPdf').and.returnValue({ download: jasmine.createSpy('download') });
+    (window as any).pdfMake = { createPdf: crearPdf };
+    const clic = spyOn(HTMLAnchorElement.prototype, 'click').and.stub();
+    await comp.exportar('pdf');
+    expect(crearPdf).toHaveBeenCalled();
+    const doc = crearPdf.calls.mostRecent().args[0];
+    expect(JSON.stringify(doc)).toContain('Vacaciones del equipo');
+    expect(JSON.stringify(doc)).toContain('Delmi Guerra');
+    await comp.exportar('excel');
+    expect(clic).toHaveBeenCalled();
+    expect(alerta).not.toHaveBeenCalled();
+    expect(comp.exportando).toBeFalse();
   });
 });

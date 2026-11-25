@@ -56,6 +56,21 @@
         </div>
       </div>
 
+      <!-- Copiar / exportar lo que se ve en la lista (respeta la búsqueda, el filtro y el orden) -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3 acciones-exportar">
+        <button type="button" class="btn-tz-ghost btn-sm" (click)="copiar()" [disabled]="exportando || visibles.length === 0">
+          <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar
+        </button>
+        <button type="button" class="btn-tz-ghost btn-sm" (click)="exportar('excel')" [disabled]="exportando || visibles.length === 0">
+          <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Excel
+        </button>
+        <button type="button" class="btn-tz-ghost btn-sm" (click)="exportar('pdf')" [disabled]="exportando || visibles.length === 0">
+          <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF
+        </button>
+        <small class="text-muted" *ngIf="!avisoExportar">Se incluye lo que ves en la lista, con la búsqueda, el filtro y el orden aplicados.</small>
+        <small class="text-success fw-semibold" *ngIf="avisoExportar" role="status">{{ avisoExportar }}</small>
+      </div>
+
       <table class="tz-table table w-100 mb-0">
         <thead>
           <tr>
