@@ -33,7 +33,23 @@ export interface SolicitudVacacion {
   acortado_por_nombre?: string | null;
   acortado_en?: string | null;
   motivo_acortamiento?: string | null;
+  /** Si las vacaciones las ASIGNÓ un jefe o quien tiene el permiso (no las pidió el empleado): quién y cuándo. */
+  asignado_por_usuario_id?: number | null;
+  asignado_por_nombre?: string | null;
+  asignado_en?: string | null;
   copiados?: CopiadoSolicitud[]; // personas copiadas (solo lectura); solo viene en el detalle
+}
+
+/** Empleado al que quien tiene el permiso "asignar vacaciones" le puede asignar vacaciones, con sus días disponibles. */
+export interface EmpleadoAsignable {
+  id: number;
+  codigo: string;
+  nombre_completo: string;
+  departamento_id: number;
+  departamento_nombre: string;
+  puesto_nombre: string;
+  tipo_empleado: 'planilla' | 'servicio';
+  diasDisponibles: number;
 }
 
 /** Una fila de la lista "Vacaciones del equipo" (solo lectura). */

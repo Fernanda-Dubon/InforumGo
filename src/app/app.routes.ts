@@ -49,6 +49,7 @@ import { EnviosComponent } from './pages/comercial/envios/envios.component';
 import { EnvioNuevoComponent } from './pages/comercial/envios/envio-nuevo/envio-nuevo.component';
 import { CuentaVacacionesComponent } from './pages/rrhh/cuenta-vacaciones/cuenta-vacaciones.component';
 import { VacacionesEquipoComponent } from './pages/rrhh/vacaciones-equipo/vacaciones-equipo.component';
+import { VacacionesAsignarComponent } from './pages/rrhh/vacaciones/vacaciones-asignar/vacaciones-asignar.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -72,6 +73,8 @@ export const routes: Routes = [
       { path: 'rrhh/cuenta-vacaciones', component: CuentaVacacionesComponent, canActivate: [permisoGuard], data: { permiso: 'cuenta_vacaciones.gestionar' } },
       { path: 'rrhh/dias-compensatorios', component: DiasCompensatoriosComponent, canActivate: [permisoGuard], data: { permiso: 'compensatorios.ver' } },
       { path: 'rrhh/vacaciones/nuevo', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.crear' } },
+      // Asignar vacaciones a un empleado (jefes o quien tenga el permiso). Va ANTES de 'rrhh/vacaciones/:id'.
+      { path: 'rrhh/vacaciones/asignar', component: VacacionesAsignarComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.asignar' } },
       // Sin permiso exigido en la ruta: quien fue copiado en la solicitud puede abrirla aunque su rol no tenga "vacaciones.ver". El backend decide si puede verla.
       { path: 'rrhh/vacaciones/:id', component: VacacionDetalleComponent },
       { path: 'rrhh/vacaciones/:id/editar', component: VacacionFormComponent, canActivate: [permisoGuard], data: { permiso: 'vacaciones.editar' } },

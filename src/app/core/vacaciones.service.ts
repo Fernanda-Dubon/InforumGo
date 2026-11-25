@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PerfilEmpleado } from './models/solicitud-permiso.model';
-import { SolicitudVacacion, SaldoVacaciones, EmpleadoEquipoVacaciones, MedioDia } from './models/vacaciones.model';
+import { SolicitudVacacion, SaldoVacaciones, EmpleadoEquipoVacaciones, EmpleadoAsignable, MedioDia } from './models/vacaciones.model';
 import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -21,6 +21,16 @@ export class VacacionesService {
 
   saldoDeEmpleado(empleadoId: number): Observable<SaldoVacaciones> {
     return this.http.get<SaldoVacaciones>(`${this.apiUrl}/saldo/${empleadoId}`);
+  }
+
+  /** Empleados a los que puede asignar vacaciones (su equipo, o toda la empresa si ve toda la empresa), con sus días disponibles. */
+  asignables(): Observable<EmpleadoAsignable[]> {
+    return this.http.get<EmpleadoAsignable[]>(`${this.apiUrl}/asignables`);
+  }
+
+  /** Asigna vacaciones a un empleado: se crean ya aprobadas y se rebajan de su saldo. */
+  asignar(payload: { empleadoId: number; fechaInicio: string; fechaFin: string; medioDia?: MedioDia; motivo?: string }): Observable<{ id: number; diasSolicitados: number; mensaje: string }> {
+    return this.http.post<{ id: number; diasSolicitados: number; mensaje: string }>(`${this.apiUrl}/asignar`, payload);
   }
 
   /** Equipo del jefe (o toda la empresa, según el permiso) con sus días de vacaciones disponibles. */

@@ -63,6 +63,13 @@
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ solicitud.comentario_revision }}</span>
       </div>
+      <div class="col-12" *ngIf="solicitud.asignado_por_usuario_id" id="info-asignacion">
+        <div class="alert alert-info mb-0">
+          <strong>Vacaciones asignadas</strong> por {{ solicitud.asignado_por_nombre || '—' }}
+          <ng-container *ngIf="solicitud.asignado_en">el {{ solicitud.asignado_en | date:'dd/MM/yyyy h:mm a' }}</ng-container>.
+          No las pidió el empleado: se crearon ya aprobadas y se rebajaron de su saldo.
+        </div>
+      </div>
       <div class="col-12" *ngIf="solicitud.estado === 'Cancelada'" id="info-cancelacion">
         <div class="alert alert-secondary mb-0">
           <strong>Cancelada</strong> por {{ solicitud.cancelado_por_nombre || '—' }}

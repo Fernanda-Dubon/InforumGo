@@ -69,7 +69,8 @@ export class AccionesCancelacionComponent implements OnInit {
 
   // ---- Qué se ofrece ----
   get tienePermiso(): boolean { return this.auth.tienePermiso('vacaciones.cancelar'); }
-  get esPropia(): boolean { return this.solicitud.creado_por_usuario_id === this.auth.getUsuario()?.id; }
+  /** Si la pidió el empleado, "propia" es quien la creó. Si la ASIGNÓ otra persona, quien la asignó sí puede corregirla (el servidor impide que el propio empleado gestione las suyas). */
+  get esPropia(): boolean { return !this.solicitud.asignado_por_usuario_id && this.solicitud.creado_por_usuario_id === this.auth.getUsuario()?.id; }
 
   /** La caja aparece solo si está aprobada, no terminó, no es suya y se tiene el permiso. */
   get visible(): boolean {

@@ -69,6 +69,7 @@ export class VacacionesComponent extends TablaBaseComponent implements OnInit {
   }
 
   get puedeCrear(): boolean { return this.auth.tienePermiso('vacaciones.crear'); }
+  get puedeAsignar(): boolean { return this.auth.tienePermiso('vacaciones.asignar'); }
   get puedeVer(): boolean { return this.auth.tienePermiso('vacaciones.ver'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('vacaciones.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('vacaciones.eliminar'); }

@@ -5,9 +5,14 @@
       <h1 class="page-title">Vacaciones</h1>
       <p class="page-subtitle">Solicitudes de vacaciones del personal, según antigüedad.</p>
     </div>
-    <a *ngIf="puedeCrear" routerLink="/rrhh/vacaciones/nuevo" class="btn-tz-accent">
-      <i class="bi bi-plus-lg me-1"></i> Solicitar vacaciones
-    </a>
+    <div class="d-flex flex-wrap gap-2">
+      <a *ngIf="puedeAsignar" routerLink="/rrhh/vacaciones/asignar" class="btn-tz-ghost">
+        <i class="bi bi-person-check me-1"></i> Asignar vacaciones
+      </a>
+      <a *ngIf="puedeCrear" routerLink="/rrhh/vacaciones/nuevo" class="btn-tz-accent">
+        <i class="bi bi-plus-lg me-1"></i> Solicitar vacaciones
+      </a>
+    </div>
   </div>
 
   <!-- Mi saldo -->
@@ -75,7 +80,8 @@
           <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Días">{{ s.dias_solicitados }}<small class="text-muted d-block" *ngIf="s.medio_dia">Medio día ({{ s.medio_dia === 'AM' ? 'mañana' : 'tarde' }})</small></td>
-          <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
+          <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span>
+            <small class="text-muted d-block" *ngIf="s.asignado_por_usuario_id">Asignada</small></td>
           <td data-label="Revisado por">{{ s.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">
