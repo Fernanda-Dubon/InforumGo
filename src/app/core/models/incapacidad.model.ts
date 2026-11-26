@@ -26,6 +26,22 @@ export interface Incapacidad {
   cancelado_por_nombre?: string | null;
   cancelado_en?: string | null;
   motivo_cancelacion?: string | null;
+  /** Si la ASIGNÓ un jefe (u otra persona con el permiso) en vez de registrarla el empleado: quién y cuándo. */
+  asignado_por_usuario_id?: number | null;
+  asignado_por_nombre?: string | null;
+  asignado_en?: string | null;
+}
+
+export interface AsignarIncapacidadPayload {
+  empleadoId: number;
+  tipoIncapacidad: TipoIncapacidad;
+  tipoOtro?: string;
+  numeroIncapacidad: string;
+  fechaInicio: string;
+  fechaFin: string;
+  diagnostico: string;
+  /** Opcional al asignar. */
+  evidencia: File | null;
 }
 
 export interface IncapacidadPayload {

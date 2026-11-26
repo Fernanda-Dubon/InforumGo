@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { PerfilEmpleado, SolicitudPermiso, SolicitudPermisoPayload } from './models/solicitud-permiso.model';
+import { AsignarPermisoPayload, EmpleadoParaAsignar, PerfilEmpleado, SolicitudPermiso, SolicitudPermisoPayload } from './models/solicitud-permiso.model';
 import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -24,6 +24,16 @@ export class SolicitudesPermisoService {
 
   crear(payload: SolicitudPermisoPayload): Observable<{ id: number; mensaje: string }> {
     return this.http.post<{ id: number; mensaje: string }>(this.apiUrl, payload);
+  }
+
+  /** Empleados a los que puede asignar un permiso (su equipo, o toda la empresa si ve toda la empresa). */
+  asignables(): Observable<EmpleadoParaAsignar[]> {
+    return this.http.get<EmpleadoParaAsignar[]>(`${this.apiUrl}/asignables`);
+  }
+
+  /** Asigna un permiso a un empleado: queda aprobado y registrado quién lo asignó. No afecta el saldo de vacaciones. */
+  asignar(payload: AsignarPermisoPayload): Observable<{ id: number; mensaje: string }> {
+    return this.http.post<{ id: number; mensaje: string }>(`${this.apiUrl}/asignar`, payload);
   }
 
   actualizarEstado(id: number, estado: 'Aprobado' | 'Rechazado', comentario?: string): Observable<{ mensaje: string }> {

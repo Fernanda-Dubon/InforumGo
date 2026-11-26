@@ -28,6 +28,8 @@ export class AccionesReversionComponent {
   @Input() etiqueta: 'permiso' | 'incapacidad' = 'permiso';
   @Input() estado = '';
   @Input() creadoPorUsuarioId: number | null = null;
+  /** Si lo ASIGNÓ otra persona, quien lo asignó sí puede corregirlo (el servidor impide que el propio empleado gestione lo suyo). */
+  @Input() asignadoPorUsuarioId: number | null = null;
   @Input() nombre = '';
   @Input() fechaInicio = '';
   @Input() fechaFin = '';
@@ -47,7 +49,7 @@ export class AccionesReversionComponent {
   get femenino(): boolean { return this.etiqueta === 'incapacidad'; }
   get tienePermiso(): boolean { return this.auth.tienePermiso(`${this.modulo}.cancelar`); }
   /** Nadie cancela lo suyo, sin importar el rol. */
-  get esPropia(): boolean { return this.creadoPorUsuarioId === this.auth.getUsuario()?.id; }
+  get esPropia(): boolean { return !this.asignadoPorUsuarioId && this.creadoPorUsuarioId === this.auth.getUsuario()?.id; }
   get visible(): boolean { return this.estado === 'Aprobado' && this.tienePermiso && !this.esPropia; }
 
   get rango(): string {

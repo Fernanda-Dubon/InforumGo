@@ -37,6 +37,17 @@ describe('AccionesReversionComponent (cancelar permisos e incapacidades aprobado
     expect(caja.querySelector('button')!.textContent).toContain('Cancelar permiso');
   });
 
+  it('si fue ASIGNADO por quien lo ve (jefe), sí puede cancelarlo aunque lo haya creado él; sin asignación, lo propio no se cancela', async () => {
+    const asignado = await crear({ usuarioId: 8, creadoPor: 8 });
+    asignado.comp.asignadoPorUsuarioId = 8;
+    expect(asignado.comp.esPropia).toBeFalse();
+    expect(asignado.comp.visible).toBeTrue();
+    TestBed.resetTestingModule();
+    const propio = await crear({ usuarioId: 8, creadoPor: 8 });
+    expect(propio.comp.esPropia).toBeTrue();
+    expect(propio.comp.visible).toBeFalse();
+  });
+
   it('incapacidad: textos en femenino y botón "Cancelar incapacidad"', async () => {
     const { el } = await crear({ modulo: 'incapacidades', etiqueta: 'incapacidad' });
     const caja = el.querySelector('.reversion-caja')!;

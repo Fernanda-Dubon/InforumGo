@@ -58,6 +58,7 @@ export class IncapacidadesComponent extends TablaBaseComponent implements OnInit
   }
 
   get puedeCrear(): boolean {return this.auth.tienePermiso('incapacidades.crear');}
+  get puedeAsignar(): boolean { return this.auth.tienePermiso('incapacidades.asignar'); }
   get puedeVer(): boolean { return this.auth.tienePermiso('incapacidades.ver'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('incapacidades.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('incapacidades.eliminar'); }

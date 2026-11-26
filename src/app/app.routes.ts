@@ -49,6 +49,8 @@ import { PlantillaDetalleComponent } from './pages/comercial/plantillas/plantill
 import { EnviosComponent } from './pages/comercial/envios/envios.component';
 import { EnvioNuevoComponent } from './pages/comercial/envios/envio-nuevo/envio-nuevo.component';
 import { CuentaVacacionesComponent } from './pages/rrhh/cuenta-vacaciones/cuenta-vacaciones.component';
+import { PermisoAsignarComponent } from './pages/rrhh/permisos/permiso-asignar/permiso-asignar.component';
+import { IncapacidadAsignarComponent } from './pages/rrhh/incapacidades/incapacidad-asignar/incapacidad-asignar.component';
 import { VacacionesEquipoComponent } from './pages/rrhh/vacaciones-equipo/vacaciones-equipo.component';
 import { VacacionesAsignarComponent } from './pages/rrhh/vacaciones/vacaciones-asignar/vacaciones-asignar.component';
 
@@ -121,12 +123,16 @@ export const routes: Routes = [
 
       { path: 'rrhh/permisos', component: PermisosComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.ver' } },
       { path: 'rrhh/permisos/nuevo', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.crear' } },
+      // Asignar un permiso a un empleado (jefes o quien tenga el permiso). Va ANTES de 'rrhh/permisos/:id'.
+      { path: 'rrhh/permisos/asignar', component: PermisoAsignarComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.asignar' } },
       // Sin permiso exigido en la ruta: quien fue copiado en la solicitud puede abrirla aunque su rol no tenga "permisos.ver". El backend decide si puede verla.
       { path: 'rrhh/permisos/:id', component: PermisoDetalleComponent },
       { path: 'rrhh/permisos/:id/editar', component: PermisoFormComponent, canActivate: [permisoGuard], data: { permiso: 'permisos.editar' } },
 
       { path: 'rrhh/incapacidades', component: IncapacidadesComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.ver' } },
       { path: 'rrhh/incapacidades/nuevo', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.crear' } },
+      // Asignar una incapacidad a un empleado (jefes o quien tenga el permiso). Va ANTES de 'rrhh/incapacidades/:id'.
+      { path: 'rrhh/incapacidades/asignar', component: IncapacidadAsignarComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.asignar' } },
       // Sin permiso exigido en la ruta: quien fue copiado en la solicitud puede abrirla aunque su rol no tenga "incapacidades.ver". El backend decide si puede verla.
       { path: 'rrhh/incapacidades/:id', component: IncapacidadDetalleComponent },
       { path: 'rrhh/incapacidades/:id/editar', component: IncapacidadFormComponent, canActivate: [permisoGuard], data: { permiso: 'incapacidades.editar' } },

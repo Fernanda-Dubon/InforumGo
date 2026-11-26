@@ -58,6 +58,7 @@ export class PermisosComponent extends TablaBaseComponent implements OnInit {
   }
 
   get puedeCrear(): boolean {return this.auth.tienePermiso('permisos.crear');}
+  get puedeAsignar(): boolean { return this.auth.tienePermiso('permisos.asignar'); }
   get puedeVer(): boolean { return this.auth.tienePermiso('permisos.ver'); }
   get puedeEditar(): boolean { return this.auth.tienePermiso('permisos.editar'); }
   get puedeEliminar(): boolean { return this.auth.tienePermiso('permisos.eliminar'); }

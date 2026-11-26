@@ -10,6 +10,16 @@ export interface PerfilEmpleado {
   fecha_nacimiento?: string;
 }
 
+/** Empleado al que quien tiene el permiso de asignar le puede asignar un permiso o una incapacidad. */
+export interface EmpleadoParaAsignar {
+  id: number;
+  codigo: string;
+  nombre_completo: string;
+  departamento_id: number;
+  departamento_nombre: string;
+  puesto_nombre: string;
+}
+
 export interface SolicitudPermiso {
   id: number;
   empleado_id: number;
@@ -32,6 +42,14 @@ export interface SolicitudPermiso {
   cancelado_por_nombre?: string | null;
   cancelado_en?: string | null;
   motivo_cancelacion?: string | null;
+  /** Si lo ASIGNÓ un jefe (u otra persona con el permiso) en vez de pedirlo el empleado: quién y cuándo. */
+  asignado_por_usuario_id?: number | null;
+  asignado_por_nombre?: string | null;
+  asignado_en?: string | null;
+}
+
+export interface AsignarPermisoPayload extends SolicitudPermisoPayload {
+  empleadoId: number;
 }
 
 export interface SolicitudPermisoPayload {

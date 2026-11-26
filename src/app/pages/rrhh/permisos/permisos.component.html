@@ -5,9 +5,14 @@
       <h1 class="page-title">Permisos</h1>
       <p class="page-subtitle">Solicitudes de permisos del personal.</p>
     </div>
-    <a *ngIf="puedeCrear" routerLink="/rrhh/permisos/nuevo" class="btn-tz-accent">
+    <div class="d-flex flex-wrap gap-2">
+      <a *ngIf="puedeAsignar" routerLink="/rrhh/permisos/asignar" class="btn-tz-ghost">
+        <i class="bi bi-person-check me-1"></i> Asignar permiso
+      </a>
+      <a *ngIf="puedeCrear" routerLink="/rrhh/permisos/nuevo" class="btn-tz-accent">
         <i class="bi bi-plus-lg"></i> Nueva Solicitud
-    </a>
+      </a>
+    </div>
   </div>
 
   <div class="tz-card tz-card-body">
@@ -34,7 +39,8 @@
           <td data-label="Del" [attr.data-order]="s.fecha_inicio">{{ s.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Al" [attr.data-order]="s.fecha_fin">{{ s.fecha_fin | date:'dd/MM/yyyy':'UTC' }}</td>
           <td data-label="Motivo">{{ s.motivo | conOtro: s.motivo_otro }}</td>
-          <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span></td>
+          <td data-label="Estado"><span class="badge-tz" [ngClass]="badgeClass(s.estado)">{{ s.estado }}</span>
+            <small class="text-muted d-block" *ngIf="s.asignado_por_usuario_id">Asignado</small></td>
           <td data-label="Revisado Por">{{ s.revisado_por_nombre || '—' }}</td>
           <td class="col-actions">
             <div class="row-actions">

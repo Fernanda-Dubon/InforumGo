@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { PerfilEmpleado } from './models/solicitud-permiso.model';
-import { Incapacidad, IncapacidadPayload } from './models/incapacidad.model';
+import { EmpleadoParaAsignar, PerfilEmpleado } from './models/solicitud-permiso.model';
+import { AsignarIncapacidadPayload, Incapacidad, IncapacidadPayload } from './models/incapacidad.model';
 import { environment } from '../../environments/environment';
 import { AlertDialogService } from './alert-dialog.service';
 import { prepararVentana, entregarArchivo, cancelarVentana } from './abrir-archivo';
@@ -37,6 +37,18 @@ export class IncapacidadesService {
       formData.append('evidencia', payload.evidencia);
     }
     return formData;
+  }
+
+  /** Empleados a los que puede asignar una incapacidad (su equipo, o toda la empresa si ve toda la empresa). */
+  asignables(): Observable<EmpleadoParaAsignar[]> {
+    return this.http.get<EmpleadoParaAsignar[]>(`${this.apiUrl}/asignables`);
+  }
+
+  /** Asigna una incapacidad a un empleado: queda aprobada y registrado quién la asignó. No afecta el saldo de vacaciones. */
+  asignar(payload: AsignarIncapacidadPayload): Observable<{ id: number; mensaje: string }> {
+    const formData = this.armarFormData({ ...payload, evidencia: payload.evidencia });
+    formData.append('empleadoId', String(payload.empleadoId));
+    return this.http.post<{ id: number; mensaje: string }>(`${this.apiUrl}/asignar`, formData);
   }
 
   crear(payload: IncapacidadPayload): Observable<{ id: number; mensaje: string }> {

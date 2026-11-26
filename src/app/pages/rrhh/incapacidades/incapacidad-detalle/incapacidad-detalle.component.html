@@ -20,7 +20,7 @@
   <!-- Cancelar (revertir) una incapacidad ya aprobada: solo historial, no devuelve días -->
   <app-acciones-reversion *ngIf="incapacidad"
     modulo="incapacidades" etiqueta="incapacidad"
-    [estado]="incapacidad.estado" [creadoPorUsuarioId]="incapacidad.creado_por_usuario_id"
+    [estado]="incapacidad.estado" [creadoPorUsuarioId]="incapacidad.creado_por_usuario_id" [asignadoPorUsuarioId]="incapacidad.asignado_por_usuario_id ?? null"
     [nombre]="incapacidad.nombre_completo" [fechaInicio]="incapacidad.fecha_inicio" [fechaFin]="incapacidad.fecha_fin"
     [cancelar]="cancelar" (cancelada)="cargar()">
   </app-acciones-reversion>
@@ -65,9 +65,10 @@
       </div>
       <div class="col-12">
         <span class="form-label d-block">Evidencia</span>
-        <button class="btn-tz-ghost" (click)="verArchivo()">
+        <button class="btn-tz-ghost" (click)="verArchivo()" *ngIf="incapacidad.archivo_nombre; else sinEvidencia">
           <i class="bi bi-file-earmark-medical"></i> {{ incapacidad.archivo_nombre }}
         </button>
+        <ng-template #sinEvidencia><span class="detalle-valor text-muted">Sin evidencia adjunta</span></ng-template>
       </div>
       <div class="col-12" *ngIf="incapacidad.revisado_por_nombre">
         <span class="form-label d-block">Revisado por</span>
@@ -76,6 +77,13 @@
       <div class="col-12" *ngIf="incapacidad.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ incapacidad.comentario_revision }}</span>
+      </div>
+      <div class="col-12" *ngIf="incapacidad.asignado_por_usuario_id" id="info-asignacion">
+        <div class="alert alert-info mb-0">
+          <strong>Incapacidad asignada</strong> por {{ incapacidad.asignado_por_nombre || '—' }}
+          <ng-container *ngIf="incapacidad.asignado_en">el {{ incapacidad.asignado_en | date:'dd/MM/yyyy h:mm a' }}</ng-container>.
+          No la registró el empleado: se creó ya aprobada.
+        </div>
       </div>
       <div class="col-12" *ngIf="incapacidad.estado === 'Cancelada'" id="info-cancelacion">
         <div class="alert alert-secondary mb-0">

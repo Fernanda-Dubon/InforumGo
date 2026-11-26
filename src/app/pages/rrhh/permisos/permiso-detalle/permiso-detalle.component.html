@@ -20,7 +20,7 @@
   <!-- Cancelar (revertir) un permiso ya aprobado: solo historial, no devuelve días -->
   <app-acciones-reversion *ngIf="solicitud"
     modulo="permisos" etiqueta="permiso"
-    [estado]="solicitud.estado" [creadoPorUsuarioId]="solicitud.creado_por_usuario_id"
+    [estado]="solicitud.estado" [creadoPorUsuarioId]="solicitud.creado_por_usuario_id" [asignadoPorUsuarioId]="solicitud.asignado_por_usuario_id ?? null"
     [nombre]="solicitud.nombre_completo" [fechaInicio]="solicitud.fecha_inicio" [fechaFin]="solicitud.fecha_fin"
     [cancelar]="cancelar" (cancelada)="cargar()">
   </app-acciones-reversion>
@@ -62,6 +62,13 @@
       <div class="col-12" *ngIf="solicitud.comentario_revision">
         <span class="form-label d-block">Comentario de revisión</span>
         <span class="detalle-valor">{{ solicitud.comentario_revision }}</span>
+      </div>
+      <div class="col-12" *ngIf="solicitud.asignado_por_usuario_id" id="info-asignacion">
+        <div class="alert alert-info mb-0">
+          <strong>Permiso asignado</strong> por {{ solicitud.asignado_por_nombre || '—' }}
+          <ng-container *ngIf="solicitud.asignado_en">el {{ solicitud.asignado_en | date:'dd/MM/yyyy h:mm a' }}</ng-container>.
+          No lo pidió el empleado: se creó ya aprobado.
+        </div>
       </div>
       <div class="col-12" *ngIf="solicitud.estado === 'Cancelada'" id="info-cancelacion">
         <div class="alert alert-secondary mb-0">

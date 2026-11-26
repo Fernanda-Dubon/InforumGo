@@ -1,0 +1,88 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">Recursos Humanos</span>
+      <h1 class="page-title">Asignar Permiso</h1>
+      <p class="page-subtitle">Asigna un permiso a un empleado. Se crea aprobado y no afecta su saldo de vacaciones.</p>
+    </div>
+    <a routerLink="/rrhh/permisos" class="btn-tz-ghost"><i class="bi bi-arrow-left"></i> Volver</a>
+  </div>
+
+  <div *ngIf="cargando" class="text-center text-muted py-4">Cargando...</div>
+  <div class="alert alert-danger" *ngIf="errorCarga">{{ errorCarga }}</div>
+
+  <form *ngIf="!cargando && !errorCarga" (ngSubmit)="guardar()" class="tz-card tz-card-body">
+    <div class="alert alert-info d-flex align-items-start gap-2 py-2 mb-3" role="note">
+      <i class="bi bi-info-circle mt-1" aria-hidden="true"></i>
+      <span>
+        Se asignan desde hoy en adelante. Quedan <strong>aprobados</strong>, no cuentan en los días de vacaciones del empleado
+        y queda registrado que los asignaste tú.
+      </span>
+    </div>
+
+    <div class="alert alert-warning py-2 mb-3" *ngIf="empleados.length === 0">
+      No tienes empleados a quienes asignarles permisos.
+    </div>
+
+    <div class="mb-3" *ngIf="empleados.length > 0">
+      <label class="form-label" for="asignar-permiso-empleado">Empleado</label>
+      <input *ngIf="empleados.length >= MOSTRAR_BUSCADOR_DESDE" type="search" class="form-control mb-2" placeholder="Buscar por nombre, código, departamento o puesto"
+             [(ngModel)]="busqueda" name="busqueda" aria-label="Buscar empleado">
+      <select id="asignar-permiso-empleado" class="form-select" [(ngModel)]="empleadoId" name="empleadoId" required>
+        <option [ngValue]="null" disabled>Selecciona un empleado</option>
+        <option *ngFor="let e of empleadosVisibles" [ngValue]="e.id">{{ e.nombre_completo }} — {{ e.departamento_nombre }}</option>
+      </select>
+      <small class="text-muted d-block mt-1" *ngIf="empleado" id="datos-empleado">{{ empleado.puesto_nombre }} · {{ empleado.codigo }}</small>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label" for="asignar-permiso-inicio">Fecha Inicio</label>
+        <input id="asignar-permiso-inicio" type="date" class="form-control" [min]="hoy" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+        <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaInicio)">Es fin de semana: no es un día laborable.</small>
+        <small class="text-danger d-block mt-1" *ngIf="feriados.get(fechaInicio) as feriado">Es feriado nacional ({{ feriado }}).</small>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="asignar-permiso-fin">Fecha Fin</label>
+        <input id="asignar-permiso-fin" type="date" class="form-control" [min]="fechaInicio || hoy" [(ngModel)]="fechaFin" name="fechaFin" required>
+        <small class="text-danger d-block mt-1" *ngIf="esFinDeSemana(fechaFin)">Es fin de semana: no es un día laborable.</small>
+        <small class="text-danger d-block mt-1" *ngIf="feriados.get(fechaFin) as feriado">Es feriado nacional ({{ feriado }}).</small>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="asignar-permiso-hora-inicio">Hora desde</label>
+        <app-hora-12 inputId="asignar-permiso-hora-inicio" [(ngModel)]="horaInicio" name="horaInicio" required></app-hora-12>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="asignar-permiso-hora-fin">Hora hasta</label>
+        <app-hora-12 inputId="asignar-permiso-hora-fin" [(ngModel)]="horaFin" name="horaFin" required></app-hora-12>
+        <small class="text-muted d-block mt-1">Horario laboral: 7:00 a. m. a 6:00 p. m.</small>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <label class="form-label" for="asignar-permiso-motivo">Motivo</label>
+        <select id="asignar-permiso-motivo" class="form-select" [(ngModel)]="motivo" (ngModelChange)="onMotivoChange()" name="motivo" required>
+          <option value="" disabled>Selecciona un motivo</option>
+          <option *ngFor="let m of MOTIVOS" [value]="m">{{ m }}</option>
+        </select>
+        <input *ngIf="motivo === 'Otro'" type="text" class="form-control mt-2" placeholder="Especifica el motivo" maxlength="100"
+               [(ngModel)]="motivoOtro" name="motivoOtro" aria-label="Especifica el motivo" required>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label" for="asignar-permiso-comentario">Comentario (opcional)</label>
+        <textarea id="asignar-permiso-comentario" class="form-control" rows="3" maxlength="255" placeholder="Detalles adicionales, si aplica"
+                  [(ngModel)]="comentario" name="comentario"></textarea>
+      </div>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMensaje" role="alert">{{ errorMensaje }}</div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn-tz-primary" [disabled]="guardando || empleados.length === 0">
+        {{ guardando ? 'Asignando...' : 'Asignar permiso' }}
+      </button>
+      <a routerLink="/rrhh/permisos" class="btn-tz-ghost">Cancelar</a>
+    </div>
+  </form>
+</div>
