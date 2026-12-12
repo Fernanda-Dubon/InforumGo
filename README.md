@@ -1,5 +1,18 @@
 # InforumGo
 
+[![Build](https://github.com/Fernanda-Dubon/InforumGo/actions/workflows/build.yml/badge.svg)](https://github.com/Fernanda-Dubon/InforumGo/actions/workflows/build.yml)
+
+Frontend de **InforumGo** (Angular), la plataforma de Grupo Inforum para gestionar permisos, incapacidades y vacaciones del personal y los envíos de correo a clientes.
+
+**Token de propiedad:** `LEARN-CAP-B96803C1`
+
+- **Sitio:** https://inforumgo.web.app (Firebase Hosting)
+- **API:** repositorio [InforumGoBack](https://github.com/Fernanda-Dubon/InforumGoBack) (Render) — pruebas automáticas y documentación de la API allí.
+- **Integración continua:** GitHub Actions compila el proyecto en cada push y pull request ([`.github/workflows/build.yml`](.github/workflows/build.yml)).
+- **Headers de seguridad** (en `firebase.json`): `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Strict-Transport-Security`, `Permissions-Policy`.
+
+---
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
 
 ## Development server
